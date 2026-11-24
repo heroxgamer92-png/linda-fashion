@@ -1,0 +1,40 @@
+<main id="main">
+
+  <div class="admin-banner">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+    <span><strong data-i18n="admin.bannerTag">Phase 1 · Design Concept</strong> — <span data-i18n="admin.bannerText">Not connected to a database or authentication. The backend arrives in Phase 3, only after your approval.</span></span>
+  </div>
+
+  <div class="admin-shell">
+    {{ADMIN_SIDE}}
+
+    <section class="admin-main" aria-labelledby="admin-dash-title">
+      <div class="admin-top">
+        <h1 id="admin-dash-title" data-i18n="admin.dashboard">Dashboard</h1>
+        <a class="btn btn-gold btn-sm" href="{{ROOT}}admin/product-editor.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span data-i18n="admin.newDesign">New design</span>
+        </a>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card"><span data-i18n="admin.statDesigns">Total designs</span><strong>—</strong><small data-i18n="admin.statNote">Appears once connected — Phase 3.</small></div>
+        <div class="stat-card"><span data-i18n="admin.statPublished">Published</span><strong>—</strong><small data-i18n="admin.statNote">Appears once connected — Phase 3.</small></div>
+        <div class="stat-card"><span data-i18n="admin.statDrafts">Drafts</span><strong>—</strong><small data-i18n="admin.statNote">Appears once connected — Phase 3.</small></div>
+        <div class="stat-card"><span data-i18n="admin.statFeatured">Featured</span><strong>—</strong><small data-i18n="admin.statNote">Appears once connected — Phase 3.</small></div>
+      </div>
+
+      <div class="admin-panel">
+        <div class="admin-panel-head">
+          <h2 data-i18n="admin.panelDesigns">Designs</h2>
+          <span class="design-code">0</span>
+        </div>
+        <div class="admin-empty-row">
+          <svg width="44" height="44" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto .7rem;color:var(--gold)" aria-hidden="true"><path d="M32 6c3 0 5.4 2.3 5.4 5.2 0 1.8-.8 3.3-2 4.3l9.4 4.6c4.9 2.4 8.2 7.3 8.2 13.1v22.2c0 3-2.4 5.3-5.3 5.3H16.3c-3 0-5.4-2.4-5.4-5.3V33.2c0-5.8 3.3-10.7 8.2-13.1l9.4-4.6c-1.2-1-2-2.5-2-4.3C26.5 8.3 29 6 32 6z"/><path d="M24 40h16M26.5 48h11"/></svg>
+          <p data-i18n="admin.emptyTable">No designs yet. The first design appears here after the catalog is connected and content is entered in Phase 4.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>

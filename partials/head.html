@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2E1A3F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LINDA FASHION — GULF ABAYAS">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:image" content="{{ROOT}}assets/img/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{TITLE}}">
+<meta name="twitter:description" content="{{DESC}}">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+{{ROBOTS}}
+<script>
+/* Set language & direction before first paint to avoid a flash of the wrong locale. */
+(function () {
+  try {
+    var lang = localStorage.getItem('lf-lang') || 'en';
+    var dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('dir', dir);
+  } catch (e) { /* private mode — default to EN/LTR */ }
+})();
+</script>
+<link rel="icon" type="image/png" sizes="32x32" href="{{ROOT}}assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="{{ROOT}}assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="{{ROOT}}assets/img/favicon-180.png">
+<link rel="stylesheet" href="{{ROOT}}assets/css/style.css?v={{CSS_V}}">

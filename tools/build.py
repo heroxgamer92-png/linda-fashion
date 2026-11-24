@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""
+LINDA FASHION — static site builder (Phase 1).
+Single source of truth: pages/ (content) + partials/ (shared chrome).
+Output: dist/ — a fully static, deployable site. Stdlib only, no dependencies.
+Usage: python3 tools/build.py
+"""
+import pathlib
+import shutil
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PARTIALS = ROOT / "partials"
+PAGES = ROOT / "pages"
+DIST = ROOT / "dist"
+
+# key -> (output_path_relative_to_dist, <title>, <meta description>, nav key or "")
+PAGES_META = {
+    "home.html":            ("index.html",            "LINDA FASHION | Gulf Abayas — Timeless Elegance",
+                              "LINDA FASHION is an Egyptian manufacturer of modest Gulf-style abayas. Wholesale and retail. Timeless Elegance — more than fashion, it's a lifestyle.", "home", ""),
+    "collections.html":     ("collections.html",      "Collections | LINDA FASHION — Gulf Abayas",
+                              "Explore the LINDA FASHION abaya collections. Wholesale and retail, in Arabic and English.", "collections", ""),
+    "designs.html":         ("designs.html",          "All Designs & Gallery | LINDA FASHION — Gulf Abayas",
+                              "Browse the published LINDA FASHION design gallery. Wholesale inquiries via WhatsApp.", "designs", ""),
+    "product.html":         ("product.html",          "Design Details | LINDA FASHION — Gulf Abayas",
+                              "Published LINDA FASHION abaya designs — five photographic views, color variants, wholesale pricing and WhatsApp inquiry. Model 2001.", "designs", ""),
+    "wholesale.html":       ("wholesale.html",        "Wholesale | LINDA FASHION — Gulf Abayas",
+                              "LINDA FASHION serves wholesale traders and retail shops with modest Gulf-style abayas. Flexible minimum order quantities depending on the design. Inquiries via WhatsApp.", "wholesale", ""),
+    "about.html":           ("about.html",            "About Us | LINDA FASHION — Gulf Abayas",
+                              "LINDA FASHION is an Egyptian manufacturer specializing in modest Gulf-style abayas. Timeless Elegance.", "about", ""),
+    "contact.html":         ("contact.html",          "Contact Us | LINDA FASHION — Gulf Abayas",
+                              "Contact LINDA FASHION via WhatsApp for retail and wholesale inquiries. Egyptian manufacturer of modest Gulf-style abayas.", "contact", ""),
+    "404.html":             ("404.html",              "Page Not Found | LINDA FASHION", "The page you requested could not be found.", "", ""),
+    "admin-login.html":     ("admin/index.html",      "Factory Admin — Concept Preview | LINDA FASHION", "Restricted factory administration area. Concept preview — not connected to any database.", "", "login"),
+    "admin-dashboard.html": ("admin/dashboard.html",  "Admin Dashboard — Concept Preview | LINDA FASHION", "Concept preview of the factory dashboard. Not connected to any database.", "", "dashboard"),
+    "admin-product-editor.html": ("admin/product-editor.html", "Design Editor — Concept Preview | LINDA FASHION", "Concept preview of the design editor with the five image slots. Not connected to any database.", "", "designs"),
+}
+
+
+# ─────────────────────────────────────────────────────────────
+# WhatsApp inquiry destination — single source of truth.
+# Until the owner provides the confirmed WhatsApp Business link,
+# everything points at wa.me/<WHATSAPP_NUMBER>. To change it, edit
+# ONLY this constant — every wa.me link in the built site (float,
+# header, footer, contact/wholesale buttons, inquiry CTA) and the
+# number used by the inquiry-form JS are generated/patched from it.
+# ─────────────────────────────────────────────────────────────
+WHATSAPP_NUMBER = "201012452636"
+WA_LINK = "https://wa.me/" + WHATSAPP_NUMBER
+
+WA_FLOAT = """<a class="wa-float" href="{wa_link}" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.9-.23.272-.53.43-.832.43a.89.89 0 0 1-.633-.311c-.453-.468-1.9-1.949-2.9-3.033-.567-.615-1.06-1.578-.6-2.53.263-.545 1.017-1.177 1.39-1.645.219-.274.28-.67.168-1.035-.373-1.266-1.037-2.596-2.087-3.274a1.18 1.18 0 0 0-.98-.173 1.95 1.95 0 0 0-.926.586c-.68.797-1.05 1.927-.868 3.02.135.82.556 1.975 2.49 4.153 1.486 1.675 3.337 3.087 5.6 4.147a7.2 7.2 0 0 0 2.63.805c1.196.109 2.408-.452 3.19-1.42a2.13 2.13 0 0 0 .266-1.294c-.302-.605-.92-1.512-1.137-1.898-.263-.464-.75-.437-1.132-.437M16.02 3C9.4 3 4 8.4 4 15.02c0 2.393.716 4.642 1.97 6.54L4.2 27.1a1 1 0 0 0 1.22 1.24l5.75-1.7a11.94 11.94 0 0 0 4.85 1.03C22.14 27.67 28 22.27 28 15.65S22.64 3 16.02 3m0 21.9c-1.6 0-3.14-.4-4.5-1.17l-.32-.19-3.32.98.99-3.24-.21-.34a10.13 10.13 0 0 1-1.6-5.38c0-5.59 4.55-10.14 10.16-10.14S26.2 10.02 26.2 15.6 21.63 24.9 16.02 24.9"/></svg>
+</a>
+"""
+
+def read(p: pathlib.Path) -> str:
+    return p.read_text(encoding="utf-8")
+
+def main() -> int:
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    DIST.mkdir(parents=True)
+
+    import hashlib
+    def asset_v(rel):
+        return hashlib.md5((ROOT / rel).read_bytes()).hexdigest()[:10]
+    css_v = asset_v("assets/css/style.css")
+    js_v = {n: asset_v("assets/js/%s" % n) for n in ("i18n.js", "catalog.js", "data/products.js", "main.js")}
+
+    head = read(PARTIALS / "head.html").replace("{{CSS_V}}", css_v)
+    header = read(PARTIALS / "header.html")
+    footer = read(PARTIALS / "footer.html")
+    admin_side = read(PARTIALS / "admin-side.html")
+
+    # Copy static assets verbatim
+    shutil.copytree(ROOT / "assets", DIST / "assets")
+
+    # Keep the client-side catalog JS in sync with the configured number
+    if WHATSAPP_NUMBER != "201012452636":
+        catalog_dist = DIST / "assets" / "js" / "catalog.js"
+        catalog_dist.write_text(
+            catalog_dist.read_text(encoding="utf-8").replace("201012452636", WHATSAPP_NUMBER),
+            encoding="utf-8")
+
+    for src_name, (out_rel, title, desc, nav_key, admin_key) in PAGES_META.items():
+        content = read(PAGES / src_name)
+        is_admin = out_rel.startswith("admin/")
+        root_prefix = "../" if is_admin else ""
+        out_path = DIST / out_rel
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+
+        page_head = (head
+                     .replace("{{TITLE}}", title)
+                     .replace("{{DESC}}", desc)
+                     .replace("{{ROOT}}", root_prefix)
+                     .replace("{{ROBOTS}}", '<meta name="robots" content="noindex,nofollow">' if is_admin else '<meta name="robots" content="index,follow">'))
+        content = content.replace("{{ROOT}}", root_prefix)
+
+        # Inject shared admin sidebar with active state
+        side = admin_side.replace("{{ROOT}}", root_prefix)
+        for key in ["dashboard", "designs", "collections", "settings"]:
+            side = side.replace("{{ACTIVE:%s}}" % key, "active" if key == admin_key else "")
+        content = content.replace("{{ADMIN_SIDE}}", side)
+
+        nav = header.replace("{{ROOT}}", root_prefix)
+        for key in ["home", "collections", "designs", "wholesale", "about", "contact"]:
+            nav = nav.replace("{{NAV:%s}}" % key,
+                              'class="active" aria-current="page"' if key == nav_key else "")
+
+        body = (page_head
+                + '<body class="page-%s%s">\n' % (out_rel.replace("/", "-").replace(".html", ""), " admin" if is_admin else "")
+                + nav
+                + content
+                + footer.replace("{{ROOT}}", root_prefix)
+                + f'<script src="{root_prefix}assets/js/i18n.js?v={js_v["i18n.js"]}"></script>\n'
+                  f'<script src="{root_prefix}assets/js/catalog.js?v={js_v["catalog.js"]}"></script>\n'
+                  f'<script src="{root_prefix}assets/js/data/products.js?v={js_v["data/products.js"]}"></script>\n'
+                  f'<script src="{root_prefix}assets/js/main.js?v={js_v["main.js"]}"></script>\n'
+                  f'</body>\n</html>\n')
+        body = body.replace('{{WA_FLOAT}}', '' if is_admin else WA_FLOAT.format(wa_link=WA_LINK))
+        # Single-source the WhatsApp destination everywhere it appears verbatim
+        body = body.replace('201012452636', WHATSAPP_NUMBER)
+        out_path.write_text(body, encoding="utf-8")
+        print("built", out_path.relative_to(DIST))
+
+    print("\nDone. Static site written to", DIST)
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
