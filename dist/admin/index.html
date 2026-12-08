@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#2E1A3F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LINDA FASHION — GULF ABAYAS">
-<meta property="og:title" content="Factory Admin — Concept Preview | LINDA FASHION">
-<meta property="og:description" content="Restricted factory administration area. Concept preview — not connected to any database.">
+<meta property="og:title" content="Factory Admin | LINDA FASHION">
+<meta property="og:description" content="Restricted factory administration area. Authorized personnel only.">
 <meta property="og:image" content="../assets/img/og-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Factory Admin — Concept Preview | LINDA FASHION">
-<meta name="twitter:description" content="Restricted factory administration area. Concept preview — not connected to any database.">
-<title>Factory Admin — Concept Preview | LINDA FASHION</title>
-<meta name="description" content="Restricted factory administration area. Concept preview — not connected to any database.">
+<meta name="twitter:title" content="Factory Admin | LINDA FASHION">
+<meta name="twitter:description" content="Restricted factory administration area. Authorized personnel only.">
+<title>Factory Admin | LINDA FASHION</title>
+<meta name="description" content="Restricted factory administration area. Authorized personnel only.">
 <meta name="robots" content="noindex,nofollow">
 <script>
 /* Set language & direction before first paint to avoid a flash of the wrong locale. */
@@ -26,10 +26,12 @@
   } catch (e) { /* private mode — default to EN/LTR */ }
 })();
 </script>
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Alexandria.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/CormorantGaramond.woff2" crossorigin>
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="../assets/img/favicon-180.png">
-<link rel="stylesheet" href="../assets/css/style.css?v=aca700e7b6">
+<link rel="stylesheet" href="../assets/css/style.css?v=1460a3ad25">
 <body class="page-admin-index admin">
 <header class="site-header" id="top">
   <div class="skip-links"><a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a></div>
@@ -60,7 +62,7 @@
         <span class="lang-sep" aria-hidden="true">|</span>
         <button type="button" class="lang-btn" data-lang-btn="ar" lang="ar">عربي</button>
       </div>
-      <a class="wa-chip" href="https://wa.me/201012452636" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <a data-wa-hide class="wa-chip" href="https://wa.me/201012452636" target="_blank" rel="noopener" aria-label="WhatsApp">
         <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.9-.23.272-.53.43-.832.43a.89.89 0 0 1-.633-.311c-.453-.468-1.9-1.949-2.9-3.033-.567-.615-1.06-1.578-.6-2.53.263-.545 1.017-1.177 1.39-1.645.219-.274.28-.67.168-1.035-.373-1.266-1.037-2.596-2.087-3.274a1.18 1.18 0 0 0-.98-.173 1.95 1.95 0 0 0-.926.586c-.68.797-1.05 1.927-.868 3.02.135.82.556 1.975 2.49 4.153 1.486 1.675 3.337 3.087 5.6 4.147a7.2 7.2 0 0 0 2.63.805c1.196.109 2.408-.452 3.19-1.42a2.13 2.13 0 0 0 .266-1.294c-.302-.605-.92-1.512-1.137-1.898-.263-.464-.75-.437-1.132-.437M16.02 3C9.4 3 4 8.4 4 15.02c0 2.393.716 4.642 1.97 6.54L4.2 27.1a1 1 0 0 0 1.22 1.24l5.75-1.7a11.94 11.94 0 0 0 4.85 1.03C22.14 27.67 28 22.27 28 15.65S22.64 3 16.02 3m0 21.9c-1.6 0-3.14-.4-4.5-1.17l-.32-.19-3.32.98.99-3.24-.21-.34a10.13 10.13 0 0 1-1.6-5.38c0-5.59 4.55-10.14 10.16-10.14S26.2 10.02 26.2 15.6 21.63 24.9 16.02 24.9"/></svg>
       </a>
     </div>
@@ -69,35 +71,47 @@
 </header>
 <main id="main">
 
-  <div class="admin-banner">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
-    <span><strong data-i18n="admin.bannerTag">Phase 1 · Design Concept</strong> — <span data-i18n="admin.bannerText">Not connected to a database or authentication. The backend arrives in Phase 3, only after your approval.</span></span>
-  </div>
-
   <div class="login-wrap">
     <div class="login-card">
       <div class="login-head">
-        <img src="../assets/img/logo-mark.png" alt="LINDA FASHION monogram" width="112" style="height:auto;margin:0 auto">
+        <img src="../assets/img/logo-mark.png" alt="LINDA FASHION monogram" width="104" style="height:auto;margin:0 auto">
         <h1 data-i18n="admin.loginTitle">Factory Admin</h1>
-        <p class="info-collection" style="font-size:.78rem" data-i18n="admin.loginSub">Restricted to the owner and explicitly authorized managers. No public sign-up exists.</p>
+        <p class="info-collection" style="font-size:.82rem" data-i18n="admin.loginSub">Restricted to the owner and explicitly authorized managers. No public sign-up exists.</p>
       </div>
-      <form class="login-body" data-concept-login novalidate>
+
+      <p class="form-notice" id="login-notice" hidden></p>
+      <p class="form-msg" id="login-msg" hidden role="alert"></p>
+
+      <form class="login-body" id="login-form" novalidate>
         <div class="field">
           <label for="adm-email" data-i18n="admin.email">Email</label>
-          <input id="adm-email" name="email" type="email" autocomplete="username" placeholder="owner@…" required>
+          <input id="adm-email" name="email" type="email" autocomplete="username" inputmode="email" placeholder="owner@…" required>
         </div>
         <div class="field">
           <label for="adm-password" data-i18n="admin.password">Password</label>
           <input id="adm-password" name="password" type="password" autocomplete="current-password" required>
         </div>
-        <button type="submit" class="btn btn-plum" style="width:100%;justify-content:center">
+        <button type="submit" class="btn btn-plum" id="login-submit" style="width:100%;justify-content:center">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
           <span data-i18n="admin.signIn">Sign In</span>
         </button>
+        <button type="button" class="link-quiet" id="forgot-link">Forgot password?</button>
       </form>
+
+      <form class="login-body" id="mfa-step" hidden novalidate>
+        <p class="mfa-lead" data-i18n="admin.twoFactorCode">Enter the 6-digit code</p>
+        <div class="field">
+          <label for="mfa-code">6-digit code</label>
+          <input id="mfa-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000" required>
+        </div>
+        <button type="submit" class="btn btn-plum" id="mfa-submit" style="width:100%;justify-content:center">
+          <span data-i18n="admin.twoFactorVerify">Verify &amp; turn on</span>
+        </button>
+      </form>
+
       <div class="login-foot">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-inline-end:.3rem" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-        <span data-i18n="admin.loginNote">Concept preview — this screen is not wired to authentication. Secure, role-based sign-in arrives in Phase 3 (Supabase Auth) after approval.</span>
+        <span data-i18n="admin.loginNoteLive">Sign-in is real and private. The factory owner manages this account in the hosting dashboard — password resets arrive by verified email.</span>
       </div>
     </div>
   </div>
@@ -133,9 +147,9 @@
 
     <div class="footer-col">
       <h2 class="footer-title" data-i18n="footer.contactTitle">Contact</h2>
-      <a class="footer-wa" href="https://wa.me/201012452636" target="_blank" rel="noopener">
+      <a data-wa-hide class="footer-wa" href="https://wa.me/201012452636" target="_blank" rel="noopener">
         <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.9-.23.272-.53.43-.832.43a.89.89 0 0 1-.633-.311c-.453-.468-1.9-1.949-2.9-3.033-.567-.615-1.06-1.578-.6-2.53.263-.545 1.017-1.177 1.39-1.645.219-.274.28-.67.168-1.035-.373-1.266-1.037-2.596-2.087-3.274a1.18 1.18 0 0 0-.98-.173 1.95 1.95 0 0 0-.926.586c-.68.797-1.05 1.927-.868 3.02.135.82.556 1.975 2.49 4.153 1.486 1.675 3.337 3.087 5.6 4.147a7.2 7.2 0 0 0 2.63.805c1.196.109 2.408-.452 3.19-1.42a2.13 2.13 0 0 0 .266-1.294c-.302-.605-.92-1.512-1.137-1.898-.263-.464-.75-.437-1.132-.437M16.02 3C9.4 3 4 8.4 4 15.02c0 2.393.716 4.642 1.97 6.54L4.2 27.1a1 1 0 0 0 1.22 1.24l5.75-1.7a11.94 11.94 0 0 0 4.85 1.03C22.14 27.67 28 22.27 28 15.65S22.64 3 16.02 3m0 21.9c-1.6 0-3.14-.4-4.5-1.17l-.32-.19-3.32.98.99-3.24-.21-.34a10.13 10.13 0 0 1-1.6-5.38c0-5.59 4.55-10.14 10.16-10.14S26.2 10.02 26.2 15.6 21.63 24.9 16.02 24.9"/></svg>
-        <span><strong dir="ltr">+20 101 245 2636</strong><small data-i18n="footer.waNote">Wholesale &amp; retail inquiries</small></span>
+        <span><strong dir="ltr">+20 101 245 2636</strong><small data-i18n="footer.waNote">Wholesale inquiries</small></span>
       </a>
       <p class="footer-note" data-i18n="footer.note">Inquiries are answered via WhatsApp. Factory address and email will be published once confirmed by the owner.</p>
     </div>
@@ -150,9 +164,11 @@
 </footer>
 
 
-<script src="../assets/js/i18n.js?v=c2924f765f"></script>
-<script src="../assets/js/catalog.js?v=a1c4ab2bef"></script>
-<script src="../assets/js/data/products.js?v=2a98ef4500"></script>
-<script src="../assets/js/main.js?v=940c329351"></script>
+<script src="../assets/js/i18n.js?v=0e7483f7cb"></script>
+<script src="../assets/js/catalog.js?v=a1ac68ca46"></script>
+<script src="../assets/js/supabase-client.js?v=b746520662"></script>
+<script src="../assets/js/admin-common.js?v=ffedf892e0"></script>
+<script src="../assets/js/admin-login.js?v=338ae6ca16"></script>
+<script src="../assets/js/main.js?v=6ba368e372"></script>
 </body>
 </html>

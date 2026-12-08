@@ -7,6 +7,9 @@
    rejected by the owner for garment accuracy. The UI renders an elegant
    empty slot there, never a stock or invented image.
 
+   Season (owner-confirmed 2026-11-23): BOTH published designs are Winter.
+   Each product carries exactly one `season`: 'winter' | 'summer'.
+
    Pricing (approved by the owner):
    · Reference wholesale unit price: 1,200 EGP per piece.
    · Wholesale offer: 4 pieces for 4,500 EGP (instead of 4,800 EGP).
@@ -50,6 +53,7 @@
     {
       id: 'model-2001',
       designCode: '2001',
+      season: 'winter',
       nameEn: 'Model 2001',
       nameAr: 'موديل 2001',
       descEn: 'Floor-length A-line abaya in a mottled, stone-washed leather-look fabric.',
@@ -72,6 +76,7 @@
     {
       id: 'model-2002',
       designCode: '2002',
+      season: 'winter',
       nameEn: 'Model 2002',
       nameAr: 'موديل 2002',
       descEn: 'Floor-length A-line abaya in a brushed digital-print cr\u00eape with a fern-frond motif — solid ribbed sleeve panels, printed cuffs, slanted welt pockets and a vertical piped placket.',
@@ -116,4 +121,9 @@
   // التوافق مع القرّاء القدامى الذين يتوقعون p.images:
   window.LINDA_CATALOG.forEach(function (p) { if (!p.images && p.imagesByColor) p.images = p.imagesByColor[(p.colors && p.colors[0] && p.colors[0].id) || 'original']; });
 })();
+
+/* Success marker — only set when this file executed fully. The designs
+   page uses it to distinguish "empty catalog" from "catalog failed to
+   load" and to show the graceful error state. */
+window.LINDA_CATALOG_OK = true;
 

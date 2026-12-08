@@ -1,0 +1,93 @@
+<div class="admin-shell">
+  {{ADMIN_SIDE}}
+  <section class="admin-main" aria-labelledby="settings-title">
+    <header class="admin-head">
+      <div>
+        <h1 id="settings-title" data-i18n="admin.settingsTitle">Settings</h1>
+        <p class="admin-sub" data-i18n="admin.settingsSub">These values power the WhatsApp button across the whole site. No secrets are stored here.</p>
+      </div>
+    </header>
+
+    <p class="form-msg" id="settings-msg" hidden role="alert"></p>
+
+    <!-- WhatsApp & public config -->
+    <form id="settings-form" class="panel settings-panel" novalidate>
+      <h2 class="settings-section" data-i18n="admin.waLinkField">WhatsApp link or number</h2>
+      <div class="field">
+        <label for="s-wa" data-i18n="admin.waLinkField">WhatsApp link or number</label>
+        <input id="s-wa" name="wa" type="text" inputmode="text" autocomplete="off" placeholder="201012452636 or https://wa.me/201012452636">
+        <p class="field-hint" data-i18n="admin.waHint">Either a full link (https://wa.me/2010…) or just the number in international format. Leave empty to hide every WhatsApp button and show a neutral note instead.</p>
+        <p class="field-hint field-hint-warn" id="wa-empty-note" data-i18n="admin.settingsEmptyHidden" hidden>Every WhatsApp button is hidden while this is empty.</p>
+      </div>
+      <div class="field">
+        <label for="s-msg-en" data-i18n="admin.msgEn">Default inquiry message (English)</label>
+        <textarea id="s-msg-en" name="msg_en" rows="2" maxlength="300"></textarea>
+      </div>
+      <div class="field">
+        <label for="s-msg-ar" data-i18n="admin.msgAr">Default inquiry message (Arabic)</label>
+        <textarea id="s-msg-ar" name="msg_ar" rows="2" maxlength="300" dir="rtl"></textarea>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="s-lang" data-i18n="admin.defaultLang">Default language</label>
+          <select id="s-lang" name="default_language">
+            <option value="en" data-i18n="admin.langEn">English</option>
+            <option value="ar" data-i18n="admin.langAr">العربية (Arabic)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="s-domain" data-i18n="admin.domainField">Website domain (optional)</label>
+          <input id="s-domain" name="domain" type="text" inputmode="url" autocomplete="off" placeholder="linda-fashion.com">
+        </div>
+        <div class="field field-wide">
+          <label for="s-email" data-i18n="admin.contactEmailField">Public contact email (optional)</label>
+          <input id="s-email" name="contact_email" type="email" autocomplete="off" placeholder="info@…">
+        </div>
+      </div>
+      <div class="settings-actions">
+        <button type="submit" class="btn btn-plum" id="settings-save"><span data-i18n="admin.save">Save</span></button>
+      </div>
+    </form>
+
+    <!-- Two-step verification -->
+    <section class="panel settings-panel" aria-labelledby="twofa-title">
+      <h2 class="settings-section" id="twofa-title" data-i18n="admin.twoFactor">Two-step verification</h2>
+      <p class="field-hint" data-i18n="admin.twoFactorSub">Add an authenticator app (free) — after your password, you will be asked for a 6-digit code. Optional, recommended.</p>
+      <div id="twofa-status" class="twofa-status" aria-live="polite"></div>
+      <div id="twofa-enroll-box" hidden>
+        <p class="field-hint" data-i18n="admin.twoFactorSecret">If you cannot scan, type this secret into your authenticator app:</p>
+        <code class="secret-box" id="twofa-secret"></code>
+        <p class="field-hint secret-uri" id="twofa-uri"></p>
+        <form id="twofa-verify-form" class="twofa-verify" novalidate>
+          <label for="twofa-code" data-i18n="admin.twoFactorCode">Enter the 6-digit code</label>
+          <input id="twofa-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000" required>
+          <button type="submit" class="btn btn-plum" id="twofa-verify-btn"><span data-i18n="admin.twoFactorVerify">Verify &amp; turn on</span></button>
+        </form>
+      </div>
+      <div class="settings-actions">
+        <button type="button" class="btn btn-outline" id="twofa-toggle-btn" data-i18n="admin.twoFactorEnable">Set up authenticator app</button>
+      </div>
+    </section>
+
+    <!-- Password -->
+    <section class="panel settings-panel" aria-labelledby="pw-title">
+      <h2 class="settings-section" id="pw-title" data-i18n="admin.newPassword">New password</h2>
+      <form id="password-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="p-new" data-i18n="admin.newPassword">New password</label>
+            <input id="p-new" type="password" autocomplete="new-password" minlength="8" required>
+          </div>
+          <div class="field">
+            <label for="p-confirm" data-i18n="admin.confirmPassword">Confirm new password</label>
+            <input id="p-confirm" type="password" autocomplete="new-password" minlength="8" required>
+          </div>
+        </div>
+        <p class="form-msg" id="password-msg" hidden role="alert"></p>
+        <div class="settings-actions">
+          <button type="submit" class="btn btn-outline" id="password-save"><span data-i18n="admin.save">Save</span></button>
+        </div>
+      </form>
+    </section>
+  </section>
+</div>

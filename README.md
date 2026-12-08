@@ -3,7 +3,7 @@
 **Timeless Elegance** · More Than Fashion, It's a Lifestyle.
 
 An Egyptian manufacturer of modest Gulf-style abayas. Primary audience: wholesale traders and
-retail shops. Secondary audience: individual customers. This is **not** an online store — there is
+shop owners. This is **not** an online store — there is
 no cart, no checkout and no online payment by design. All inquiries go to WhatsApp.
 
 Phase 1 delivers the **complete visual frontend** only: all public pages, Arabic + English (RTL/LTR),
@@ -119,7 +119,7 @@ the inquiry forms (`assets/js/catalog.js`). Nothing else needs to be edited.
   Nothing is stored, no order is placed, no QR code is generated yet.
 - **Admin concept** (clearly banner-labeled): login screen, dashboard with stat cards and empty
   designs table, and the design editor with all required fields (EN/AR names & descriptions,
-  design code, collection, retail/wholesale EGP, availability, featured, Draft/Published) and the
+  design code, collection, wholesale EGP, availability, featured, Draft/Published) and the
   five upload slots (local preview only — nothing is uploaded or saved).
 
 ## What Phase 1 deliberately does NOT include
@@ -137,6 +137,40 @@ conversation was **not touched** — Phase 1 requires no connection.
   link exists for the owner), and carry no credentials or secrets.
 
 ---
+
+## What Phase 3 added (live catalog + real admin)
+
+Phase 2 laid the data model (products / variants / variant_images / site_settings / allowlist,
+row-level security everywhere, private pending-image bucket) — see `supabase/migrations/`.
+Phase 3 wires the site to it:
+
+- **Live catalog on the public pages** — published products only, with their approved images;
+  enforced by Postgres RLS, never just by frontend filtering. Pending images are hidden from
+  the public even after a design is published; the owner's preview shows them with a warning chip.
+- **Real, restricted admin** at `admin/` — email + password sign-in (no public sign-up),
+  optional TOTP two-step verification (free), an authorization check on every page
+  (`is_admin()` allowlist), auto sign-out buttons, and reset-by-verified-email.
+- **Guided design editor** (phone-first) — required Winter/Summer choice; EN/AR names; model
+  number; the five image slots per color with per-image progress + retry, client-side downscale
+  (longest side 1600 px, WebP ~0.82), 5 MB cap, 4:5 guidance (never auto-crop), pending-by-default
+  uploads, one-click approve; computed bundle saving (regular − bundle) — never typed;
+  optional minimum-order notes; completeness checklist (3+ approved views per color — a warning,
+  never a block).
+- **Publish flow** — Save draft → **Preview** (owner-only, signed URLs, banner) → **Publish**
+  (confirmation lists any incomplete items; approval moves approved photos from the private to
+  the public bucket; unpublish moves them back).
+- **Manage** — edit / unpublish / archive (reversible) / delete (type the model number to
+  confirm; files removed too). Archive keeps all data.
+- **Settings** — WhatsApp link/number + default inquiry message (leave empty and *every*
+  WhatsApp button hides behind a neutral note), default language, domain, public email.
+- **SEO** — `robots.txt` disallows `/admin/`; admin pages ship `noindex,nofollow`; `sitemap.xml`
+  is generated at deploy time: `python3 tools/generate_sitemap.py <domain>` (the domain is an
+  owner decision — it is not assumed anywhere).
+- **Verification** — `python3 tools/verify.py` runs 25 headless checks against the local build
+  (public rendering, rotation + reduced motion, admin redirects, noindex, settings-empty state).
+
+Still intentionally absent: cart / checkout / payments, QR code, domain, any paid service.
+Only the owner can sign in; there is no registration anywhere.
 
 ## External services — free-tier evaluation (nothing activated)
 
@@ -162,17 +196,21 @@ the correct action is to stop and ask the owner — never to auto-upgrade.
 
 ## Security & privacy notes
 
-- No secrets, keys or passwords exist in this codebase.
-- Admin authorization will be enforced at the database level (Row Level Security) in Phase 3 —
-  never merely by hiding admin buttons.
-- Uploads (Phase 3) must be restricted to JPEG/PNG/WebP, reasonable size limits, and validated
-  server-side. The Phase 1 dropzones only preview files locally in the browser.
-- Admin concept pages ship `noindex, nofollow`.
+- No service keys exist in this codebase. The one key embedded in the browser
+  (`assets/js/supabase-client.js`) is the **anon/publishable** key — public by design;
+  row-level security in Postgres is what actually decides what it may read or write.
+- Admin authorization is enforced at the database level (Row Level Security + the
+  `admin_allowlist` checked by `is_admin()`) — never merely by hiding admin buttons.
+- Uploads are restricted to JPEG/PNG/WebP, 5 MB cap (also enforced by the storage bucket),
+  downscaled client-side, stored **privately** until approved, and moved to the public bucket
+  only when the owner publishes. Postgres column checks reject anything else.
+- Pending/draft images are served to the owner through short-lived signed URLs only.
+- Admin pages ship `noindex, nofollow` and are disallowed in `robots.txt`.
 
 ## Confirmed facts used (and nothing else)
 
 Brand: LINDA FASHION — GULF ABAYAS · "Timeless Elegance" · "More Than Fashion, It's a Lifestyle."
-Business: Egyptian manufacturer, modest Gulf-style abayas · Wholesale + retail · Languages: AR + EN ·
+Business: Egyptian manufacturer, modest Gulf-style abayas · Wholesale only · Languages: AR + EN ·
 Currency: EGP · WhatsApp: **+20 101 245 2636** (as supplied in the brief; the *final official*
 WhatsApp Business link and the domain are pending owner confirmation — see Phase 5).
 
@@ -185,7 +223,7 @@ certifications, export markets, capacity, reviews/testimonials/ratings — and t
 2. Domain purchase & configuration — Phase 5 (not purchased, not assumed).
 3. Product catalog content (names, codes, photos, prices, publication) — Phase 4.
 4. Factory address / email / legal details — when confirmed.
-5. Backend + authentication + storage (Supabase Free evaluation) — Phase 3, after approval.
+5. Backend + authentication + storage (Supabase Free) — **live as of Phase 3**; owner to create/test the owner account and decide on two-step verification (see notes below).
 
 ## License
 

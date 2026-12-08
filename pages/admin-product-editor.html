@@ -1,147 +1,151 @@
-<main id="main">
-
-  <div class="admin-banner">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
-    <span><strong data-i18n="admin.bannerTag">Phase 1 · Design Concept</strong> — <span data-i18n="admin.bannerText">Not connected to a database or authentication. The backend arrives in Phase 3, only after your approval.</span></span>
-  </div>
-
-  <div class="admin-shell">
-    {{ADMIN_SIDE}}
-
-    <section class="admin-main" aria-labelledby="admin-editor-title">
-      <div class="admin-top">
-        <h1 id="admin-editor-title" data-i18n="admin.editorTitle">Design Editor</h1>
-        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
-          <button type="button" class="btn btn-outline btn-sm" data-concept-action><span data-i18n="admin.saveDraft">Save Draft</span></button>
-          <button type="button" class="btn btn-gold btn-sm" data-concept-publish><span data-i18n="admin.publish">Publish Design</span></button>
-        </div>
+<div class="admin-shell">
+  {{ADMIN_SIDE}}
+  <section class="admin-main" aria-labelledby="editor-title">
+    <header class="admin-head">
+      <div>
+        <p class="crumbs"><a href="{{ROOT}}admin/dashboard.html" data-i18n="admin.backToList">Back to designs</a></p>
+        <h1 id="editor-title" data-i18n="admin.editorTitle">Design Editor</h1>
       </div>
+      <div class="head-actions">
+        <button type="button" class="btn btn-outline" id="save-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+          <span data-i18n="admin.saveDraft">Save Draft</span>
+        </button>
+        <button type="button" class="btn btn-outline" id="preview-btn" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span data-i18n="admin.preview">Preview</span>
+        </button>
+        <button type="button" class="btn btn-plum" id="publish-btn" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4Z"/></svg>
+          <span id="publish-btn-label" data-i18n="admin.publish">Publish Design</span>
+        </button>
+      </div>
+    </header>
 
-      <form id="design-editor-form" onsubmit="return false">
-        <div class="editor-grid">
+    <p class="form-msg" id="editor-msg" hidden role="alert"></p>
 
-          <!-- ── Left column: data fields ── -->
-          <div>
-            <div class="editor-section">
-              <h2><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16 16.5 5.5a2.12 2.12 0 0 1 3 3L9 19l-4 1 1-4z"/></svg><span data-i18n="admin.sectionIdentity">Design identity</span></h2>
-              <div class="field">
-                <label for="f-code" data-i18n="admin.fieldCode">Design code</label>
-                <input id="f-code" name="designCode" type="text" data-i18n-placeholder="admin.fieldCodePh" placeholder="Code assigned in the atelier" autocomplete="off">
-              </div>
-              <div class="field" style="margin-bottom:0">
-                <label for="f-collection" data-i18n="admin.fieldCollection">Collection</label>
-                <select id="f-collection" name="collection">
-                  <option value="" data-i18n="admin.noCollections">No collections yet — they are created by the owner</option>
-                </select>
-              </div>
-            </div>
+    <form id="editor-form" novalidate>
 
-            <div class="editor-section">
-              <h2><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="admin.sectionNames">Names &amp; descriptions</span></h2>
-              <div class="two-col">
-                <div class="field"><label for="f-name-en" data-i18n="admin.fieldNameEn">Name (English)</label><input id="f-name-en" name="nameEn" type="text" placeholder="…" autocomplete="off"></div>
-                <div class="field"><label for="f-name-ar" data-i18n="admin.fieldNameAr">Name (Arabic)</label><input id="f-name-ar" name="nameAr" type="text" placeholder="…" autocomplete="off" lang="ar" dir="rtl"></div>
-              </div>
-              <div class="field"><label for="f-desc-en" data-i18n="admin.fieldDescEn">Description (English)</label><textarea id="f-desc-en" name="descEn" rows="2"></textarea></div>
-              <div class="field" style="margin-bottom:0"><label for="f-desc-ar" data-i18n="admin.fieldDescAr">Description (Arabic)</label><textarea id="f-desc-ar" name="descAr" rows="2" lang="ar" dir="rtl"></textarea></div>
-            </div>
-
-            <div class="editor-section">
-              <h2><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M14.6 9.6c-.5-.9-1.5-1.4-2.6-1.4-1.4 0-2.5.8-2.5 2 0 2.8 5.1 1.4 5.1 4 0 1.3-1.2 2.2-2.6 2.2-1.2 0-2.2-.6-2.7-1.6"/></svg><span data-i18n="admin.sectionPricing">Pricing &amp; status</span></h2>
-              <div class="two-col">
-                <div class="field"><label for="f-retail" data-i18n="admin.fieldRetail">Retail price (EGP)</label><input id="f-retail" name="retailPrice" type="number" min="0" step="1" inputmode="numeric" placeholder="—"></div>
-                <div class="field"><label for="f-wholesale" data-i18n="admin.fieldWholesale">Wholesale price (EGP)</label><input id="f-wholesale" name="wholesalePrice" type="number" min="0" step="1" inputmode="numeric" placeholder="—"></div>
-              </div>
-              <p class="hint" style="font-size:.68rem;color:var(--gray);margin:-.3rem 0 .9rem" data-i18n="admin.priceHint">Leave empty to hide the price on the website. Zero is never displayed.</p>
-              <div class="two-col">
-                <div class="field">
-                  <label for="f-avail" data-i18n="admin.fieldAvailability">Availability</label>
-                  <select id="f-avail" name="availability">
-                    <option value="available" data-i18n="admin.availInStock">Available</option>
-                    <option value="unavailable" data-i18n="admin.availOut">Unavailable</option>
-                  </select>
-                </div>
-                <div class="field" style="justify-content:flex-end;padding-bottom:.4rem">
-                  <label class="check-row"><input type="checkbox" name="featured"><span data-i18n="admin.fieldFeatured">Feature on the homepage</span></label>
-                </div>
-              </div>
-              <fieldset style="border:0;margin-top:.2rem">
-                <legend class="field" style="font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--plum);margin-bottom:.45rem" data-i18n="admin.fieldStatus">Publication status</legend>
-                <div class="pill-group">
-                  <label class="pill-radio"><input type="radio" name="status" value="draft" checked><span data-i18n="admin.statusDraft">Draft — visible only here</span></label>
-                  <label class="pill-radio"><input type="radio" name="status" value="published"><span data-i18n="admin.statusPublished">Published — visible to the public</span></label>
-                </div>
-              </fieldset>
-            </div>
+      <!-- 1 · Basics -->
+      <fieldset class="panel editor-panel">
+        <legend><span class="step-num">1</span><span data-i18n="admin.sectionBasics">The basics</span></legend>
+        <div class="season-choice" role="radiogroup" aria-labelledby="season-legend" id="season-group">
+          <p class="field-label" id="season-legend"><span data-i18n="admin.season">Season</span> <span class="req" aria-hidden="true">*</span></p>
+          <div class="season-options">
+            <label class="season-card season-winter-card">
+              <input type="radio" name="season" value="winter" required>
+              <span class="season-icon" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 6l16 12M20 6 4 18M12 2l-2 2M12 2l2 2M12 22l-2-2M12 22l2-2M4 6l.5 2.4M4 6 1.6 6M20 6l-.5 2.4M20 6l2.4 0M4 18l.5-2.4M4 18l-2.4 0M20 18l-.5-2.4M20 18l2.4 0"/></svg>
+              </span>
+              <span class="season-name" data-i18n="admin.seasonWinter">Winter</span>
+            </label>
+            <label class="season-card season-summer-card">
+              <input type="radio" name="season" value="summer" required>
+              <span class="season-icon" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+              </span>
+              <span class="season-name" data-i18n="admin.seasonSummer">Summer</span>
+            </label>
           </div>
-
-          <!-- ── Right column: the five image slots ── -->
-          <div class="editor-section" style="position:sticky;top:calc(var(--header-h) + .75rem)">
-            <h2><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 15l-4.5-4.5L9 18"/></svg><span data-i18n="admin.imagesTitle">The Five Image Slots</span></h2>
-            <p class="hint" style="font-size:.7rem;color:var(--gray);margin-bottom:.8rem" data-i18n="admin.imagesNote">Dropping a file only previews it locally — nothing is uploaded before Phase 3. A back view is published only when an original back-view photograph exists; otherwise that slot stays empty.</p>
-            <div class="image-slots">
-
-              <div class="dropzone" data-view="modelFront">
-                <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="Model — Front">
-                <span class="dropzone-empty" style="display:flex;flex-direction:column;align-items:center;gap:.35rem">
-                  <span class="slot-index" style="position:absolute;top:.6rem;inset-inline-start:.7rem">1</span>
-                  <svg class="slot-icon" width="34" height="34" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M32 8v36M20 32l12 12 12-12"/><path d="M12 52h40"/></svg>
-                  <span class="slot-label" data-i18n="view.modelFront">Model — Front</span>
-                  <span class="slot-sub" data-i18n="placeholder.empty">Image to be added</span>
-                </span>
-                <span class="dropzone-actions" hidden><button type="button" data-drop-remove data-i18n="admin.remove">Remove</button></span>
-              </div>
-
-              <div class="dropzone" data-view="modelBack">
-                <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="Model — Back">
-                <span class="dropzone-empty" style="display:flex;flex-direction:column;align-items:center;gap:.35rem">
-                  <span class="slot-index" style="position:absolute;top:.6rem;inset-inline-start:.7rem">2</span>
-                  <svg class="slot-icon" width="34" height="34" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M32 8v36M20 32l12 12 12-12"/><path d="M12 52h40"/></svg>
-                  <span class="slot-label" data-i18n="view.modelBack">Model — Back</span>
-                  <span class="slot-sub" data-i18n="placeholder.empty">Image to be added</span>
-                </span>
-                <span class="dropzone-actions" hidden><button type="button" data-drop-remove data-i18n="admin.remove">Remove</button></span>
-              </div>
-
-              <div class="dropzone" data-view="mannequinFront">
-                <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="Mannequin — Front">
-                <span class="dropzone-empty" style="display:flex;flex-direction:column;align-items:center;gap:.35rem">
-                  <span class="slot-index" style="position:absolute;top:.6rem;inset-inline-start:.7rem">3</span>
-                  <svg class="slot-icon" width="34" height="34" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M32 8v36M20 32l12 12 12-12"/><path d="M12 52h40"/></svg>
-                  <span class="slot-label" data-i18n="view.mannequinFront">Mannequin — Front</span>
-                  <span class="slot-sub" data-i18n="placeholder.empty">Image to be added</span>
-                </span>
-                <span class="dropzone-actions" hidden><button type="button" data-drop-remove data-i18n="admin.remove">Remove</button></span>
-              </div>
-
-              <div class="dropzone" data-view="mannequinBack">
-                <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="Mannequin — Back">
-                <span class="dropzone-empty" style="display:flex;flex-direction:column;align-items:center;gap:.35rem">
-                  <span class="slot-index" style="position:absolute;top:.6rem;inset-inline-start:.7rem">4</span>
-                  <svg class="slot-icon" width="34" height="34" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M32 8v36M20 32l12 12 12-12"/><path d="M12 52h40"/></svg>
-                  <span class="slot-label" data-i18n="view.mannequinBack">Mannequin — Back</span>
-                  <span class="slot-sub" data-i18n="placeholder.empty">Image to be added</span>
-                </span>
-                <span class="dropzone-actions" hidden><button type="button" data-drop-remove data-i18n="admin.remove">Remove</button></span>
-              </div>
-
-              <div class="dropzone" data-view="isolated" style="grid-column:1 / -1;aspect-ratio:16 / 10">
-                <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="Isolated Product">
-                <span class="dropzone-empty" style="display:flex;flex-direction:column;align-items:center;gap:.35rem">
-                  <span class="slot-index" style="position:absolute;top:.6rem;inset-inline-start:.7rem">5</span>
-                  <svg class="slot-icon" width="34" height="34" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M32 8v36M20 32l12 12 12-12"/><path d="M12 52h40"/></svg>
-                  <span class="slot-label" data-i18n="view.isolated">Isolated Product</span>
-                  <span class="slot-sub" data-i18n="view.isolatedSub">The abaya alone — no model or mannequin</span>
-                </span>
-                <span class="dropzone-actions" hidden><button type="button" data-drop-remove data-i18n="admin.remove">Remove</button></span>
-              </div>
-
-            </div>
-          </div>
-
+          <p class="field-error" id="season-error" hidden data-i18n="admin.seasonRequired">Choose the season — required</p>
         </div>
-      </form>
-    </section>
-  </div>
 
-</main>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-model"><span data-i18n="admin.modelNumber">Model number</span> <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-model" name="model_number" type="text" inputmode="text" autocomplete="off" maxlength="32" pattern="[A-Za-z0-9\-]{1,32}" placeholder="2003" required>
+          </div>
+          <div class="field">
+            <label for="f-sort"><span data-i18n="admin.sortOrder">Sort order</span></label>
+            <input id="f-sort" name="sort_order" type="number" min="0" max="9999" step="1" value="100">
+          </div>
+          <div class="field">
+            <label for="f-name-en"><span data-i18n="admin.fieldNameEn">Name (English)</span> <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-name-en" name="name_en" type="text" maxlength="120" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="f-name-ar"><span data-i18n="admin.fieldNameAr">Name (Arabic)</span> <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-name-ar" name="name_ar" type="text" maxlength="120" dir="rtl" autocomplete="off" required>
+          </div>
+          <div class="field field-wide">
+            <label for="f-desc-en" data-i18n="admin.fieldDescEn">Description (English)</label>
+            <textarea id="f-desc-en" name="description_en" rows="2" maxlength="600"></textarea>
+          </div>
+          <div class="field field-wide">
+            <label for="f-desc-ar" data-i18n="admin.fieldDescAr">Description (Arabic)</label>
+            <textarea id="f-desc-ar" name="description_ar" rows="2" maxlength="600" dir="rtl"></textarea>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 2 · Colors -->
+      <fieldset class="panel editor-panel">
+        <legend><span class="step-num">2</span><span data-i18n="admin.sectionColors">Colors</span></legend>
+        <div id="colors-list" class="colors-list"></div>
+        <button type="button" class="btn btn-outline" id="add-color-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span data-i18n="admin.addColor">Add color</span>
+        </button>
+      </fieldset>
+
+      <!-- 3 · Photos (five slots per color) -->
+      <fieldset class="panel editor-panel">
+        <legend><span class="step-num">3</span><span data-i18n="admin.imagesTitle">The Five Image Slots</span></legend>
+        <p class="panel-note" id="photos-note" data-i18n="admin.photosNote">Upload one photo per slot. Every upload starts as pending — it becomes public only after you approve it and publish the design. 4:5 portrait, max 5 MB, never auto-cropped.</p>
+        <p class="panel-note panel-note-soft" id="photos-locked" hidden data-i18n="admin.photosLocked">Save the draft first — then the photo slots unlock.</p>
+        <div id="photos-container"></div>
+      </fieldset>
+
+      <!-- 4 · Pricing & bundle -->
+      <fieldset class="panel editor-panel">
+        <legend><span class="step-num">4</span><span data-i18n="admin.sectionPricing">Pricing &amp; offer</span></legend>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-piece"><span data-i18n="admin.piecePrice">Wholesale price per piece (EGP)</span> <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-piece" name="price_piece_egp" type="number" min="0" step="1" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="f-qty" data-i18n="admin.bundleQty">Bundle quantity</label>
+            <input id="f-qty" name="bundle_qty" type="number" min="2" step="1" inputmode="numeric" placeholder="4">
+          </div>
+          <div class="field">
+            <label for="f-bundle" data-i18n="admin.bundlePrice">Bundle total price (EGP)</label>
+            <input id="f-bundle" name="bundle_price_egp" type="number" min="0" step="1" inputmode="numeric" placeholder="4500">
+          </div>
+          <div class="field bundle-readout" aria-live="polite">
+            <dl class="bundle-figure">
+              <div><dt data-i18n="admin.bundleRegular">Regular total (automatic)</dt><dd id="bundle-regular">—</dd></div>
+              <div><dt data-i18n="admin.bundleSaving">Customer saves</dt><dd id="bundle-saving">—</dd></div>
+            </dl>
+            <p class="field-hint" data-i18n="admin.savingNote">Computed automatically — regular total (quantity × piece price) minus the bundle price.</p>
+          </div>
+          <div class="field field-wide">
+            <label for="f-min-en" data-i18n="admin.minimumNoteEn">Minimum order note (English)</label>
+            <input id="f-min-en" name="minimum_order_note_en" type="text" maxlength="240" autocomplete="off" placeholder="e.g. Minimum 4 pieces per color.">
+          </div>
+          <div class="field field-wide">
+            <label for="f-min-ar" data-i18n="admin.minimumNoteAr">Minimum order note (Arabic)</label>
+            <input id="f-min-ar" name="minimum_order_note_ar" type="text" maxlength="240" dir="rtl" autocomplete="off" placeholder="مثال: الحد الأدنى ٤ قطع لكل لون.">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 5 · Review -->
+      <fieldset class="panel editor-panel">
+        <legend><span class="step-num">5</span><span data-i18n="admin.sectionReview">Review &amp; save</span></legend>
+        <div class="review-grid">
+          <div>
+            <h2 class="review-title" data-i18n="admin.checklist">Completeness checklist</h2>
+            <p class="panel-note" data-i18n="admin.checklistNote">Three approved views per color are enough to start; five is complete. Warnings never block publishing.</p>
+            <ul id="review-checklist" class="checklist"></ul>
+          </div>
+          <div class="review-side">
+            <p class="panel-note" id="photos-approved-summary"></p>
+            <p class="panel-note panel-note-soft" id="autosave-note" hidden data-i18n="admin.autosaveNote">Draft auto-saves as you work.</p>
+          </div>
+        </div>
+      </fieldset>
+
+    </form>
+  </section>
+</div>

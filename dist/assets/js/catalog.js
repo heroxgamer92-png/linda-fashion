@@ -12,6 +12,7 @@
    {
      id: 'uuid',
      designCode: '…',
+     season: 'winter' | 'summer',   // exactly one per product
      nameEn: '…', nameAr: '…',
      descEn: '…', descAr: '…',
      collection: 'Collection name (EN)', collectionAr: 'اسم المجموعة',
@@ -64,6 +65,20 @@
     desc: function (p) {
       var lang = (window.LF_I18N && window.LF_I18N.getLang()) || 'en';
       return (lang === 'ar' ? p.descAr || p.descEn : p.descEn || p.descAr) || '';
+    },
+
+    /** Season of a record — 'winter' | 'summer' | '' when absent. */
+    seasonOf: function (p) {
+      var s = (p && p.season) || '';
+      return (s === 'winter' || s === 'summer') ? s : '';
+    },
+
+    seasonName: function (p) {
+      var s = window.LF.seasonOf(p);
+      if (!s) return '';
+      var lang = (window.LF_I18N && window.LF_I18N.getLang()) || 'en';
+      var dict = (window.LF_I18N && window.LF_I18N.dict && window.LF_I18N.dict[lang]) || {};
+      return dict['season.' + s] || (lang === 'ar' ? (s === 'winter' ? 'شتوي' : 'صيفي') : (s === 'winter' ? 'Winter' : 'Summer'));
     },
 
     collectionName: function (p) {

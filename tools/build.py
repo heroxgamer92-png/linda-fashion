@@ -17,23 +17,25 @@ DIST = ROOT / "dist"
 # key -> (output_path_relative_to_dist, <title>, <meta description>, nav key or "")
 PAGES_META = {
     "home.html":            ("index.html",            "LINDA FASHION | Gulf Abayas — Timeless Elegance",
-                              "LINDA FASHION is an Egyptian manufacturer of modest Gulf-style abayas. Wholesale and retail. Timeless Elegance — more than fashion, it's a lifestyle.", "home", ""),
+                              "LINDA FASHION is an Egyptian manufacturer of modest Gulf-style abayas. Wholesale only. Timeless Elegance — more than fashion, it's a lifestyle.", "home", ""),
     "collections.html":     ("collections.html",      "Collections | LINDA FASHION — Gulf Abayas",
-                              "Explore the LINDA FASHION abaya collections. Wholesale and retail, in Arabic and English.", "collections", ""),
+                              "Explore the LINDA FASHION abaya collections. Wholesale, in Arabic and English.", "collections", ""),
     "designs.html":         ("designs.html",          "All Designs & Gallery | LINDA FASHION — Gulf Abayas",
                               "Browse the published LINDA FASHION design gallery. Wholesale inquiries via WhatsApp.", "designs", ""),
     "product.html":         ("product.html",          "Design Details | LINDA FASHION — Gulf Abayas",
                               "Published LINDA FASHION abaya designs — five photographic views, color variants, wholesale pricing and WhatsApp inquiry. Model 2001.", "designs", ""),
     "wholesale.html":       ("wholesale.html",        "Wholesale | LINDA FASHION — Gulf Abayas",
-                              "LINDA FASHION serves wholesale traders and retail shops with modest Gulf-style abayas. Flexible minimum order quantities depending on the design. Inquiries via WhatsApp.", "wholesale", ""),
+                              "LINDA FASHION serves wholesale traders with modest Gulf-style abayas. Flexible minimum order quantities depending on the design. Inquiries via WhatsApp.", "wholesale", ""),
     "about.html":           ("about.html",            "About Us | LINDA FASHION — Gulf Abayas",
                               "LINDA FASHION is an Egyptian manufacturer specializing in modest Gulf-style abayas. Timeless Elegance.", "about", ""),
     "contact.html":         ("contact.html",          "Contact Us | LINDA FASHION — Gulf Abayas",
-                              "Contact LINDA FASHION via WhatsApp for retail and wholesale inquiries. Egyptian manufacturer of modest Gulf-style abayas.", "contact", ""),
+                              "Contact LINDA FASHION via WhatsApp for wholesale inquiries. Egyptian manufacturer of modest Gulf-style abayas.", "contact", ""),
     "404.html":             ("404.html",              "Page Not Found | LINDA FASHION", "The page you requested could not be found.", "", ""),
-    "admin-login.html":     ("admin/index.html",      "Factory Admin — Concept Preview | LINDA FASHION", "Restricted factory administration area. Concept preview — not connected to any database.", "", "login"),
-    "admin-dashboard.html": ("admin/dashboard.html",  "Admin Dashboard — Concept Preview | LINDA FASHION", "Concept preview of the factory dashboard. Not connected to any database.", "", "dashboard"),
-    "admin-product-editor.html": ("admin/product-editor.html", "Design Editor — Concept Preview | LINDA FASHION", "Concept preview of the design editor with the five image slots. Not connected to any database.", "", "designs"),
+    "admin-login.html":     ("admin/index.html",     "Factory Admin | LINDA FASHION", "Restricted factory administration area. Authorized personnel only.", "", "login"),
+    "admin-dashboard.html": ("admin/dashboard.html", "Admin Dashboard | LINDA FASHION", "Restricted factory dashboard.", "", "dashboard"),
+    "admin-product-editor.html": ("admin/product-editor.html", "Design Editor — Factory Admin | LINDA FASHION", "Restricted factory design editor.", "", "designs"),
+    "admin-settings.html":  ("admin/settings.html",  "Settings — Factory Admin | LINDA FASHION", "Restricted factory settings.", "", "settings"),
+    "update-password.html": ("update-password.html", "Set New Password | LINDA FASHION", "Set a new password for the factory admin account.", "", ""),
 }
 
 
@@ -65,15 +67,20 @@ def main() -> int:
     def asset_v(rel):
         return hashlib.md5((ROOT / rel).read_bytes()).hexdigest()[:10]
     css_v = asset_v("assets/css/style.css")
-    js_v = {n: asset_v("assets/js/%s" % n) for n in ("i18n.js", "catalog.js", "data/products.js", "main.js")}
+    js_v = {n: asset_v("assets/js/%s" % n) for n in (
+        "i18n.js", "catalog.js", "supabase-client.js", "catalog-store.js", "main.js",
+        "admin-common.js", "admin-login.js", "admin-dashboard.js", "admin-editor.js",
+        "admin-settings.js", "update-password.js", "preview.js")}
 
     head = read(PARTIALS / "head.html").replace("{{CSS_V}}", css_v)
     header = read(PARTIALS / "header.html")
     footer = read(PARTIALS / "footer.html")
     admin_side = read(PARTIALS / "admin-side.html")
 
-    # Copy static assets verbatim
-    shutil.copytree(ROOT / "assets", DIST / "assets")
+    # Copy static assets verbatim — original TTFs stay in the repo as source;
+    # the subset .woff2 files are what the site serves (see assets/css/style.css).
+    shutil.copytree(ROOT / "assets", DIST / "assets",
+                    ignore=shutil.ignore_patterns("*.ttf"))
 
     # Keep the client-side catalog JS in sync with the configured number
     if WHATSAPP_NUMBER != "201012452636":
@@ -81,6 +88,28 @@ def main() -> int:
         catalog_dist.write_text(
             catalog_dist.read_text(encoding="utf-8").replace("201012452636", WHATSAPP_NUMBER),
             encoding="utf-8")
+
+    def script_block(out_rel, prefix, js_v):
+        def tag(n):
+            return f'<script src="{prefix}assets/js/{n}?v={js_v[n]}"></script>\n'
+        if out_rel == "update-password.html":
+            return tag("i18n.js") + tag("supabase-client.js") + tag("update-password.js")
+        if out_rel.startswith("admin/"):
+            per_page = {
+                "admin/index.html": "admin-login.js",
+                "admin/dashboard.html": "admin-dashboard.js",
+                "admin/product-editor.html": "admin-editor.js",
+                "admin/settings.html": "admin-settings.js",
+            }[out_rel]
+            return (tag("i18n.js") + tag("catalog.js") + tag("supabase-client.js")
+                    + tag("admin-common.js") + tag(per_page) + tag("main.js"))
+        block = tag("i18n.js") + tag("catalog.js") + tag("supabase-client.js") + tag("catalog-store.js")
+        if out_rel == "product.html":
+            block += tag("preview.js")
+        block += tag("main.js")
+        return block
+
+    shutil.copy(ROOT / "robots.txt", DIST / "robots.txt")
 
     for src_name, (out_rel, title, desc, nav_key, admin_key) in PAGES_META.items():
         content = read(PAGES / src_name)
@@ -112,11 +141,8 @@ def main() -> int:
                 + nav
                 + content
                 + footer.replace("{{ROOT}}", root_prefix)
-                + f'<script src="{root_prefix}assets/js/i18n.js?v={js_v["i18n.js"]}"></script>\n'
-                  f'<script src="{root_prefix}assets/js/catalog.js?v={js_v["catalog.js"]}"></script>\n'
-                  f'<script src="{root_prefix}assets/js/data/products.js?v={js_v["data/products.js"]}"></script>\n'
-                  f'<script src="{root_prefix}assets/js/main.js?v={js_v["main.js"]}"></script>\n'
-                  f'</body>\n</html>\n')
+                + script_block(out_rel, root_prefix, js_v)
+                  + '</body>\n</html>\n')
         body = body.replace('{{WA_FLOAT}}', '' if is_admin else WA_FLOAT.format(wa_link=WA_LINK))
         # Single-source the WhatsApp destination everywhere it appears verbatim
         body = body.replace('201012452636', WHATSAPP_NUMBER)

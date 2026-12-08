@@ -1,34 +1,46 @@
 <main id="main">
 
-  <div class="admin-banner">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
-    <span><strong data-i18n="admin.bannerTag">Phase 1 · Design Concept</strong> — <span data-i18n="admin.bannerText">Not connected to a database or authentication. The backend arrives in Phase 3, only after your approval.</span></span>
-  </div>
-
   <div class="login-wrap">
     <div class="login-card">
       <div class="login-head">
-        <img src="{{ROOT}}assets/img/logo-mark.png" alt="LINDA FASHION monogram" width="112" style="height:auto;margin:0 auto">
+        <img src="{{ROOT}}assets/img/logo-mark.png" alt="LINDA FASHION monogram" width="104" style="height:auto;margin:0 auto">
         <h1 data-i18n="admin.loginTitle">Factory Admin</h1>
-        <p class="info-collection" style="font-size:.78rem" data-i18n="admin.loginSub">Restricted to the owner and explicitly authorized managers. No public sign-up exists.</p>
+        <p class="info-collection" style="font-size:.82rem" data-i18n="admin.loginSub">Restricted to the owner and explicitly authorized managers. No public sign-up exists.</p>
       </div>
-      <form class="login-body" data-concept-login novalidate>
+
+      <p class="form-notice" id="login-notice" hidden></p>
+      <p class="form-msg" id="login-msg" hidden role="alert"></p>
+
+      <form class="login-body" id="login-form" novalidate>
         <div class="field">
           <label for="adm-email" data-i18n="admin.email">Email</label>
-          <input id="adm-email" name="email" type="email" autocomplete="username" placeholder="owner@…" required>
+          <input id="adm-email" name="email" type="email" autocomplete="username" inputmode="email" placeholder="owner@…" required>
         </div>
         <div class="field">
           <label for="adm-password" data-i18n="admin.password">Password</label>
           <input id="adm-password" name="password" type="password" autocomplete="current-password" required>
         </div>
-        <button type="submit" class="btn btn-plum" style="width:100%;justify-content:center">
+        <button type="submit" class="btn btn-plum" id="login-submit" style="width:100%;justify-content:center">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
           <span data-i18n="admin.signIn">Sign In</span>
         </button>
+        <button type="button" class="link-quiet" id="forgot-link">Forgot password?</button>
       </form>
+
+      <form class="login-body" id="mfa-step" hidden novalidate>
+        <p class="mfa-lead" data-i18n="admin.twoFactorCode">Enter the 6-digit code</p>
+        <div class="field">
+          <label for="mfa-code">6-digit code</label>
+          <input id="mfa-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000" required>
+        </div>
+        <button type="submit" class="btn btn-plum" id="mfa-submit" style="width:100%;justify-content:center">
+          <span data-i18n="admin.twoFactorVerify">Verify &amp; turn on</span>
+        </button>
+      </form>
+
       <div class="login-foot">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-inline-end:.3rem" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-        <span data-i18n="admin.loginNote">Concept preview — this screen is not wired to authentication. Secure, role-based sign-in arrives in Phase 3 (Supabase Auth) after approval.</span>
+        <span data-i18n="admin.loginNoteLive">Sign-in is real and private. The factory owner manages this account in the hosting dashboard — password resets arrive by verified email.</span>
       </div>
     </div>
   </div>

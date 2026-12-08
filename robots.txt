@@ -1,0 +1,6 @@
+# LINDA FASHION — robots.txt
+# Sitemap is generated at deploy time once the domain exists:
+#   python3 tools/generate_sitemap.py <domain>     (writes dist/sitemap.xml)
+# Then add:  Sitemap: https://<domain>/sitemap.xml
+User-agent: *
+Disallow: /admin/
