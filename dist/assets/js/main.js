@@ -11,16 +11,35 @@
   var burger = $('#hamburger');
   var nav = $('#site-nav');
   if (burger && nav) {
+    var lastFocused = null;
     var setNav = function (open) {
       nav.classList.toggle('open', open);
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
       document.body.style.overflow = open ? 'hidden' : '';
+      if (open) {
+        lastFocused = document.activeElement;
+        var first = nav.querySelector('a, button');
+        if (first) { try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); } }
+      } else if (lastFocused && typeof lastFocused.focus === 'function') {
+        try { lastFocused.focus({ preventScroll: true }); } catch (e) { lastFocused.focus(); }
+        lastFocused = null;
+      }
     };
     burger.addEventListener('click', function () { setNav(!nav.classList.contains('open')); });
     document.addEventListener('click', function (e) {
       if (nav.classList.contains('open') && !nav.contains(e.target) && !burger.contains(e.target)) setNav(false);
     });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setNav(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); return; }
+      /* focus trap: keep Tab within the open panel */
+      if (e.key === 'Tab' && nav.classList.contains('open')) {
+        var items = $$('a, button', nav).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+        if (!items.length) return;
+        var first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
     $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { setNav(false); }); });
   }
 
