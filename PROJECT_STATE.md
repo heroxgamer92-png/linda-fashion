@@ -28,7 +28,7 @@ _Agent-maintained continuity file. Update before ending every turn. Read this fi
 - RLS: **enabled on all 5 tables**; 8 policies (admin ALL + public SELECT for products/variants/images/settings); `admin_allowlist` has no policy (manage via SQL only) ✔.
 - Table name mapping vs brief proposal: `admin_allowlist` (not `admin_users`); `site_settings` has no `is_public` column (key/value only).
 - **Images are NOT in Supabase storage** (`storage.objects` empty). `variant_images.storage_path` = local relative paths (`assets/img/products/...`); all 41 files exist locally (7.6 MB). Architecture = static site + local images + DB metadata mirror + static catalog fallback.
-- Public sign-up disabled (`disable_signup=true`). TOTP enrol/verify enabled. site_url still points to a dead trycloudflare tunnel — must be repointed after a real URL exists.
+- Public sign-up disabled (`disable_signup=true`). TOTP enrol/verify enabled. **site_url FIXED 2026-12-08**: now `http://localhost:8123` (the real current host); uri_allow_list cleaned to `localhost:8123`, `127.0.0.1:8123` (+ supabase.co). All dead tunnels removed. NOTE: localhost:8123 is reachable only inside the sandbox — owner-phone auth flows still need a real public URL (host choice pending, Cloudflare Pages = leading free option).
 - Local baseline (port 8123, 2026-12-08): 13/13 pages HTTP 200, 0 broken asset references. No headless browser in this session → screenshots/Lighthouse = **not measured**.
 - No edge functions. Temporary probe API key `lf_deploy_probe` **deleted** 2026-12-08 (cleanup).
 - Hardcoded `201012452636` WhatsApp number present in `tools/build.py`, `tools/verify.py`, `assets/js/catalog.js` (window.LF.WHATSAPP_NUMBER) — brief forbids hardcoded WhatsApp in code; move to site_settings later (Phase 5). Site_settings already carries the number, so the fix is to read from settings.
@@ -41,7 +41,14 @@ _Agent-maintained continuity file. Update before ending every turn. Read this fi
 - No remote git; workspace is the only copy unless owner downloads.
 
 ## Owner open decisions (from brief Section 10)
-D1 wholesale-only wording, D2 default language, D3 currency display, D4 hosting/GitHub, D5 Supabase free-pause acceptance, D6 WhatsApp final link, D7 minimum quantities, D8 back-view references, D9 winter images status, D10 logo originals, D11 analytics, D12 derived tokens approval.
+D1 wholesale-only wording, D2 default language, D3 currency display, D4 hosting/GitHub (GitHub now resolved — repo linked 2026-12-08), D5 Supabase free-pause acceptance, D6 WhatsApp final link, D7 minimum quantities, D8 back-view references, D9 winter images status, D10 logo originals, D11 analytics, D12 derived tokens approval.
+
+## GitHub linkage (2026-12-08)
+- Remote: `origin` → **https://github.com/heroxgamer92-png/linda-fashion** (private, default branch `main`).
+- Commits pushed: `ba11ac0` (baseline), `55f3545` (phase 2/3 working tree). Verified on GitHub via API.
+- Owner provided a classic PAT (repo scope) — used only as an env var for the push; **not stored in any file, not committed**. `.git/config` verified clean (no token).
+- Future pushes need the token again (env var) or owner runs them; token expiry is owner's choice (set to no expiry).
+- NOTE: `git fetch` locally needs auth — pass the token via env var or credential helper when fetching.
 
 ## File map
 - `pages/` + `partials/` → source HTML; `assets/` → css/js/fonts/img; `tools/build.py` → build; `tools/serve.py` → dev server; `tools/verify.py` → admin flow tests (needs playwright, not installed).

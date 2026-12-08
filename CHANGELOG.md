@@ -26,3 +26,19 @@ _One line per change. Phase, date, what changed, tag. Secrets are never recorded
   - Table mapping vs brief: `admin_allowlist` ≠ `admin_users`; `site_settings` lacks `is_public` column.
   - **Images are local files, not in Supabase storage** (`storage.objects` empty); all 41 referenced files exist in `assets/img/products/` (7.6 MB).
 - No code, schema, data, or deployment changed during this restore/inventory.
+
+## 2026-12-08 — GitHub linkage (owner request, before other phases)
+- Owner requested connecting the project to GitHub before any further phases.
+- Rebuilt `dist/` (working tree complete); git identity set (`LINDA FASHION` / heroxgamer92@gmail.com).
+- Secret scan of working tree: clean (no service-role keys / passwords; anon key is publishable by design).
+- Local commit `55f3545` "Phase 2/3 working tree: Supabase schema, admin dashboard, catalog, rebuilt dist".
+- Created private repo **`heroxgamer92-png/linda-fashion`** on GitHub (owner provided classic PAT, repo scope).
+- Pushed `main` with both commits; verified via GitHub API (default branch `main`, commits present).
+- Token used only as env var for the push; **removed from `.git/config`** — verified no token stored anywhere in repo config.
+
+## 2026-12-08 — site_url fix (owner request)
+- Owner asked to fix the dead `site_url` (was a dead trycloudflare tunnel).
+- Verified local server on :8123 healthy (13/13 pages 200).
+- `update_auth_config` applied: site_url → `http://localhost:8123`; uri_allow_list cleaned to `localhost:8123`, `127.0.0.1:8123` (+ supabase.co); all dead tunnels removed; all other fields re-supplied unchanged (signup disabled, email on, TOTP on).
+- Verified persisted via `get_auth_config`.
+- Honest limitation: localhost:8123 is reachable only inside the sandbox. Owner-phone auth flows (password reset/login) still require a real public URL — host choice pending (Cloudflare Pages = leading free option, needs owner account).
