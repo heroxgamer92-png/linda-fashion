@@ -1,45 +1,113 @@
 #!/usr/bin/env python3
-"""Generate dist/sitemap.xml for LINDA FASHION.
+"""
+LINDA FASHION — sitemap generator (Phase 6, SEO).
 
-Usage: python3 tools/generate_sitemap.py <domain>
-Example: python3 tools/generate_sitemap.py lindafashion.com
+Generates dist/sitemap.xml from the public page set plus the PUBLISHED models
+found in the catalog snapshot. Only published content is included (G2): admin
+routes and any non-published models are excluded.
 
-The domain is an owner decision (Phase 5) — this tool never invents one.
+The sitemap contains English URLs only. Arabic alternates (/ar/ prefix) are
+added once localised routes exist; this script does not invent them.
+
+Usage:
+    python3 tools/generate_sitemap.py <domain>
+    example:  python3 tools/generate_sitemap.py example.com
+              -> writes dist/sitemap.xml and dist/robots.txt (with Sitemap line)
+
+The domain is a runtime argument — never hardcoded in source (F7).
+Stdlib only.
 """
 import pathlib
 import sys
-import datetime
+from datetime import datetime, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
+SNAPSHOT = DIST / "catalog-snapshot.json"
 
-PAGES = [
-    ("/",            "weekly", "1.0"),
-    ("/collections.html", "weekly", "0.8"),
-    ("/designs.html",     "daily",  "0.9"),
-    ("/wholesale.html",   "monthly","0.7"),
-    ("/about.html",       "monthly","0.5"),
-    ("/contact.html",     "monthly","0.5"),
+# Public, indexable pages (admin routes are excluded — they are noindex).
+PUBLIC_PAGES = [
+    ("index.html", "0.8", "daily"),
+    ("collections.html", "0.7", "weekly"),
+    ("designs.html", "0.7", "weekly"),
+    ("wholesale.html", "0.6", "monthly"),
+    ("about.html", "0.5", "monthly"),
+    ("contact.html", "0.5", "monthly"),
 ]
 
-def main():
-    if len(sys.argv) != 2:
-        print(__doc__)
-        return 2
-    domain = sys.argv[1].strip().lower().removeprefix("https://").removeprefix("http://").rstrip("/")
-    if not domain or " " in domain or "." not in domain:
-        print("Pass a bare domain like lindafashion.com", file=sys.stderr)
-        return 2
-    today = datetime.date.today().isoformat()
-    urls = "\n".join(
-        f"  <url>\n    <loc>https://{domain}{path}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>"
-        for path, freq, prio in PAGES
+
+def xml_escape(s: str) -> str:
+    return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+             .replace('"', "&quot;"))
+
+
+def read_snapshot() -> list:
+    if not SNAPSHOT.exists():
+        return []
+    import json
+    try:
+        data = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+        return [p for p in data.get("products", []) if p.get("status") == "published"]
+    except Exception:
+        return []
+
+
+def build_sitemap(domain: str) -> str:
+    base = "https://" + domain.rstrip("/")
+    lastmod = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    urls = []
+    for path, priority, changefreq in PUBLIC_PAGES:
+        urls.append(
+            f"  <url>\n"
+            f"    <loc>{xml_escape(base + '/' + path)}</loc>\n"
+            f"    <lastmod>{lastmod}</lastmod>\n"
+            f"    <changefreq>{changefreq}</changefreq>\n"
+            f"    <priority>{priority}</priority>\n"
+            f"  </url>"
+        )
+    # Published product detail pages from the snapshot.
+    for p in read_snapshot():
+        slug = p.get("slug")
+        if not slug:
+            continue
+        loc = base + "/product.html?slug=" + xml_escape(slug)
+        urls.append(
+            f"  <url>\n"
+            f"    <loc>{xml_escape(loc)}</loc>\n"
+            f"    <lastmod>{lastmod}</lastmod>\n"
+            f"    <changefreq>weekly</changefreq>\n"
+            f"    <priority>0.8</priority>\n"
+            f"  </url>"
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(urls) + "\n</urlset>\n"
     )
-    xml = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n'
-    out = DIST / "sitemap.xml"
-    out.write_text(xml, encoding="utf-8")
-    print("Wrote", out, "for https://" + domain)
+
+
+def update_robots(domain: str) -> None:
+    robots = ROOT / "robots.txt"
+    text = robots.read_text(encoding="utf-8")
+    sitemap_line = "Sitemap: https://" + domain.rstrip("/") + "/sitemap.xml"
+    # Replace any previous Sitemap line, or append.
+    lines = [ln for ln in text.splitlines() if not ln.startswith("Sitemap:")]
+    lines.append(sitemap_line)
+    robots.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def main():
+    if len(sys.argv) < 2 or not sys.argv[1]:
+        print("Usage: python3 tools/generate_sitemap.py <domain>")
+        return 1
+    domain = sys.argv[1]
+    DIST.mkdir(exist_ok=True)
+    (DIST / "sitemap.xml").write_text(build_sitemap(domain), encoding="utf-8")
+    update_robots(domain)
+    print("sitemap.xml written to", DIST / "sitemap.xml")
+    print("robots.txt updated with Sitemap line for", domain)
     return 0
+
 
 if __name__ == "__main__":
     sys.exit(main())

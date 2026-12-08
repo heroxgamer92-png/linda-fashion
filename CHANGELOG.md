@@ -78,3 +78,14 @@ _One line per change. Phase, date, what changed, tag. Secrets are never recorded
 - S8 FIXED: public.is_admin() did not check MFA (aal2). Updated it to require coalesce(auth.jwt()->>'aal','')='aal2' — applied to live DB with owner authorization, verified via pg_get_functiondef, saved as migration 2026_12_08_001_phase5_mfa_is_admin.sql.
 - S1/S3/S6/S7/S9/S11/S12 recorded as NOT RUN (need owner session / DB write / second account) — never claimed as passed. Full log: docs/security-test-log.md.
 - No site code/content/images/schema/deployment changed.
+
+## 2026-12-08 — Phase 6 (owner: "ابدأ المرحلة 6")
+- Pause-resilience snapshot fallback:
+  - tools/export_snapshot.py (new): exports published catalogue (published products + variants + approved images) to dist/catalog-snapshot.json via anon key; RLS guarantees no drafts/pending leak.
+  - catalog-store.js loadPublic(): falls back to the snapshot when the live DB fetch fails (showroom never blanks).
+  - build.py runs the exporter at the end of every build (best-effort).
+- tools/generate_sitemap.py (new): writes dist/sitemap.xml (public pages + published models) + robots Sitemap line; domain is a runtime argument, never hardcoded.
+- Canonical + Organization JSON-LD: build.py drives these from a configurable SITE_URL; left empty (no canonical) until a real domain exists.
+- docs/ops-and-backup.md (new): snapshot export, sitemap, canonical, DB+storage backup routine, Supabase free-tier pause/quota disclosure, keep-alive caveat.
+- Verified: snapshot 2 products / 9 variants / 41 approved images (no drafts leaked); snapshot HTTP 200; node --check OK; all key pages 200; sitemap valid XML; canonical absent when SITE_URL empty.
+- No content/images/data/schema/deploy changed.

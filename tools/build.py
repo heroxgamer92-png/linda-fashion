@@ -50,6 +50,12 @@ PAGES_META = {
 WHATSAPP_NUMBER = "201012452636"
 WA_LINK = "https://wa.me/" + WHATSAPP_NUMBER
 
+# Phase 6 — SEO canonical + structured data base URL.
+# Left EMPTY until a real domain exists. Never hardcode a purchased domain
+# here; set it at deploy time (or edit this one constant). When empty, no
+# absolute canonical / url is emitted (avoids pointing at a fake host).
+SITE_URL = ""
+
 WA_FLOAT = """<a class="wa-float" href="{wa_link}" target="_blank" rel="noopener" aria-label="WhatsApp">
   <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.9-.23.272-.53.43-.832.43a.89.89 0 0 1-.633-.311c-.453-.468-1.9-1.949-2.9-3.033-.567-.615-1.06-1.578-.6-2.53.263-.545 1.017-1.177 1.39-1.645.219-.274.28-.67.168-1.035-.373-1.266-1.037-2.596-2.087-3.274a1.18 1.18 0 0 0-.98-.173 1.95 1.95 0 0 0-.926.586c-.68.797-1.05 1.927-.868 3.02.135.82.556 1.975 2.49 4.153 1.486 1.675 3.337 3.087 5.6 4.147a7.2 7.2 0 0 0 2.63.805c1.196.109 2.408-.452 3.19-1.42a2.13 2.13 0 0 0 .266-1.294c-.302-.605-.92-1.512-1.137-1.898-.263-.464-.75-.437-1.132-.437M16.02 3C9.4 3 4 8.4 4 15.02c0 2.393.716 4.642 1.97 6.54L4.2 27.1a1 1 0 0 0 1.22 1.24l5.75-1.7a11.94 11.94 0 0 0 4.85 1.03C22.14 27.67 28 22.27 28 15.65S22.64 3 16.02 3m0 21.9c-1.6 0-3.14-.4-4.5-1.17l-.32-.19-3.32.98.99-3.24-.21-.34a10.13 10.13 0 0 1-1.6-5.38c0-5.59 4.55-10.14 10.16-10.14S26.2 10.02 26.2 15.6 21.63 24.9 16.02 24.9"/></svg>
 </a>
@@ -118,11 +124,28 @@ def main() -> int:
         out_path = DIST / out_rel
         out_path.parent.mkdir(parents=True, exist_ok=True)
 
+        # Canonical + Organization structured data (only when a real URL exists).
+        if SITE_URL and not is_admin:
+            canon = SITE_URL.rstrip("/") + "/" + out_rel
+            canon = canon.replace("/index.html", "/")
+            canonical_tag = '<link rel="canonical" href="%s">' % canon
+            org_jsonld = (
+                '<script type="application/ld+json">'
+                '{"@context":"https://schema.org","@type":"Organization",'
+                '"name":"LINDA FASHION","url":"%s"}'
+                '</script>' % SITE_URL.rstrip("/")
+            )
+        else:
+            canonical_tag = ""
+            org_jsonld = ""
+
         page_head = (head
                      .replace("{{TITLE}}", title)
                      .replace("{{DESC}}", desc)
                      .replace("{{ROOT}}", root_prefix)
-                     .replace("{{ROBOTS}}", '<meta name="robots" content="noindex,nofollow">' if is_admin else '<meta name="robots" content="index,follow">'))
+                     .replace("{{ROBOTS}}", '<meta name="robots" content="noindex,nofollow">' if is_admin else '<meta name="robots" content="index,follow">')
+                     .replace("{{CANONICAL}}", canonical_tag)
+                     .replace("{{ORG_JSONLD}}", org_jsonld))
         content = content.replace("{{ROOT}}", root_prefix)
 
         # Inject shared admin sidebar with active state
@@ -150,6 +173,20 @@ def main() -> int:
         print("built", out_path.relative_to(DIST))
 
     print("\nDone. Static site written to", DIST)
+
+    # Phase 6 — pause resilience: export the published catalogue to a static
+    # JSON snapshot so the public site can fall back to it if the database is
+    # paused. Best-effort: a network failure here must not fail the build.
+    try:
+        import subprocess
+        subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "export_snapshot.py"),
+             str(DIST / "catalog-snapshot.json")],
+            cwd=str(ROOT), check=False,
+        )
+    except Exception as exc:  # pragma: no cover — offline builds keep the old snapshot
+        print("note: snapshot export skipped (%s)" % exc)
+
     return 0
 
 if __name__ == "__main__":
