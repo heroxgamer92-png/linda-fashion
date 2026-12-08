@@ -49,3 +49,12 @@ _One line per change. Phase, date, what changed, tag. Secrets are never recorded
 - Proposed 4 derived colour tokens; **owner approved as-is**.
 - Applied tokens centrally in `assets/css/style.css`: added `--lf-ink #1F1B24`, `--lf-ivory-deep #EFEBE3`, `--lf-line #E3DED4`, `--lf-gold-text #7A5A2E`; re-pointed `--ink`, `--ivory-2`, `--line`, `--gold-ink` to them; replaced all hardcoded `#7A5E2C` with `var(--gold-ink)`. The 4 brand tokens (ivory/gold/plum/gray) **unchanged**.
 - Rebuilt `dist/`; verified 13/13 pages still HTTP 200. Committed `076ba27` and pushed to GitHub.
+
+## 2026-12-08 — Phase 2 (owner: "ابدأ المرحلة 2")
+- Accessibility/responsive foundations:
+  - assets/js/main.js: mobile menu now traps keyboard focus inside the open panel and returns focus to the hamburger on close (added focus trap + focus return; Escape/outside-click/link-close retained).
+  - assets/css/style.css: tap targets raised to >=44px — hamburger 42->44, lang-btn min-height 40->44, wa-chip 40->44.
+- Verified already present (confirmed): one h1/page, header/nav/main landmarks, skip-link, aria on hamburger + language, alt on all static + dynamically rendered images, gallery tablist/tab/aria-selected, 39 logical CSS properties, prefers-reduced-motion blocks, reveal fallback that never hides content.
+- node --check main.js OK; rebuilt dist; all 10 key pages HTTP 200.
+- Not measured: real-device 360/390/768/1280 rendering (no headless browser) — deferred to Phase 7 device matrix.
+- Committed ce964a8 and pushed to GitHub.
