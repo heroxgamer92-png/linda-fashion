@@ -70,17 +70,18 @@
     var wrap = document.createElement('div');
     wrap.className = 'hero-particles';
     wrap.setAttribute('aria-hidden', 'true');
-    var count = window.matchMedia && window.matchMedia('(max-width: 768px)').matches ? 6 : 18;
+    var count = window.matchMedia && window.matchMedia('(max-width: 768px)').matches ? 4 : 10;
     for (var i = 0; i < count; i++) {
       var dot = document.createElement('span');
-      var size = 3 + (i % 4) * 2; // 3-9px
+      var size = 2 + (i % 3) * 2; // 2-6px — fine flecks, not heavy dots
       dot.style.width = size + 'px';
       dot.style.height = size + 'px';
       dot.style.left = (Math.random() * 100).toFixed(2) + '%';
-      dot.style.top = (40 + Math.random() * 60).toFixed(2) + '%';
-      var dur = (5 + Math.random() * 4).toFixed(1);
+      dot.style.top = (45 + Math.random() * 55).toFixed(2) + '%';
+      var dur = (9 + Math.random() * 5).toFixed(1); // slow, 9-14s
       dot.style.animationDuration = dur + 's';
-      dot.style.animationDelay = (Math.random() * 4).toFixed(1) + 's';
+      dot.style.setProperty('--lf-dot-dur', dur + 's');
+      dot.style.animationDelay = (Math.random() * 8).toFixed(1) + 's';
       wrap.appendChild(dot);
     }
     hero.appendChild(wrap);

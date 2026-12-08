@@ -272,20 +272,20 @@ html[dir="rtl"] .scroll-cue { transform:translateX(50%); }
 .scroll-cue::after { content:""; width:1px; height:2.2rem; background: linear-gradient(var(--gold), transparent); animation: cue 2.4s var(--ease) infinite; }
 @keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 45% { transform: scaleY(1); transform-origin: top; } 55% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
-/* ---------- Phase 7: hero gold particles (E2) ----------
-   12-24 tiny drifting gold dots, aria-hidden, pointer-events:none.
+/* ---------- Phase 7: hero gold particles (E2) — refined, quiet-luxury ----------
+   Subtle drifting gold flecks, aria-hidden, pointer-events:none.
    Paused via .is-paused (off-screen / tab hidden) and fully off for reduced motion. */
 .hero-particles { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .hero-particles span {
   position: absolute; display: block; border-radius: 50%;
-  background: radial-gradient(circle, rgba(212,175,124,.85) 0%, rgba(212,175,124,0) 70%);
-  opacity: 0; animation: lfDotDrift var(--dur-base, 6s) var(--ease) infinite;
+  background: radial-gradient(circle, rgba(212,175,124,.55) 0%, rgba(212,175,124,0) 72%);
+  opacity: 0; animation: lfDotDrift var(--lf-dot-dur, 11s) var(--ease) infinite;
 }
 @keyframes lfDotDrift {
-  0%   { opacity: 0; transform: translate3d(0, 0, 0) scale(.6); }
-  15%  { opacity: .8; }
-  85%  { opacity: .8; }
-  100% { opacity: 0; transform: translate3d(0, -2.2rem, 0) scale(1); }
+  0%   { opacity: 0; transform: translate3d(0, 0, 0) scale(.5); }
+  20%  { opacity: .35; }
+  80%  { opacity: .3; }
+  100% { opacity: 0; transform: translate3d(0, -3rem, 0) scale(1); }
 }
 .hero-particles.is-paused span { animation-play-state: paused; }
 
