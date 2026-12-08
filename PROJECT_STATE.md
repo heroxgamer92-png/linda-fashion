@@ -9,7 +9,7 @@ _Agent-maintained continuity file. Update before ending every turn. Read this fi
 | Brief phase | Scope | Status |
 |---|---|---|
 | 0 | Inspect, back up, baseline, capability tests, workspace plan | **DONE (audit only)** — awaiting owner approval of report + cleanup list |
-| 1 | Architecture/content model confirmation; derived tokens proposal | Not started |
+| 1 | Architecture/content model confirmation; derived tokens proposal | **DONE** — research notes + derived tokens approved & applied centrally (2026-12-08) |
 | 2 | Tokens, layout consistency, responsive + accessibility foundations | Not started (earlier visual build exists — verify, do not rebuild) |
 | 3 | Motion system | Not started |
 | 4 | Winter/Summer catalogue, variants, galleries; ONE sample image set per model for approval | Not started (earlier "Phase 4 images" belongs here) |

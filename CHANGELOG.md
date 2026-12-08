@@ -42,3 +42,10 @@ _One line per change. Phase, date, what changed, tag. Secrets are never recorded
 - `update_auth_config` applied: site_url → `http://localhost:8123`; uri_allow_list cleaned to `localhost:8123`, `127.0.0.1:8123` (+ supabase.co); all dead tunnels removed; all other fields re-supplied unchanged (signup disabled, email on, TOTP on).
 - Verified persisted via `get_auth_config`.
 - Honest limitation: localhost:8123 is reachable only inside the sandbox. Owner-phone auth flows (password reset/login) still require a real public URL — host choice pending (Cloudflare Pages = leading free option, needs owner account).
+
+## 2026-12-08 — Phase 1 (owner: "ابدأ المرحلة 1")
+- Completed reference research → `docs/research-notes.md` (opened The Row, TOTEME, Leem, Mauzan, Abadia, Mytheresa; 3 adopted + 3 rejected principles).
+- Confirmed architecture & content model (static site + Supabase + self-hosted fonts; matches brief font plan).
+- Proposed 4 derived colour tokens; **owner approved as-is**.
+- Applied tokens centrally in `assets/css/style.css`: added `--lf-ink #1F1B24`, `--lf-ivory-deep #EFEBE3`, `--lf-line #E3DED4`, `--lf-gold-text #7A5A2E`; re-pointed `--ink`, `--ivory-2`, `--line`, `--gold-ink` to them; replaced all hardcoded `#7A5E2C` with `var(--gold-ink)`. The 4 brand tokens (ivory/gold/plum/gray) **unchanged**.
+- Rebuilt `dist/`; verified 13/13 pages still HTTP 200. Committed `076ba27` and pushed to GitHub.
