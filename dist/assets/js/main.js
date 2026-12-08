@@ -58,6 +58,73 @@
   /* Fallback: never leave content invisible (e.g. IO quirks, embedded webviews) */
   window.setTimeout(function () { revealEls.forEach(function (el) { el.classList.add('in'); }); }, 700);
 
+  /* ---------- Phase 7: hero gold particles (E2) ----------
+     12-24 tiny drifting gold dots. Paused off-screen / hidden tab.
+     Skipped for reduced-motion and save-data. aria-hidden + pointer-events:none. */
+  (function initHeroParticles() {
+    var hero = document.querySelector('.hero');
+    if (!hero) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var saveData = (navigator.connection && navigator.connection.saveData);
+    if (reduce || saveData) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'hero-particles';
+    wrap.setAttribute('aria-hidden', 'true');
+    var count = window.matchMedia && window.matchMedia('(max-width: 768px)').matches ? 6 : 18;
+    for (var i = 0; i < count; i++) {
+      var dot = document.createElement('span');
+      var size = 3 + (i % 4) * 2; // 3-9px
+      dot.style.width = size + 'px';
+      dot.style.height = size + 'px';
+      dot.style.left = (Math.random() * 100).toFixed(2) + '%';
+      dot.style.top = (40 + Math.random() * 60).toFixed(2) + '%';
+      var dur = (5 + Math.random() * 4).toFixed(1);
+      dot.style.animationDuration = dur + 's';
+      dot.style.animationDelay = (Math.random() * 4).toFixed(1) + 's';
+      wrap.appendChild(dot);
+    }
+    hero.appendChild(wrap);
+    var raf = null;
+    var pause = function () { if (!raf) { wrap.classList.add('is-paused'); } };
+    var resume = function () { if (raf) { wrap.classList.remove('is-paused'); } };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? resume() : pause(); }); }, { threshold: 0 }).observe(hero);
+    }
+    document.addEventListener('visibilitychange', function () { document.hidden ? pause() : resume(); });
+  })();
+
+  /* ---------- Phase 7: gentle hero parallax (E2) ----------
+     0.9x scroll drift, capped at 24px, one passive rAF. Disabled under
+     768px, for coarse pointers, and for reduced-motion. */
+  (function initHeroParallax() {
+    var media = document.querySelector('.hero-media');
+    if (!media || !media.querySelector('img')) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    var narrow = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+    if (reduce || coarse || narrow) return;
+    var img = media.querySelector('img');
+    media.classList.add('is-parallax');
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var rect = media.getBoundingClientRect();
+      var vh = window.innerHeight || 1;
+      // progress 0 (top) .. 1 (scrolled past)
+      var progress = Math.min(1, Math.max(0, -rect.top / vh));
+      var y = (progress * 24) * 0.9; // 0.9x, capped 24px
+      img.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
+    };
+    var onScroll = function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+  })();
+
   /* ---------- Footer year ---------- */
   $$('.js-year').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
 
