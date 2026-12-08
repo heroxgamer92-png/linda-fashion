@@ -11,7 +11,7 @@ _Agent-maintained continuity file. Update before ending every turn. Read this fi
 | 0 | Inspect, back up, baseline, capability tests, workspace plan | **DONE (audit only)** — awaiting owner approval of report + cleanup list |
 | 1 | Architecture/content model confirmation; derived tokens proposal | **DONE** — research notes + derived tokens approved & applied centrally (2026-12-08) |
 | 2 | Tokens, layout consistency, responsive + accessibility foundations | **DONE** — mobile menu focus trap + focus return, tap targets ≥44px (2026-12-08) |
-| 3 | Motion system | Not started |
+| 3 | Motion system | **DONE** — unified duration tokens (--dur-fast/base/slow) wired to transitions; reduced-motion coverage kept (2026-12-08) |
 | 4 | Winter/Summer catalogue, variants, galleries; ONE sample image set per model for approval | Not started (earlier "Phase 4 images" belongs here) |
 | 5 | Admin, MFA, policies, security tests S1–S12 | Code exists locally (admin + auth); **live DB is PAUSED** — tests not run |
 | 6 | SEO, performance, snapshot fallback, operations | Partially present (robots.txt); sitemap not generated |

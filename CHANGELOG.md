@@ -58,3 +58,12 @@ _One line per change. Phase, date, what changed, tag. Secrets are never recorded
 - node --check main.js OK; rebuilt dist; all 10 key pages HTTP 200.
 - Not measured: real-device 360/390/768/1280 rendering (no headless browser) — deferred to Phase 7 device matrix.
 - Committed ce964a8 and pushed to GitHub.
+
+## 2026-12-08 — Phase 3 (owner: "ابدأ")
+- Unified restrained motion system:
+  - assets/css/style.css: added duration tokens --dur-fast (.2s), --dur-base (.3s), --dur-slow (.7s).
+  - Wired 11 .25s transitions -> var(--dur-fast), 7 .3s transitions -> var(--dur-base), reveal -> var(--dur-slow).
+  - Confirmed already present: only 4 keyframes (hero cue, gallery fade, skeleton shimmer, modal fade), no parallax/rAF/ambient FX, central global prefers-reduced-motion block that zeroes animations/transitions and forces .reveal visible.
+- CSS brace balance OK (661/661); rebuilt dist; all 10 key pages HTTP 200; tokens present in built CSS.
+- No JS/content/image/data/schema/deploy changed.
+- Committed 491a7af and pushed to GitHub.
