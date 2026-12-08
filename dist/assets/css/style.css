@@ -29,20 +29,27 @@
 /* ---------- Tokens ---------- */
 :root {
   --ivory:        #F8F7F4;
-  --ivory-2:      #F1EEE7;   /* deeper warm ivory — cards */
+  --ivory-2:      var(--lf-ivory-deep);  /* deeper warm ivory — cards (derived) */
   --ivory-3:      #EAE6DC;   /* deepest ivory — placeholders */
   --cream:        #FDFCF9;   /* lightest surface */
   --gold:         #D4AF7C;
   --gold-light:   #E7CDA3;
   --gold-deep:    #9C7433;   /* borders/focus/icons on ivory (3:1 non-text) */
-  --gold-ink:     #7A5E2C;   /* champagne-gold for SMALL TEXT on ivory (AA 5.66) */
+  --gold-ink:     var(--lf-gold-text);  /* champagne-gold for SMALL TEXT on ivory (AA) — derived */
   --gold-grad:    linear-gradient(160deg, #EFDCA9 0%, #D4AF7C 42%, #A87F49 100%);
   --plum:         #2E1A3F;
   --plum-2:       #3C274E;
   --plum-deep:    #241129;
   --gray:         #6B6B6B;
-  --ink:          #332E3A;   /* body text on ivory */
-  --line:         rgba(46, 26, 63, .16);
+
+  /* ---- Derived tokens (owner-approved 2026-12-08, Phase 1) ----
+     Centralised from scattered hex; the 4 brand tokens above are unchanged. */
+  --lf-ink:        #1F1B24;   /* body text on ivory (15.8:1 AA) */
+  --lf-ivory-deep: #EFEBE3;   /* alternate sections, image mats */
+  --lf-line:       #E3DED4;   /* dividers, input borders */
+  --lf-gold-text:  #7A5A2E;   /* the only gold-family colour for text on ivory (5.9:1 AA) */
+  --ink:          var(--lf-ink);    /* body text on ivory — derived */
+  --line:        var(--lf-line);    /* dividers, input borders — derived */
   --line-gold:    rgba(212, 175, 124, .55);
   --shadow-sm:    0 1px 2px rgba(36,17,41,.08), 0 4px 14px rgba(36,17,41,.07);
   --shadow-md:    0 8px 28px rgba(36,17,41,.14), 0 2px 6px rgba(36,17,41,.08);
@@ -361,7 +368,7 @@ html[lang="ar"] .slot-label { letter-spacing: .02em; }
 .badge { font-size: .62rem; font-weight: 700; letter-spacing: .08em; border-radius: var(--r-pill); padding: .18rem .55rem; }
 .badge-available { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-line); }
 .badge-unavailable { background: var(--bad-bg); color: var(--bad-ink); border: 1px solid var(--bad-line); }
-.badge-featured { background: #FBF3DF; color: #7A5E2C; border: 1px solid var(--line-gold); }
+.badge-featured { background: #FBF3DF; color: var(--gold-ink); border: 1px solid var(--line-gold); }
 
 /* ==========================================================================
    PRODUCT DETAIL
@@ -921,7 +928,7 @@ html[lang="ar"] .season-card-cta { letter-spacing: .02em; text-transform: none; 
 .chip-published { background:var(--ok-bg); color:var(--ok-ink); border-color:var(--ok-line); }
 .chip-draft { background:var(--sand-tint); color:var(--sand-ink); border-color:var(--line-gold); }
 .chip-archived { background:#ECEFF1; color:#4A5568; border-color:#CBD5E0; }
-.chip-warn { background:#FFF4D6; color:#7A5E2C; border-color:#E7CDA3; }
+.chip-warn { background:#FFF4D6; color:var(--gold-ink); border-color:#E7CDA3; }
 .chip-empty { background:var(--ivory-3); color:var(--gray); border-color:var(--line); }
 
 .btn-mini { font-size:.68rem; padding:.32rem .65rem; border-radius:var(--r-pill); }
@@ -931,7 +938,7 @@ html[lang="ar"] .season-card-cta { letter-spacing: .02em; text-transform: none; 
 .btn-ghost-danger:hover { background:var(--bad-bg); }
 .btn-ghost-light { background:transparent; border:1px solid rgba(248,247,244,.35); color:rgba(248,247,244,.85); border-radius:var(--r-sm); font-size:.78rem; padding:.45rem .7rem; display:inline-flex; align-items:center; gap:.45rem; }
 .btn-ghost-light:hover { background:rgba(248,247,244,.1); color:var(--ivory); }
-.btn-warn { background:#7A5E2C; color:#fff; border-color:#7A5E2C; }
+.btn-warn { background:var(--gold-ink); color:#fff; border-color:var(--gold-ink); }
 
 /* ---------- modal ---------- */
 .modal-backdrop { position:fixed; inset:0; z-index:80; background:rgba(18,8,22,.62); backdrop-filter:blur(3px); display:grid; place-items:center; padding:1rem; animation:modal-fade .18s var(--ease); }
@@ -983,7 +990,7 @@ html[lang="ar"] .season-card-cta { letter-spacing: .02em; text-transform: none; 
 .icon-btn.icon-danger:hover { background:var(--bad-bg); border-color:var(--bad-line); }
 .season-pill { font-size:.66rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:.18rem .55rem; border-radius:var(--r-pill); }
 .season-winter { background:#E8EDF5; color:#2C3E5F; }
-.season-summer { background:#FDEED3; color:#7A5E2C; }
+.season-summer { background:#FDEED3; color:var(--gold-ink); }
 .season-none { background:var(--ivory-3); color:var(--gray); }
 .empty-state.empty-error { color:var(--bad-ink); }
 
