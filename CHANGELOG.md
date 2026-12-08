@@ -89,3 +89,13 @@ _One line per change. Phase, date, what changed, tag. Secrets are never recorded
 - docs/ops-and-backup.md (new): snapshot export, sitemap, canonical, DB+storage backup routine, Supabase free-tier pause/quota disclosure, keep-alive caveat.
 - Verified: snapshot 2 products / 9 variants / 41 approved images (no drafts leaked); snapshot HTTP 200; node --check OK; all key pages 200; sitemap valid XML; canonical absent when SITE_URL empty.
 - No content/images/data/schema/deploy changed.
+
+## 2026-12-08 — Phase 7 (owner: "ابدأ المرحلة 7")
+- Full regression: rebuild; all 13 pages + key assets (css/js/fonts/snapshot/robots) HTTP 200; no broken internal links.
+- Accessibility (code-level): one h1/page, heading order h1->h2->h3 no skips, landmarks header/nav/main/footer, admin noindex vs public index, skip-link/focus-visible/aria, prefers-reduced-motion, RTL-safe logical properties, EN/AR lang switch. Real-device keyboard/screen-reader/contrast NOT measured (no headless browser).
+- Catalogue/images: snapshot 2 published products / 9 variants / 41 approved images, no drafts/pending leaked.
+- Security: S10 passed; S8 fixed (is_admin requires aal2); S1/S3/S6/S7/S9/S11/S12 NOT run (need owner session) — recorded as not run.
+- Performance (LCP/CLS/INP): NOT MEASURED (no headless browser) — goals only, must measure on real device.
+- Backup/rollback/recovery: release tag v0.1.0 created+pushed; media manifest staging/media-manifest.sha256 (41 images, SHA-256, verified OK); DB export routine documented in docs/ops-and-backup.md.
+- Owner handover: Arabic guide staging/owner-guide-ar.md (sign-in/MFA, add model, season, colours, upload+pending, preview, publish/unpublish, WhatsApp, blank-site/login recovery, rollback, who to ask).
+- Deploy NOT done (owner reversed deploy approval). Release candidate pending owner device/session steps.

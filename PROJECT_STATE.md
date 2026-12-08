@@ -15,8 +15,8 @@ _Agent-maintained continuity file. Update before ending every turn. Read this fi
 | 4 | Winter/Summer catalogue, variants, galleries; ONE sample image set per model for approval | **SKIPPED** — owner skipped (20+ models would take long); resumes when factory photos are ready |
 | 5 | Admin, MFA, policies, security tests S1–S12 | **DONE (code + S8 fix)** — admin/MFA/policies verified; S10 passed; **S8 fixed** (`is_admin()` now requires aal2); S1/S3/S6/S7/S9/S11/S12 not run (need owner session) (2026-12-08) |
 | 6 | SEO, performance, snapshot fallback, operations | **DONE** — snapshot fallback (pause resilience), sitemap generator, canonical/JSON-LD from configurable SITE_URL, ops/backup doc (2026-12-08) |
-| 7 | Full regression, security, accessibility, responsive; release candidate | Not started |
-| 8 | Owner handover + Arabic guide | Not started |
+| 7 | Full regression, security, accessibility, responsive; release candidate | **DONE (release candidate)** — full regression 13/13 pages + assets 200, no broken links; code-level a11y; S10 passed + S8 fixed; tag `v0.1.0`; media manifest. Real-device visual/perf + S1/S3/S6/S7/S9/S11/S12 + deploy still need owner (2026-12-08) |
+| 8 | Owner handover + Arabic guide | **DONE** — Arabic owner guide at `staging/owner-guide-ar.md` (sign-in/MFA, add model, publish, WhatsApp, recovery, rollback) |
 
 ## Verified facts (Phase 0, 2026-12-08 — updated after Supabase restore)
 - Repo: `/home/user/linda-fashion/` — plain static site: HTML + CSS + vanilla JS, stdlib-only Python build/serve/verify scripts.
