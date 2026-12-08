@@ -67,3 +67,14 @@ _One line per change. Phase, date, what changed, tag. Secrets are never recorded
 - CSS brace balance OK (661/661); rebuilt dist; all 10 key pages HTTP 200; tokens present in built CSS.
 - No JS/content/image/data/schema/deploy changed.
 - Committed 491a7af and pushed to GitHub.
+
+## 2026-12-08 — Phase 5 (owner: skip Phase 4, start Phase 5)
+- Admin/MFA/policies/security-tests S1-S12 review:
+  - Verified browser client uses only the publishable anon key (no service-role/secret key).
+  - Verified login flow (email+password -> TOTP) and admin guard (requireAdmin -> is_admin) in admin-*.js.
+  - Verified live DB: RLS on all 5 tables, 8 policies, buckets catalog-public/catalog-private present, TOTP enroll+verify ON, sign-up/anonymous disabled, refresh rotation ON.
+  - Confirmed WhatsApp is already settings-driven at runtime from site_settings (no fix needed).
+- S10 PASSED: repo/build scan found no service-role keys, secrets, .env, or secret files.
+- S8 FIXED: public.is_admin() did not check MFA (aal2). Updated it to require coalesce(auth.jwt()->>'aal','')='aal2' — applied to live DB with owner authorization, verified via pg_get_functiondef, saved as migration 2026_12_08_001_phase5_mfa_is_admin.sql.
+- S1/S3/S6/S7/S9/S11/S12 recorded as NOT RUN (need owner session / DB write / second account) — never claimed as passed. Full log: docs/security-test-log.md.
+- No site code/content/images/schema/deployment changed.

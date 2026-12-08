@@ -12,8 +12,8 @@ _Agent-maintained continuity file. Update before ending every turn. Read this fi
 | 1 | Architecture/content model confirmation; derived tokens proposal | **DONE** — research notes + derived tokens approved & applied centrally (2026-12-08) |
 | 2 | Tokens, layout consistency, responsive + accessibility foundations | **DONE** — mobile menu focus trap + focus return, tap targets ≥44px (2026-12-08) |
 | 3 | Motion system | **DONE** — unified duration tokens (--dur-fast/base/slow) wired to transitions; reduced-motion coverage kept (2026-12-08) |
-| 4 | Winter/Summer catalogue, variants, galleries; ONE sample image set per model for approval | Not started (earlier "Phase 4 images" belongs here) |
-| 5 | Admin, MFA, policies, security tests S1–S12 | Code exists locally (admin + auth); **live DB is PAUSED** — tests not run |
+| 4 | Winter/Summer catalogue, variants, galleries; ONE sample image set per model for approval | **SKIPPED** — owner skipped (20+ models would take long); resumes when factory photos are ready |
+| 5 | Admin, MFA, policies, security tests S1–S12 | **DONE (code + S8 fix)** — admin/MFA/policies verified; S10 passed; **S8 fixed** (`is_admin()` now requires aal2); S1/S3/S6/S7/S9/S11/S12 not run (need owner session) (2026-12-08) |
 | 6 | SEO, performance, snapshot fallback, operations | Partially present (robots.txt); sitemap not generated |
 | 7 | Full regression, security, accessibility, responsive; release candidate | Not started |
 | 8 | Owner handover + Arabic guide | Not started |
