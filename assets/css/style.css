@@ -1108,6 +1108,10 @@ html[lang="ar"] .season-card-cta { letter-spacing: .02em; text-transform: none; 
 .settings-section { font-family:var(--font-en-head); font-size:1.05rem; color:var(--plum-deep); margin:0 0 .5rem; }
 .settings-actions { display:flex; gap:.6rem; align-items:center; margin-top:.7rem; }
 .twofa-status { margin:.5rem 0; }
+.twofa-list { list-style:none; margin:.4rem 0 0; padding:0; display:grid; gap:.4rem; }
+.twofa-list li { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; }
+.mfa-qr-wrap { display:flex; justify-content:center; margin:.6rem 0; }
+.mfa-qr { background:#fff; padding:8px; border:1px solid var(--line); border-radius:var(--r-sm); }
 .secret-box { display:block; background:var(--plum-deep); color:var(--champagne-2); padding:.7rem .9rem; border-radius:var(--r-sm); font-family:ui-monospace,monospace; font-size:.9rem; letter-spacing:.12em; word-break:break-all; margin:.4rem 0; user-select:all; }
 .secret-uri { font-size:.62rem; word-break:break-all; font-family:ui-monospace,monospace; }
 .twofa-verify { display:flex; gap:.5rem; align-items:flex-end; flex-wrap:wrap; margin-top:.5rem; }

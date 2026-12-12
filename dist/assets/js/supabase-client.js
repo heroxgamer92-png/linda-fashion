@@ -226,12 +226,17 @@
   }
 
   /* ---------- MFA (TOTP; Supabase free plan) ---------- */
-  async function listFactors() { return request('/auth/v1/factors', { method: 'GET' }); }
+  /* Same source as supabase-js listFactors(): the factors array on GET /auth/v1/user. */
+  async function listFactors() {
+    var u = await request('/auth/v1/user', { method: 'GET' });
+    return (u && Array.isArray(u.factors)) ? u.factors : [];
+  }
 
   async function enrollTOTP() {
     return request('/auth/v1/factors', {
       method: 'POST',
-      body: JSON.stringify({ factor_type: 'totp', friendly_name: 'LINDA FASHION owner' })
+      /* friendly_name must be unique per user — stamp it so a second device can be added */
+      body: JSON.stringify({ factor_type: 'totp', issuer: 'LINDA FASHION', friendly_name: 'LINDA FASHION ' + new Date().toISOString().slice(0, 16).replace('T', ' ') })
     });
   }
 

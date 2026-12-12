@@ -33,7 +33,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="../assets/img/favicon-180.png">
-<link rel="stylesheet" href="../assets/css/style.css?v=8344cc875b">
+<link rel="stylesheet" href="../assets/css/style.css?v=0cf898b2e7">
 <body class="page-admin-settings admin">
 <header class="site-header" id="top">
   <div class="skip-links"><a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a></div>
@@ -147,9 +147,10 @@
     <!-- Two-step verification -->
     <section class="panel settings-panel" aria-labelledby="twofa-title">
       <h2 class="settings-section" id="twofa-title" data-i18n="admin.twoFactor">Two-step verification</h2>
-      <p class="field-hint" data-i18n="admin.twoFactorSub">Add an authenticator app (free) — after your password, you will be asked for a 6-digit code. Optional, recommended.</p>
+      <p class="field-hint" data-i18n="admin.twoFactorSub">Required for the admin area. After your password you are asked for the 6-digit code from your authenticator app. You can add a second phone, but the last authenticator cannot be removed.</p>
       <div id="twofa-status" class="twofa-status" aria-live="polite"></div>
       <div id="twofa-enroll-box" hidden>
+        <div class="mfa-qr-wrap"><img id="twofa-qr" class="mfa-qr" alt="QR code for your authenticator app" width="200" height="200" hidden></div>
         <p class="field-hint" data-i18n="admin.twoFactorSecret">If you cannot scan, type this secret into your authenticator app:</p>
         <code class="secret-box" id="twofa-secret"></code>
         <p class="field-hint secret-uri" id="twofa-uri"></p>
@@ -160,7 +161,7 @@
         </form>
       </div>
       <div class="settings-actions">
-        <button type="button" class="btn btn-outline" id="twofa-toggle-btn" data-i18n="admin.twoFactorEnable">Set up authenticator app</button>
+        <button type="button" class="btn btn-outline" id="twofa-toggle-btn">Set up authenticator app</button>
       </div>
     </section>
 
@@ -233,11 +234,11 @@
 </footer>
 
 
-<script src="../assets/js/i18n.js?v=0e7483f7cb"></script>
+<script src="../assets/js/i18n.js?v=fd69d9b575"></script>
 <script src="../assets/js/catalog.js?v=a1ac68ca46"></script>
-<script src="../assets/js/supabase-client.js?v=b746520662"></script>
+<script src="../assets/js/supabase-client.js?v=8608940563"></script>
 <script src="../assets/js/admin-common.js?v=ffedf892e0"></script>
-<script src="../assets/js/admin-settings.js?v=7b2aaf389a"></script>
+<script src="../assets/js/admin-settings.js?v=83f17acf9d"></script>
 <script src="../assets/js/main.js?v=1f7b018923"></script>
 </body>
 </html>
