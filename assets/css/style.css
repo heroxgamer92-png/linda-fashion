@@ -403,6 +403,11 @@ html[lang="ar"] .slot-label { letter-spacing: .02em; }
 .product-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
 .gallery-main { position: relative; }
 .gallery-main .slot { aspect-ratio: 4 / 5; }
+.gallery-main { touch-action: pan-y; }
+.gal-count { position: absolute; z-index: 4; top: .7rem; inset-inline-end: .7rem; padding: .2rem .65rem; border-radius: var(--r-pill); background: rgba(46,26,63,.55); color: #F8F7F4; font-size: .72rem; font-weight: 600; letter-spacing: .08em; backdrop-filter: blur(3px); unicode-bidi: isolate; }
+.gallery-frame img + img { position: absolute; inset: 0; }
+.gallery-fade.is-swap { animation: none; opacity: 0; transition: opacity .3s var(--ease); }
+.gallery-fade.is-swap.is-in { opacity: 1; }
 .slot-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; margin-top: .75rem; }
 .slot-tab {
   border: 1px solid var(--line); background: var(--ivory-2); border-radius: var(--r-sm);

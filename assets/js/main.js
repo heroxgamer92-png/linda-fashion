@@ -707,6 +707,50 @@
     var tabs = $$('.slot-tab', root);
     var mainSlot = $('#gallery-main-slot');
     var prevBtn = $('#gal-prev'), nextBtn = $('#gal-next');
+    var galleryEl = $('#gallery-main'), countEl = $('#gal-count');
+    var swapToken = 0;
+    var reduceGal = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var isRtl = function () { return document.documentElement.dir === 'rtl'; };
+    /* Swap the main photo only once the new one is decoded, then cross-fade over 300 ms.
+       First paint, preview chips and reduced motion use a plain replace. */
+    function swapImage(src, alt, chip) {
+      var frame = mainSlot.querySelector('.gallery-frame');
+      var old = frame && frame.querySelector('img');
+      var token = ++swapToken;
+      if (!old || chip || reduceGal) {
+        mainSlot.innerHTML = '<span class="gallery-frame"><img class="gallery-fade" src="' + escapeAttr(src) + '" alt="' + alt + '" style="width:100%;height:100%;object-fit:cover;border-radius:var(--r-md)">' + chip + '</span>';
+        return;
+      }
+      if (old.getAttribute('src') === src) return;
+      var img = new Image();
+      img.className = 'gallery-fade is-swap';
+      img.setAttribute('alt', alt.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'));
+      img.setAttribute('style', old.getAttribute('style'));
+      img.src = src;
+      var ready = img.decode ? img.decode() : Promise.resolve();
+      ready.catch(function () {}).then(function () {
+        if (token !== swapToken) return; /* a newer view was asked for meanwhile */
+        frame.appendChild(img);
+        window.requestAnimationFrame(function () { img.classList.add('is-in'); });
+        window.setTimeout(function () {
+          $$('img', frame).forEach(function (el) { if (el !== img) el.remove(); });
+          img.classList.remove('is-swap', 'is-in');
+        }, 340);
+      });
+    }
+    function updateCount() {
+      if (!countEl) return;
+      var vis = visibleSlots(state.color).filter(function (k) { var s = slotOf(k); return s && typeof s !== 'object'; });
+      var i = vis.indexOf(state.slot);
+      countEl.hidden = !product || vis.length < 2 || i === -1;
+      if (!countEl.hidden) countEl.textContent = LF.formatNum(i + 1) + ' / ' + LF.formatNum(vis.length);
+    }
+    function preloadNext() {
+      var vis = visibleSlots(state.color);
+      var i = vis.indexOf(state.slot);
+      var next = slotOf(vis[(i + 1) % vis.length]);
+      if (next && typeof next === 'string') { var pre = new Image(); pre.decoding = 'async'; pre.src = next; }
+    }
     var state = { color: 'original', slot: 'modelFront' };
 
     var colors = product && product.colors ? product.colors : [];
@@ -778,9 +822,9 @@
         var meta = (product.imageMeta && product.imageMeta[state.color] || {})[key];
         var chip = (window.LF_PREVIEW && meta && meta.status === 'pending')
           ? '<span class="pending-chip">' + t('admin.pendingChip') + '</span>' : '';
-        mainSlot.innerHTML = src
-          ? '<span class="gallery-frame"><img class="gallery-fade" src="' + escapeAttr(src) + '" alt="' + alt + '" style="width:100%;height:100%;object-fit:cover;border-radius:var(--r-md)">' + chip + '</span>'
-          : slotHTML(label, null, IMAGE_ORDER.indexOf(key) + 1);
+        if (src) { swapImage(src, alt, chip); } else { swapToken++; mainSlot.innerHTML = slotHTML(label, null, IMAGE_ORDER.indexOf(key) + 1); }
+        updateCount();
+        if (src) preloadNext();
       }
       tabs.forEach(function (tab) { tab.setAttribute('aria-selected', tab.getAttribute('data-slot') === key ? 'true' : 'false'); });
     }
@@ -830,6 +874,29 @@
     }
     if (prevBtn) prevBtn.addEventListener('click', function () { step(-1); });
     if (nextBtn) nextBtn.addEventListener('click', function () { step(1); });
+    /* Swipe on the photo (vertical scrolling is left to the browser) and arrow keys
+       anywhere in the gallery. In Arabic "next" is towards the left. */
+    if (galleryEl) {
+      var sx = null, sy = 0;
+      galleryEl.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
+      galleryEl.addEventListener('pointercancel', function () { sx = null; });
+      galleryEl.addEventListener('pointerup', function (e) {
+        if (sx === null) return;
+        var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        var forward = dx < 0; if (isRtl()) forward = !forward;
+        step(forward ? 1 : -1);
+      });
+      var galleryBox = galleryEl.parentNode;
+      galleryBox.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        var forward = e.key === 'ArrowRight'; if (isRtl()) forward = !forward;
+        e.preventDefault();
+        step(forward ? 1 : -1);
+        var sel = galleryBox.querySelector('.slot-tab[aria-selected="true"]');
+        if (sel && e.target.classList.contains('slot-tab')) sel.focus();
+      });
+    }
 
     if (id && !product && notFound) {
       notFound.hidden = false;
