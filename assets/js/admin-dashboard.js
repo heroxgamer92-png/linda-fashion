@@ -75,7 +75,7 @@
       html += '<button type="button" class="icon-btn" data-action="restore" data-id="' + id + '" title="' + escapeHtml(t('admin.restore') || 'Restore') + '" aria-label="' + escapeHtml(t('admin.restore') || 'Restore') + '">' +
         '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>';
     }
-    html += '<button type="button" class="icon-btn icon-danger" data-action="delete" data-id="' + id + '" title="' + escapeHtml(t('admin.delete')) + '" aria-label="' + escapeHtml(t('admin.delete')) + '">' +
+    if (status !== 'published') html += '<button type="button" class="icon-btn icon-danger" data-action="delete" data-id="' + id + '" title="' + escapeHtml(t('admin.delete')) + '" aria-label="' + escapeHtml(t('admin.delete')) + '">' +
       '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>';
     html += '</div>';
     return html;
@@ -128,22 +128,16 @@
   async function setStatus(p, status, confirmOpts, successKey) {
     var ok = await window.LF_ADMIN.lfConfirm(confirmOpts);
     if (!ok) return;
-    try {
-      await window.LINDA_SB.rest('products?id=eq.' + encodeURIComponent(p.id), {
-        method: 'PATCH',
-        body: JSON.stringify({ status: status }),
-        headers: { 'Prefer': 'return=minimal' }
-      });
-      if (status === 'published') await window.LF_ADMIN.syncBuckets(p.id, true);
-      else if (status === 'archived' || status === 'draft') await window.LF_ADMIN.syncBuckets(p.id, false);
-      window.lfToast(t(successKey));
-      await load();
-    } catch (e) {
-      window.lfToast((e && e.message) || t('admin.genericError'));
-    }
+    var res = status === 'published'
+      ? await window.LF_ADMIN.publishProduct(p.id)
+      : await window.LF_ADMIN.unpublishProduct(p.id, status);
+    window.lfToast(t(res.ok && !res.warn ? (res.messageKey || successKey) : res.messageKey));
+    try { await load(); } catch (e) { /* load() shows its own error */ }
   }
 
   async function onPublish(p) {
+    var blocker = window.LF_ADMIN.publishBlocker(p);
+    if (blocker) { window.lfToast(t(blocker)); return; }
     var c = window.LF_ADMIN.completeness(p);
     var body = '<p>' + escapeHtml(t('admin.publishConfirmBody')) + '</p>';
     if (c.issues.length) {
@@ -186,6 +180,7 @@
   }
 
   async function onDelete(p) {
+    if (p.status === 'published') { window.lfToast(t('admin.deleteBlockedPublished')); return; }
     var ok = await window.LF_ADMIN.lfTypeConfirm({
       title: t('admin.deleteConfirmTitle').replace('{name}', nameOf(p)),
       expected: String(p.model_number || ''),

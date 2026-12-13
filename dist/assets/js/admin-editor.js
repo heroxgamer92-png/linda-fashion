@@ -702,14 +702,16 @@
         focus: 'confirm'
       });
       if (!okU) return;
-      await window.LINDA_SB.rest('products?id=eq.' + encodeURIComponent(state.uuid), {
-        method: 'PATCH', body: JSON.stringify({ status: 'draft' }), headers: { 'Prefer': 'return=minimal' }
-      });
-      await window.LF_ADMIN.syncBuckets(state.uuid, false);
+      var resU = await window.LF_ADMIN.unpublishProduct(state.uuid, 'draft');
+      if (!resU.ok) { window.lfToast(t(resU.messageKey)); return; }
       state.status = 'draft';
       refreshButtons();
-      window.lfToast(t('admin.unpublished'));
+      window.lfToast(t(resU.warn ? resU.messageKey : 'admin.unpublished'));
       return;
+    }
+    if (!state.colors.length) { showMsg(t('admin.publishBlockedNoColor'), 'error'); return; }
+    if (!collectRows().some(function (r) { return r.review_status === 'approved'; })) {
+      showMsg(t('admin.publishBlockedNoImage'), 'error'); return;
     }
     var issues = renderChecklist();
     var body = '<p>' + escapeHtml(t('admin.publishConfirmBody')) + '</p>';
@@ -724,17 +726,12 @@
       focus: 'confirm'
     });
     if (!okP) return;
-    try {
-      await window.LINDA_SB.rest('products?id=eq.' + encodeURIComponent(state.uuid), {
-        method: 'PATCH', body: JSON.stringify({ status: 'published' }), headers: { 'Prefer': 'return=minimal' }
-      });
-      await window.LF_ADMIN.syncBuckets(state.uuid, true);
-      state.status = 'published';
-      refreshButtons();
-      window.lfToast(t('admin.published'));
-    } catch (e) {
-      window.lfToast((e && e.message) || t('admin.genericError'));
-    }
+    var resP = await window.LF_ADMIN.publishProduct(state.uuid);
+    if (!resP.ok) { showMsg(t(resP.messageKey), 'error'); window.lfToast(t(resP.messageKey)); return; }
+    state.status = 'published';
+    refreshButtons();
+    try { await reloadImages(); renderPhotos(); } catch (e) { /* storage paths changed; a reload also fixes the view */ }
+    window.lfToast(t('admin.published'));
   }
 
   /* ---------------- wire up ---------------- */

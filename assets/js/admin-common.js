@@ -167,6 +167,69 @@
     return { moved: moved, failed: failed };
   }
 
+  /* ---------- publish / unpublish (shared by dashboard + editor) ----------
+     Publish order (brief Addendum F3): validate -> move approved files to the
+     public bucket -> flip status. If any file move or the status change fails,
+     files are moved back and the design stays a draft.
+     Unpublish order: flip status first (hidden at once), then move files back.
+     Both resolve to { ok, messageKey } and never throw. */
+  async function fetchProductTree(productId) {
+    var rows = await window.LINDA_SB.rest('products',
+      'id=eq.' + encodeURIComponent(productId) + '&select=id,status,product_variants(id,variant_images(id,review_status))');
+    return (rows && rows[0]) || null;
+  }
+
+  function publishBlocker(product) {
+    var variants = (product && product.product_variants) || [];
+    if (!variants.length) return 'admin.publishBlockedNoColor';
+    var approved = 0;
+    variants.forEach(function (v) {
+      (v.variant_images || []).forEach(function (im) { if (im.review_status === 'approved') approved++; });
+    });
+    if (!approved) return 'admin.publishBlockedNoImage';
+    return null;
+  }
+
+  async function setProductStatus(productId, status) {
+    await window.LINDA_SB.rest('products?id=eq.' + encodeURIComponent(productId), {
+      method: 'PATCH',
+      body: JSON.stringify({ status: status }),
+      headers: { 'Prefer': 'return=minimal' }
+    });
+  }
+
+  async function publishProduct(productId) {
+    var product;
+    try { product = await fetchProductTree(productId); } catch (e) { return { ok: false, messageKey: 'admin.genericError' }; }
+    if (!product) return { ok: false, messageKey: 'admin.genericError' };
+    var blocker = publishBlocker(product);
+    if (blocker) return { ok: false, messageKey: blocker };
+    var sync = await syncBuckets(productId, true);
+    if (sync.failed) {
+      await syncBuckets(productId, false); /* undo partial moves; design stays draft */
+      return { ok: false, messageKey: 'admin.publishFilesFailed' };
+    }
+    try {
+      await setProductStatus(productId, 'published');
+    } catch (e) {
+      await syncBuckets(productId, false);
+      return { ok: false, messageKey: 'admin.genericError' };
+    }
+    return { ok: true, messageKey: 'admin.published' };
+  }
+
+  /* status: 'draft' (unpublish / restore) or 'archived' */
+  async function unpublishProduct(productId, status) {
+    try {
+      await setProductStatus(productId, status || 'draft');
+    } catch (e) {
+      return { ok: false, messageKey: 'admin.genericError' };
+    }
+    var sync = await syncBuckets(productId, false);
+    if (sync.failed) return { ok: true, warn: true, messageKey: 'admin.unpublishFilesWarn' };
+    return { ok: true, messageKey: null };
+  }
+
   /* ---------- completeness model shared by dashboard + editor ----------
      5 views per color. "Complete" = at least 3 APPROVED views (blueprint
      threshold) — used as a warning, never as a hard publish block. */
@@ -225,6 +288,9 @@
     lfTypeConfirm: lfTypeConfirm,
     completeness: completeness,
     syncBuckets: syncBuckets,
+    publishBlocker: publishBlocker,
+    publishProduct: publishProduct,
+    unpublishProduct: unpublishProduct,
     SLOT_ORDER: SLOT_ORDER,
     SLOT_KEY: SLOT_KEY,
     paintIdentity: paintIdentity,

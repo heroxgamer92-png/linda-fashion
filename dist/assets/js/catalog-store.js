@@ -61,6 +61,9 @@
           var isPending = im.review_status !== 'approved';
           if (isPending && !opts.includePending) { pending.push(camel); return; }
           var resolved = assetUrl(im.storage_path);
+          /* A private-bucket path can only be shown via a signed URL in the owner
+             preview. On public pages treat it as missing (never "[object Object]"). */
+          if (!resolved || (typeof resolved === 'object' && !opts.includePending)) return;
           slots[camel] = resolved; /* string, or {privatePath} resolved in preview */
           meta[camel] = {
             id: im.id,
