@@ -39,10 +39,8 @@ Extract it with `pdftotext -layout docs/Linda*.pdf out.txt`.
 | `assets/js/supabase-client.js` | Auth (password, refresh, TOTP), REST, Storage, signed URLs |
 | `assets/js/admin-*.js` | Admin guard + modals (`admin-common`), login, dashboard, editor, settings |
 | `assets/js/preview.js` | Owner preview of drafts (`product.html?lf_preview=1&preview=<slug>`) |
-| `assets/js/data/products.js` | **Dead file** — not loaded by any page (old static catalogue) |
 | `tools/build.py` | Builder. `WHATSAPP_NUMBER`, `SITE_URL` constants. Runs `export_snapshot.py` at the end |
 | `tools/export_snapshot.py` | Anon-key REST export of published catalogue → snapshot JSON |
-| `tools/build_snapshot_db.py` | Same snapshot from hard-coded rows (used when REST was unreachable, 2026-12-12) |
 | `tools/generate_sitemap.py <domain>` | `dist/sitemap.xml` + robots line |
 | `tools/verify.py` | Playwright checks (needs live Supabase) |
 | `supabase/migrations/` | Phase-2 schema (+down), Phase-5 `is_admin()` aal2 fix |
