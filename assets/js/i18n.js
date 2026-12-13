@@ -102,7 +102,7 @@
       'collections.title': 'The Collections',
       'collections.lead': 'Every collection is curated by the factory and appears here once its designs are published. Nothing is shown before publication.',
       'collections.howTitle': 'How collections appear',
-      'collections.howText': 'The factory adds designs from the private admin dashboard, assigns each design to a collection, and publishes it. Until then, this page stays intentionally empty — no placeholders pretending to be real garments.',
+      'collections.howText': 'Designs are grouped by season, and by collection once the factory names one. A design appears here only after the factory has photographed, approved and published it.',
       'collections.browse': 'Browse all designs',
 
       'designs.kicker': 'Gallery',
@@ -559,7 +559,7 @@
       'collections.title': 'المجموعات',
       'collections.lead': 'تُنسّق كل مجموعة بمعرفة المصنع وتظهر هنا فور نشر تصاميمها. ولا يُعرض أي شيء قبل النشر.',
       'collections.howTitle': 'كيف تظهر المجموعات؟',
-      'collections.howText': 'يضيف المصنع التصاميم من لوحة الإدارة الخاصة، ويسند كل تصميم إلى مجموعة، ثم ينشره. وحتى ذلك الحين تبقى هذه الصفحة فارغة عمدًا — بلا أي عناصر تتظاهر بأنها منتجات حقيقية.',
+      'collections.howText': 'تُجمَّع التصاميم حسب الموسم، وحسب المجموعة عندما يحدد المصنع اسمًا لها. ولا يظهر أي تصميم هنا إلا بعد أن يصوّره المصنع ويعتمده وينشره.',
       'collections.browse': 'تصفح جميع التصاميم',
 
       'designs.kicker': 'المعرض',

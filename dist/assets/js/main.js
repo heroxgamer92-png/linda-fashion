@@ -506,6 +506,8 @@
           var o = document.createElement('option'); o.value = c.key; o.textContent = c.label; collection.appendChild(o);
         });
         collection.value = (Array.prototype.some.call(collection.options, function (o) { return o.value === current; })) ? current : 'all';
+        var field = collection.closest('.toolbar-field');
+        if (field) field.hidden = !items.some(function (p) { return window.LF.collectionName(p); });
       }
       var state = {
         q: search ? search.value : '',
@@ -588,29 +590,39 @@
 
     function render() {
       var items = window.LF.published();
-      var groups = {};
+      /* Until the factory names collections, a design's season is its collection
+         (never a "—" card). Named collections, when they exist, come first. */
+      var named = items.some(function (p) { return window.LF.collectionName(p); });
+      var groups = {}, order = [];
       items.forEach(function (p) {
-        var key = window.LF.collectionName(p) || '—';
-        if (!groups[key]) groups[key] = [];
-        groups[key].push(p);
+        var name = window.LF.collectionName(p);
+        var season = window.LF.seasonOf(p);
+        var key = name ? 'c:' + name : 's:' + (season || 'other');
+        if (!groups[key]) {
+          groups[key] = { name: name || window.LF.seasonName(p) || window.lfT('catalog.all'),
+            href: name ? 'designs.html' : 'designs.html' + (season ? '?season=' + season : ''), list: [] };
+          order.push(key);
+        }
+        groups[key].list.push(p);
       });
-      var names = Object.keys(groups).sort(function (a, b) { return a.localeCompare(b); });
-      grid.innerHTML = names.map(function (name) {
-        var list = groups[name];
-        var withImg = list.find(function (p) { return p.images && p.images.modelFront; });
-        var visual = withImg
-          ? '<img src="' + escapeAttr(withImg.images.modelFront) + '" alt="' + escapeAttr(name) + '" loading="lazy" style="width:100%;height:100%;object-fit:cover">'
+      order.sort(function (a, b) { return a.charAt(0) === b.charAt(0) ? (a < b ? -1 : 1) : (a.charAt(0) === 'c' ? -1 : 1); });
+      grid.innerHTML = order.map(function (key) {
+        var g = groups[key];
+        var cover = window.LF.coverImages(g.list, 1)[0];
+        var visual = cover
+          ? '<img src="' + escapeAttr(cover) + '" alt="" loading="lazy" decoding="async">'
           : slotHTML('view.isolated', null, null);
-        var lang = (window.LF_I18N && window.LF_I18N.getLang()) || 'en';
-        var countLabel = lang === 'ar' ? ' تصميم' : (list.length === 1 ? ' design' : ' designs');
-        return '<a class="collection-card reveal in" href="designs.html">' +
+        return '<a class="collection-card reveal in" href="' + escapeAttr(g.href) + '">' +
           '<figure class="collection-visual">' + visual + '</figure>' +
-          '<span class="collection-body"><h3>' + escapeAttr(name) + '</h3>' +
-          '<span class="collection-count">' + list.length + countLabel + '</span></span></a>';
+          '<span class="collection-body"><h3>' + escapeAttr(g.name) + '</h3>' +
+          '<span class="collection-count">' + escapeAttr(window.LF.designCount(g.list.length)) + '</span></span></a>';
       }).join('');
       var hasAny = items.length > 0;
       if (emptyEl) emptyEl.hidden = hasAny;
       grid.hidden = !hasAny;
+      /* On Home the season cards already show the seasons: keep this teaser for named collections only */
+      var teaser = grid.closest('[data-home-collections]');
+      if (teaser) teaser.hidden = hasAny && !named;
     }
     document.addEventListener('lf:langchange', render);
     render();
