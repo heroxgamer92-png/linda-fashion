@@ -232,10 +232,21 @@
       imageDisplayUrl(row).then(function (url) { if (url) imgEl.src = url; else imgEl.alt = 'Unavailable'; });
     }
     var fileInput = tile.querySelector('input.slot-file');
-    fileInput.addEventListener('change', function () {
+    fileInput.addEventListener('change', async function () {
       var file = fileInput.files && fileInput.files[0];
-      if (file) handleUpload(color, slot, file, tile);
       fileInput.value = '';
+      if (!file) return;
+      /* replacing a live photo hides the slot until the new one is approved: ask first */
+      if (row && row.review_status === 'approved' && state.status === 'published') {
+        var ok = await window.LF_ADMIN.lfConfirm({
+          title: t('admin.replaceConfirmTitle'),
+          bodyHTML: '<p>' + escapeHtml(t('admin.replaceLiveBody')) + '</p>',
+          confirmLabel: t('admin.replace'),
+          danger: true
+        });
+        if (!ok) return;
+      }
+      handleUpload(color, slot, file, tile);
     });
     var altInput = tile.querySelector('.slot-alt');
     if (altInput) {
