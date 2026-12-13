@@ -83,7 +83,7 @@
 
   function render(rows) {
     renderStats(rows);
-    countEl.textContent = rows.length ? String(rows.length) + (rows.length === 1 ? ' design' : ' designs') : '';
+    countEl.textContent = rows.length ? window.LF.designCount(rows.length) : '';
     if (!rows.length) {
       tbody.innerHTML = '';
       emptyEl.hidden = false;
@@ -120,6 +120,9 @@
       errorEl.hidden = false;
     }
   }
+
+  /* labels, pills and the count are built in JS: redraw them in the new language */
+  document.addEventListener('lf:langchange', function () { if (cache) render(cache); });
 
   function findProduct(id) {
     return cache.filter(function (p) { return p.id === id; })[0] || null;

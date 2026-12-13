@@ -535,14 +535,14 @@ html[lang="ar"] .cta-band h2 em { font-style: normal; }
   padding: .55rem 1rem; text-align: center; border-bottom: 2px solid var(--gold);
   display:flex; align-items:center; justify-content:center; gap:.6rem; flex-wrap:wrap;
 }
-.admin-shell { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - var(--header-h) - 40px); background: var(--ivory-2); }
+.admin-shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: calc(100vh - var(--header-h) - 40px); background: var(--ivory-2); }
 .admin-side { background: var(--plum-deep); color: rgba(248,247,244,.8); padding: 1.5rem 1rem; display: flex; flex-direction: column; gap: .3rem; }
 .admin-side .side-title { font-size: .62rem; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); margin: .4rem .6rem .6rem; }
 .admin-side a { color: inherit; text-decoration: none; font-size: .86rem; padding: .6rem .7rem; border-radius: var(--r-sm); display: flex; align-items: center; gap: .6rem; border-inline-start: 2px solid transparent; }
 .admin-side a:hover { background: rgba(248,247,244,.06); color: var(--ivory); }
 .admin-side a.active { background: rgba(212,175,124,.12); color: var(--gold-light); border-inline-start-color: var(--gold); }
 .admin-side .side-foot { margin-top: auto; font-size: .62rem; color: rgba(248,247,244,.4); padding: .6rem; border-top: 1px solid rgba(248,247,244,.12); }
-.admin-main { padding: clamp(1.2rem, 3vw, 2rem); }
+.admin-main { padding: clamp(1.2rem, 3vw, 2rem); min-width: 0; }
 .admin-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
 .admin-top h1 { font-size: 1.5rem; }
 .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .9rem; margin-bottom: 1.4rem; }
@@ -695,7 +695,7 @@ html.lf-motion-ready .reveal:not(.in) { opacity: 0; transform: translateY(26px);
   .spec-row { grid-template-columns: 1fr; gap: .1rem; }
   .catalog-count { margin-inline-start: 0; width: 100%; }
 
-  .admin-shell { grid-template-columns: 1fr; }
+  .admin-shell { grid-template-columns: minmax(0, 1fr); }
   .admin-side { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .7rem; }
   .admin-side .side-title, .admin-side .side-foot { display: none; }
   .admin-side a { font-size: .76rem; padding: .45rem .6rem; border-inline-start: 0; border-bottom: 2px solid transparent; }
@@ -1046,6 +1046,19 @@ fieldset.panel > legend + * { clear:both; }
 .admin-table th { text-align:start; font-size:.66rem; text-transform:uppercase; letter-spacing:.1em; color:var(--gray); padding:.55rem .6rem; border-bottom:2px solid var(--line-gold); }
 .admin-table td { padding:.6rem; border-bottom:1px solid var(--line); vertical-align:middle; }
 .admin-table tr:hover td { background:rgba(212,175,124,.08); }
+/* phones: each design is a compact card (model + season, name, status + checklist, actions) */
+@media (max-width: 700px) {
+  .admin-table thead { display:none; }
+  .admin-table, .admin-table tbody { display:block; }
+  .admin-table tr { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem .6rem; padding:.9rem 0; border-bottom:1px solid var(--line); }
+  .admin-table td { display:block; border:0; padding:0; }
+  .admin-table tr:hover td { background:none; }
+  .admin-table td.td-num { display:none; }
+  .admin-table td.td-model { font-weight:700; font-size:.95rem; color:var(--plum-deep); }
+  .admin-table td.td-name { flex-basis:100%; order:-1; font-size:.95rem; }
+  .admin-table td.td-actions { flex-basis:100%; }
+  .admin-table td[colspan] { flex-basis:100%; }
+}
 .td-model { font-weight:700; color:var(--plum-deep); letter-spacing:.04em; }
 .td-name { max-width:12rem; }
 .td-num { color:var(--gray); }
