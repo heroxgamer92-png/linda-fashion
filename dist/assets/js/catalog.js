@@ -99,6 +99,8 @@
           ? 'مرحبًا LINDA FASHION، أود الاستفسار عن التصميم "' + n + '" بكود ' + p.designCode + '.'
           : 'Hello LINDA FASHION, I would like to inquire about "' + n + '" — design code ' + p.designCode + '.';
       }
+      var fromSettings = (window.LF_SETTINGS || {})['default_inquiry_message_' + lang];
+      if (fromSettings && String(fromSettings).trim()) return String(fromSettings).trim();
       return lang === 'ar'
         ? 'مرحبًا LINDA FASHION، أود الاستفسار عن تصاميمكم.'
         : 'Hello LINDA FASHION, I would like to inquire about your designs.';

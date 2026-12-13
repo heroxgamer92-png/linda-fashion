@@ -230,9 +230,10 @@
     var base = (window.LF && window.LF.WA_LINK_FULL) || '';
     if (on && base) {
       /* point every non-prefilled WhatsApp link at the editable settings value */
+      var generic = window.LF.waLink ? window.LF.waLink(window.LF.inquiryMessage(null)) : base;
       $$('a[href*="wa.me/"]').forEach(function (a) {
-        var h = a.getAttribute('href') || '';
-        if (h.indexOf('text=') === -1) a.setAttribute('href', base);
+        if (a.id === 'pd-inquiry') return; /* keeps its product + colour message */
+        a.setAttribute('href', generic || base);
       });
     }
     $$('[data-wa-hide]').forEach(function (el) { el.hidden = !on; });
@@ -242,6 +243,7 @@
   /* Used by the public phone-friendly pages and after every catalog boot */
   document.addEventListener('DOMContentLoaded', applyWaVisibility);
   document.addEventListener('lf:catalog', applyWaVisibility);
+  document.addEventListener('lf:langchange', applyWaVisibility);
 
   function productCardHTML(p) {
     var LF = window.LF, t = window.lfT;

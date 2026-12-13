@@ -920,17 +920,22 @@
 
   var STORAGE_KEY = 'lf-lang';
 
+  /* The visitor's own choice (saved when they press a language button) wins;
+     otherwise the site default from site_settings.default_language; else EN. */
+  function storedLang() {
+    try { var v = localStorage.getItem(STORAGE_KEY); return (v === 'ar' || v === 'en') ? v : null; }
+    catch (e) { return null; }
+  }
   function getLang() {
-    try { return localStorage.getItem(STORAGE_KEY) === 'ar' ? 'ar' : 'en'; }
-    catch (e) { return 'en'; }
+    return storedLang() || (window.LF_DEFAULT_LANG === 'ar' ? 'ar' : 'en');
   }
 
-  function applyLang(lang) {
+  function applyLang(lang, persist) {
     var dir = lang === 'ar' ? 'rtl' : 'ltr';
     var root = document.documentElement;
     root.setAttribute('lang', lang);
     root.setAttribute('dir', dir);
-    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* ignore */ }
+    if (persist) { try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* ignore */ } }
 
     var dict = DICT[lang];
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
@@ -957,7 +962,13 @@
     document.dispatchEvent(new CustomEvent('lf:langchange', { detail: { lang: lang } }));
   }
 
-  window.LF_I18N = { dict: DICT, getLang: getLang, applyLang: applyLang };
+  /* Called by catalog-store.js once settings are known. */
+  function setDefaultLang(lang) {
+    window.LF_DEFAULT_LANG = lang === 'ar' ? 'ar' : 'en';
+    if (!storedLang() && document.documentElement.getAttribute('lang') !== window.LF_DEFAULT_LANG) applyLang(window.LF_DEFAULT_LANG);
+  }
+
+  window.LF_I18N = { dict: DICT, getLang: getLang, applyLang: applyLang, setDefaultLang: setDefaultLang };
   window.lfT = function (key) {
     var dict = DICT[getLang()] || DICT.en;
     return dict[key] || DICT.en[key] || key;
@@ -967,7 +978,7 @@
     var btn = event.target.closest('[data-lang-btn]');
     if (!btn) return;
     event.preventDefault();
-    applyLang(btn.getAttribute('data-lang-btn'));
+    applyLang(btn.getAttribute('data-lang-btn'), true);
   });
 
   document.addEventListener('DOMContentLoaded', function () { applyLang(getLang()); });
