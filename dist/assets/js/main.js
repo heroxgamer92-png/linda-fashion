@@ -593,7 +593,7 @@
     var root = $('#product-root');
     if (!root) return;
     var params = new URLSearchParams(window.location.search);
-    var id = params.get('id');
+    var id = params.get('id') || params.get('slug'); /* ?slug= kept for links from older sitemaps */
     var LF = window.LF, t = window.lfT;
     var product = (window.LINDA_CATALOG || []).find(function (p) { return (p.id === id || p.uuid === id) && (p.status === 'published' || window.LF_PREVIEW); });
     var notFound = $('#product-notfound');

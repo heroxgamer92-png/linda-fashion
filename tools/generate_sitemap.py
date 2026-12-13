@@ -41,6 +41,9 @@ def xml_escape(s: str) -> str:
              .replace('"', "&quot;"))
 
 
+from urllib.parse import quote
+
+
 def read_snapshot() -> list:
     if not SNAPSHOT.exists():
         return []
@@ -70,7 +73,8 @@ def build_sitemap(domain: str) -> str:
         slug = p.get("slug")
         if not slug:
             continue
-        loc = base + "/product.html?slug=" + xml_escape(slug)
+        # The product page reads ?id=<slug> (see main.js initProductPage).
+        loc = base + "/product.html?id=" + quote(slug, safe="")
         urls.append(
             f"  <url>\n"
             f"    <loc>{xml_escape(loc)}</loc>\n"
