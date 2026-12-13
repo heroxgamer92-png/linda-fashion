@@ -205,6 +205,11 @@
     if (wasGalleryFade && node.classList) node.classList.add('card-img-missing-gallery');
     if (host && host.appendChild) host.appendChild(node);
   };
+  /* error events do not bubble, so catch them on the way down (no inline onerror: CSP) */
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (img && img.tagName === 'IMG' && (img.closest('.card-slide') || /\bgallery-fade\b/.test(img.className))) window.lfImgError(img);
+  }, true);
 
   function slotHTML(labelKey, subKey, index) {
     var t = window.lfT;
@@ -274,7 +279,7 @@
       var c = (p.colors || []).filter(function (cc) { return cc.id === e.colorId; })[0] || {};
       var alt = name + ' — ' + t(VIEW_KEY[e.slotKey]) + ' — ' + colorName(c);
       return '<figure class="card-slide' + (i === 0 ? ' is-active' : '') + '" data-color="' + escapeAttr(e.colorId) + '" data-slot="' + e.slotKey + '" aria-hidden="' + (i === 0 ? 'false' : 'true') + '">' +
-        '<img src="' + escapeAttr(e.src) + '" alt="' + escapeAttr(alt) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async" onerror="window.lfImgError(this)">' +
+        '<img src="' + escapeAttr(e.src) + '" alt="' + escapeAttr(alt) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async">' +
       '</figure>';
     }).join('');
     if (!slides) {
@@ -421,6 +426,7 @@
     var noneEl = $(config.none);
     var countEl = $(config.count);
     var search = $(config.search);
+    if (search && search.form) search.form.addEventListener('submit', function (e) { e.preventDefault(); });
     var availability = $(config.availability);
     var collection = $(config.collection);
     var sort = $(config.sort);
@@ -696,7 +702,7 @@
         var chip = (window.LF_PREVIEW && meta && meta.status === 'pending')
           ? '<span class="pending-chip">' + t('admin.pendingChip') + '</span>' : '';
         mainSlot.innerHTML = src
-          ? '<span class="gallery-frame"><img class="gallery-fade" src="' + escapeAttr(src) + '" alt="' + alt + '" style="width:100%;height:100%;object-fit:cover;border-radius:var(--r-md)" onerror="window.lfImgError(this)">' + chip + '</span>'
+          ? '<span class="gallery-frame"><img class="gallery-fade" src="' + escapeAttr(src) + '" alt="' + alt + '" style="width:100%;height:100%;object-fit:cover;border-radius:var(--r-md)">' + chip + '</span>'
           : slotHTML(label, null, IMAGE_ORDER.indexOf(key) + 1);
       }
       tabs.forEach(function (tab) { tab.setAttribute('aria-selected', tab.getAttribute('data-slot') === key ? 'true' : 'false'); });
