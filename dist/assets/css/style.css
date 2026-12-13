@@ -111,6 +111,10 @@ h1, h2, h3, h4 { color: var(--plum); font-weight: 600; line-height: 1.2; letter-
 html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] .display { font-family: var(--font-en-head); font-weight: 600; }
 html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] .display { font-family: var(--font-ar); font-weight: 600; letter-spacing: 0; }
 html[lang="ar"] body { line-height: 1.85; }
+/* Arabic script needs room for dots and descenders: no Arabic heading may go below 1.4,
+   whatever a component sets for the Latin display face. */
+html[lang="ar"] :is(h1, h2, h3, h4, h5, h6, .display, .hero-title, .offer-price, .stat-num, .season-name, legend) { line-height: 1.45; }
+html[lang="ar"] :is(.season-card h3, .hero-title) { font-family: var(--font-ar); font-weight: 600; }
 html[lang="ar"] body, html[lang="ar"] { --font-body: "Alexandria", "Segoe UI", Tahoma, sans-serif; }
 html[lang="en"] body { --font-body: "Alexandria", "Segoe UI", sans-serif; }
 
