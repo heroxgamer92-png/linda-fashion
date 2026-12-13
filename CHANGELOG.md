@@ -99,3 +99,33 @@ _One line per change. Phase, date, what changed, tag. Secrets are never recorded
 - Backup/rollback/recovery: release tag v0.1.0 created+pushed; media manifest staging/media-manifest.sha256 (41 images, SHA-256, verified OK); DB export routine documented in docs/ops-and-backup.md.
 - Owner handover: Arabic guide staging/owner-guide-ar.md (sign-in/MFA, add model, season, colours, upload+pending, preview, publish/unpublish, WhatsApp, blank-site/login recovery, rollback, who to ask).
 - Deploy NOT done (owner reversed deploy approval). Release candidate pending owner device/session steps.
+
+## 2026-12-12 — Migration to GitHub + Claude Code review
+- `41d389d` brief PDF added to `docs/`, snapshot refreshed, `tools/build_snapshot_db.py` added.
+- `68b0a9f` `CLAUDE.md`: project overview, full code review (findings §4), phase plan 8–14 (§5). No code changed.
+
+## 2026-12-13 — Phase 9: critical fixes (code only, no DB writes)
+- `e545cb8` Admin lock-out fixed: TOTP enrolment is mandatory at sign-in (QR + secret) when no factor exists;
+  failed factor lookup no longer continues at aal1; Settings can add a 2nd authenticator but never remove the last;
+  `listFactors()` reads `user.factors` from `GET /auth/v1/user` (supabase-js behaviour).
+- `117781a` WhatsApp keeps working when the DB is unreachable: snapshot carries allowlisted public settings;
+  fallback order live settings → snapshot settings → build-time number. Snapshot refreshed from the live DB
+  (product descriptions in the live DB differed from the hand-built snapshot).
+- `414ca3b` Sitemap product URLs use `?id=`; product page also accepts `?slug=`.
+- `83dfcd8` Late catalogue data rendered instead of dropped; settings + products in parallel, 8 s public timeout.
+- `2aaaf04` Hero particles resume after being paused.
+- `0ce0e97` Offline build keeps the previous `catalog-snapshot.json`.
+- `fbfa302` **Admin dashboard list never rendered** (ReferenceError since the first commit) — fixed.
+- `94516f6` **Every admin write was sent as a GET** (`rest()` argument order) — saves, uploads, approvals,
+  publish, delete and settings never reached the DB. Fixed in `rest()`.
+- `d5f315d` Publish: requires ≥1 colour + ≥1 approved photo; files move first, then status; rollback on failure;
+  delete blocked while published; public pages skip private-bucket paths (no `[object Object]`).
+- `1682c87` Password-reset redirect works under a sub-path host.
+- `06e4999` DB strings escaped before `innerHTML`; modal Escape listeners no longer leak.
+- `8d26c14` `default_language` and default inquiry messages from settings are used; WhatsApp button labels localised;
+  no floating WA button on update-password.
+- `7a6ee02` Scroll reveal: content visible without JS; no blanket 700 ms reveal; reduced motion respected.
+- Tests: Playwright with mocked auth/storage (MFA 4 scenarios + Settings guard, publish 6 scenarios, WA 4 scenarios,
+  slow/hanging DB, sub-path reset). Smoke run (12 pages × EN/AR × 390/1440 × live/DB-down): result pending.
+  **Not run:** real owner login, real admin writes, security tests S1/S3/S6/S7/S9/S11/S12.
+- Deferred: snapshot/sitemap auto-refresh after publishing (Phase 14 GitHub Action), absolute `og:image` (needs domain).

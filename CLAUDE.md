@@ -1,7 +1,7 @@
 # CLAUDE.md — LINDA FASHION website
 
 Read this first in every session, then `PROJECT_STATE.md` and the brief in `docs/`.
-Last full review: 2026-12-12 (review only; no code changed).
+Last full review: 2026-12-12. Phase 9 fixes landed 2026-12-13 (see §4.2 status column and CHANGELOG).
 
 ---
 
@@ -112,6 +112,12 @@ live DB — commit that change only when the data really changed (`generated_at`
   `staging/phase0-report.md` wrongly says the schema has `admin_users` and an aal2-checked `is_admin()`.
 
 ### 4.2 Bugs (verified in code; ★ = also reproduced in a headless browser)
+**Status 2026-12-13:** items 1–8, 10 and 11 are **fixed** (Phase 9). Item 9 (snapshot/sitemap staleness) is
+deferred to Phase 14; absolute `og:image` to Phase 10. Two more critical bugs were found and fixed while testing:
+the admin dashboard list never rendered (`void lang` ReferenceError), and **every admin write went out as a GET**
+because `rest()` took the options object as the query string — the admin had never written to the DB.
+`listFactors()` also used a non-SDK endpoint; it now reads `user.factors` from `GET /auth/v1/user`.
+
 1. **Owner lock-out (critical).** `is_admin()` requires aal2, but login treats TOTP as optional and TOTP enrolment
    lives in Settings behind `requireAdmin()`. An owner with no enrolled factor gets "not authorized" and can never
    reach enrolment. The Settings "remove 2FA" button also locks the owner out on the next sign-in.

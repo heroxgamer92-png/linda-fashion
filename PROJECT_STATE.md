@@ -3,9 +3,28 @@
 _Agent-maintained continuity file. Update before ending every turn. Read this first after any context loss or new session._
 
 ## Last updated
-- 2026-12-08 — Phase 0 audit completed (read-only). See `staging/phase0-report.md` and CHANGELOG.
+- 2026-12-13 — **Phase 9 (critical fixes) DONE in code** on branch `claude/youthful-allen-bpnmx4` (GitHub remote,
+  Claude Code cloud session). 13 fix commits, see CHANGELOG. **No live DB write was made.** Tested with
+  Playwright against mocked auth/storage and with the real (read-only) Supabase REST; not yet tested with the
+  owner's real login.
+- Project now continues from `CLAUDE.md` (overview, review findings, phase plan 8–14). Sections below dated
+  2026-12-08 are history from the LM Arena sessions; the Arena paths (`/home/user/backups/…`) no longer exist.
 
-## Phase map (brief numbering is authoritative)
+### Owner actions needed now
+1. Sign in to `/admin/` on a real host: if no authenticator is set, the login page now shows a QR to enrol (mandatory).
+2. Run the admin walkthrough once (create test draft, upload, approve, preview, publish, unpublish, delete) — admin
+   writes have never worked before this fix (see CHANGELOG `94516f6`).
+3. Answer: do you hold the Arena `backups/` and `uploads/` (original photos)?
+
+## Phase map (CLAUDE.md numbering, continues the brief's)
+| Phase | Scope | Status |
+|---|---|---|
+| 8 | Housekeeping (README, this file in full, phase0-report note) | Not started (this header is the interim update) |
+| 9 | Critical fixes (code only) | **DONE 2026-12-13** — awaiting owner's real-login walkthrough |
+| 10–14 | Frontend features, schema/security, content decisions, QA, release | Not started — see CLAUDE.md §5 |
+
+## Phase map (brief numbering, 2026-12-08 history)
+
 | Brief phase | Scope | Status |
 |---|---|---|
 | 0 | Inspect, back up, baseline, capability tests, workspace plan | **DONE (audit only)** — awaiting owner approval of report + cleanup list |
