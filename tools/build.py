@@ -28,7 +28,7 @@ PAGES_META = {
     "product.html":         ("product.html",          "Design Details | LINDA FASHION — Gulf Abayas",
                               "Published LINDA FASHION abaya designs — five photographic views, color variants, wholesale pricing and WhatsApp inquiry. Model 2001.", "designs", ""),
     "wholesale.html":       ("wholesale.html",        "Wholesale | LINDA FASHION — Gulf Abayas",
-                              "LINDA FASHION serves wholesale traders with modest Gulf-style abayas. Flexible minimum order quantities depending on the design. Inquiries via WhatsApp.", "wholesale", ""),
+                              "LINDA FASHION serves wholesale traders with modest Gulf-style abayas. Manufactured in Egypt. Inquiries via WhatsApp.", "wholesale", ""),
     "about.html":           ("about.html",            "About Us | LINDA FASHION — Gulf Abayas",
                               "LINDA FASHION is an Egyptian manufacturer specializing in modest Gulf-style abayas. Timeless Elegance.", "about", ""),
     "contact.html":         ("contact.html",          "Contact Us | LINDA FASHION — Gulf Abayas",
