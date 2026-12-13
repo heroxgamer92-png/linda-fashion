@@ -288,8 +288,11 @@
     var slides = entries.map(function (e, i) {
       var c = (p.colors || []).filter(function (cc) { return cc.id === e.colorId; })[0] || {};
       var alt = name + ' — ' + t(VIEW_KEY[e.slotKey]) + ' — ' + colorName(c);
+      var imgs = (p.imagesByColor || {})[e.colorId] || {};
+      var back = (e.slotKey === 'modelFront' && imgs.modelBack) ? imgs.modelBack : '';
       return '<figure class="card-slide' + (i === 0 ? ' is-active' : '') + '" data-color="' + escapeAttr(e.colorId) + '" data-slot="' + e.slotKey + '" aria-hidden="' + (i === 0 ? 'false' : 'true') + '">' +
         '<img src="' + escapeAttr(e.src) + '" alt="' + escapeAttr(alt) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async">' +
+        (back ? '<img class="card-back" data-src="' + escapeAttr(back) + '" alt="" aria-hidden="true" decoding="async">' : '') +
       '</figure>';
     }).join('');
     if (!slides) {
@@ -325,6 +328,9 @@
         '<div class="card-gallery">' +
           '<div class="card-slides">' + slides + '</div>' +
           wholesaleBadge + seasonTag + arrows + dots +
+          (entries.length > 1 ? '<button type="button" class="card-pause" aria-pressed="false" aria-label="' + t('card.pause') + '">' +
+            '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>' +
+            '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg></button>' : '') +
           '<div class="card-swatches" role="group" aria-label="' + t('product.colors') + '">' + swatches + '</div>' +
         '</div>' +
         '<a class="product-card-body" href="product.html?id=' + encodeURIComponent(p.id) + '" aria-label="' + escapeAttr(name) + '">' +
@@ -349,7 +355,8 @@
       if (!slides.length) return;
       var swatches = $$('.card-swatch', card);
       var dotEls = $$('.card-dot', card);
-      var idx = 0, interacted = false, timer = null;
+      var idx = 0, interacted = false, timer = null, onScreen = false, paused = false;
+      var pauseBtn = $('.card-pause', card);
       var auto = !(reduce && reduce.matches) && slides.length > 1;
       function setActive(i) {
         idx = (i + slides.length) % slides.length;
@@ -371,7 +378,7 @@
       function stop() { if (timer) { window.clearInterval(timer); timer = null; } }
       function start() {
         stop();
-        if (!auto || interacted || document.hidden) return;
+        if (!auto || interacted || paused || !onScreen || document.hidden) return;
         timer = window.setInterval(function () { idx = (idx + 1) % slides.length; setActive(idx); }, 3500);
       }
       function userShow(i) { interacted = true; stop(); setActive(i); }
@@ -390,12 +397,30 @@
           if (target > -1) userShow(target);
         });
       });
+      if (pauseBtn) {
+        if (!auto) pauseBtn.hidden = true;
+        pauseBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          paused = !paused; interacted = false;
+          pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+          pauseBtn.setAttribute('aria-label', window.lfT(paused ? 'card.play' : 'card.pause'));
+          if (paused) stop(); else start();
+        });
+      }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (en) { onScreen = en.isIntersecting; if (onScreen) start(); else stop(); });
+        }, { threshold: 0.35 }).observe(card);
+      } else { onScreen = true; }
+      /* desktop: the back view of the same colour fades in on hover; fetched on first hover only */
+      card.addEventListener('mouseenter', function () {
+        $$('.card-back[data-src]', card).forEach(function (b) { b.src = b.getAttribute('data-src'); b.removeAttribute('data-src'); });
+      });
       card.addEventListener('mouseenter', stop);
       card.addEventListener('mouseleave', function () { if (!interacted) start(); });
       card.addEventListener('focusin', stop);
       card.addEventListener('focusout', function () { if (!interacted) start(); });
-      card.addEventListener('pointerdown', function () { interacted = true; stop(); }, { passive: true });
-      card.addEventListener('touchstart', function () { interacted = true; stop(); }, { passive: true });
+      card.addEventListener('pointerdown', function (e) { if (e.target.closest('.card-pause')) return; interacted = true; stop(); }, { passive: true });
       setActive(0);
       start();
       carousels.push({ stop: stop, start: start });

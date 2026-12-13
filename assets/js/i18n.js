@@ -133,6 +133,8 @@
       'product.prevView': 'Previous view',
       'product.nextView': 'Next view',
       'card.prevImage': 'Previous image',
+      'card.pause': 'Pause slideshow',
+      'card.play': 'Play slideshow',
       'card.nextImage': 'Next image',
 
       'view.modelFront': 'Model — Front',
@@ -579,6 +581,8 @@
       'product.prevView': 'الوصف السابق',
       'product.nextView': 'الوصف التالي',
       'card.prevImage': 'الصورة السابقة',
+      'card.pause': 'إيقاف تبديل الصور',
+      'card.play': 'تشغيل تبديل الصور',
       'card.nextImage': 'الصورة التالية',
 
       'view.modelFront': 'عارضة — أمامي',
