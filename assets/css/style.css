@@ -622,9 +622,15 @@ html[dir="rtl"] .toast.show { transform: translate(50%, 0); }
 /* ---------- Reveal on scroll ---------- */
 /* Visible by default (no JS / JS failure = readable page). Hidden-before-reveal
    only once main.js has confirmed it can reveal (html.lf-motion-ready). */
-.reveal { transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease); }
-html.lf-motion-ready .reveal:not(.in) { opacity: 0; transform: translateY(26px); }
+.reveal { transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: var(--rv-delay, 0s); }
+html.lf-motion-ready .reveal:not(.in) { opacity: 0; transform: translateY(12px); }
 .reveal.in { opacity: 1; transform: none; }
+/* gold detail: the thin lines beside a section's divider and eyebrow draw out once it appears */
+.gold-divider::before, .gold-divider::after, .eyebrow::before, .eyebrow::after { transition: transform .9s var(--ease) .2s; }
+html.lf-motion-ready .reveal:not(.in) :is(.gold-divider, .eyebrow)::before,
+html.lf-motion-ready .reveal:not(.in) :is(.gold-divider, .eyebrow)::after,
+html.lf-motion-ready .reveal.gold-divider:not(.in)::before,
+html.lf-motion-ready .reveal.gold-divider:not(.in)::after { transform: scaleX(0); }
 
 /* ==========================================================================
    RESPONSIVE

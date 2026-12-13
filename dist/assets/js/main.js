@@ -50,10 +50,20 @@
     try {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+          if (entry.isIntersecting) {
+            var t = entry.target; t.classList.add('in'); io.unobserve(t);
+            /* drop the stagger once shown, so later hover transitions start at once */
+            window.setTimeout(function () { t.style.removeProperty('--rv-delay'); }, 1000);
+          }
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-      revealEls.forEach(function (el) { io.observe(el); });
+      revealEls.forEach(function (el) {
+        /* siblings that appear together arrive one after another (80 ms apart, at most 4 steps) */
+        var sibs = el.parentNode ? Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains('reveal'); }) : [];
+        var i = sibs.indexOf(el);
+        if (i > 0) el.style.setProperty('--rv-delay', (Math.min(i, 4) * 80) + 'ms');
+        io.observe(el);
+      });
       document.documentElement.classList.add('lf-motion-ready'); /* only now may content start hidden */
       /* Safety net for IO quirks (embedded webviews): reveal whatever is already
          on screen or above it. Below-the-fold content still reveals on scroll. */
