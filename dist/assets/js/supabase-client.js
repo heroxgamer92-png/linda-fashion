@@ -259,7 +259,11 @@
   }
 
   /* ================= REST (tables) ================= */
+  /* rest(table, query, opts) — or rest('table?filters', opts), the form every
+     admin write uses. Without this, the options object was read as the query
+     string and every PATCH/POST/DELETE went out as a GET. */
   function restTable(table, query, opts) {
+    if (query && typeof query === 'object') { opts = query; query = ''; }
     opts = opts || {};
     return request('/rest/v1/' + table + (query ? '?' + query : ''), {
       method: opts.method || 'GET',
