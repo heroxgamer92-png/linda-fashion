@@ -818,7 +818,7 @@
       var retailRow = $('#row-retail'), wholesaleRow = $('#row-wholesale');
       if (retail) { $('#pd-retail').textContent = retail; } else if (retailRow) { retailRow.hidden = true; }
       if (wholesale && wholesaleRow) { $('#pd-wholesale').innerHTML = escapeAttr(wholesale) + ' <span style="font-size:.72em;color:var(--gray)">/ ' + t('product.perPiece') + '</span>'; }
-      if (!retail && !wholesale) { var note = $('#price-note'); if (note) note.hidden = false; }
+      // no price at all: the price rows stay hidden (no explanatory note on the public page)
       var availEl = $('#pd-availability'); if (availEl) availEl.textContent = product.available ? t('catalog.available') : t('catalog.unavailable');
       var desc = $('#pd-desc'); if (desc) desc.textContent = LF.desc(product);
       var wFlag = $('#pd-wholesale-only'); if (wFlag && product.wholesaleOnly) wFlag.hidden = false;
