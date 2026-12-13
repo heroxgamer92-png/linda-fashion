@@ -616,6 +616,36 @@
     render();
   }
 
+  /* ---------- Home: season cards (photos + count; a season with no designs is hidden) ---------- */
+  function initSeasonCards() {
+    var grid = $('.season-grid');
+    if (!grid) return;
+    var items = window.LF.published();
+    var cards = $$('.season-card[data-season]', grid);
+    function render() {
+      var shown = 0;
+      cards.forEach(function (card) {
+        var list = items.filter(function (p) { return window.LF.seasonOf(p) === card.getAttribute('data-season'); });
+        /* only hide when the catalogue really loaded: with no data, keep both doors open */
+        card.hidden = items.length > 0 && list.length === 0;
+        if (!card.hidden) shown++;
+        var count = card.querySelector('.season-count');
+        if (count) { count.hidden = !list.length; count.textContent = list.length ? window.LF.designCount(list.length) : ''; }
+        var media = card.querySelector('.season-media');
+        var srcs = window.LF.coverImages(list, 3);
+        if (media && !media.childElementCount && srcs.length) {
+          media.innerHTML = srcs.map(function (s) {
+            return '<img src="' + escapeAttr(s) + '" alt="" loading="lazy" decoding="async">';
+          }).join('');
+        }
+        card.classList.toggle('has-media', srcs.length > 0);
+      });
+      grid.classList.toggle('is-single', shown === 1);
+    }
+    document.addEventListener('lf:langchange', render);
+    render();
+  }
+
   /* ---------- Product details page (Model 2001 & future variants) ---------- */
   function initProductPage() {
     var root = $('#product-root');
@@ -863,6 +893,7 @@
     dataBooted = true;
     applyWaVisibility();
     initCollectionsPage();
+    initSeasonCards();
     initCatalogPage({ grid: '#featured-grid', empty: '#featured-empty', none: null, count: null, search: null, availability: null, collection: null, sort: null, featuredOnly: true });
     initCatalogPage({ grid: '#designs-grid', empty: '#designs-empty', none: '#designs-none', count: '#designs-count', search: '#designs-search', availability: '#designs-availability', collection: '#designs-collection', sort: '#designs-sort', seasonBar: true });
     initProductPage();

@@ -901,35 +901,62 @@ html[lang="ar"] .card-img-missing-label { letter-spacing: .02em; text-transform:
 html[lang="ar"] .season-empty-kicker { letter-spacing: .04em; }
 .season-empty .ornament { color: var(--ornament); }
 
-/* ---------- Home: the two seasons (editorial, asymmetric) ---------- */
+/* ---------- Home: the two seasons (editorial; real photos when the season has designs) ---------- */
 .season-section { padding-top: 0; }
 .season-grid { display: grid; grid-template-columns: 1.18fr .82fr; gap: var(--space-5); }
+.season-grid.is-single { grid-template-columns: 1fr; }
 .season-card {
   position: relative; display: flex; flex-direction: column; justify-content: flex-end;
-  gap: .35rem; min-height: 340px; padding: var(--space-6) var(--space-6) var(--space-5);
-  border-radius: var(--r-lg); overflow: hidden; text-decoration: none;
-  border: 1px solid var(--line-gold);
-  transition: transform .35s ease, box-shadow .35s ease;
+  min-height: 300px; border-radius: var(--r-lg); overflow: hidden; text-decoration: none;
+  border: 1px solid var(--line-gold); isolation: isolate;
+  transition: transform var(--dur-base, .35s) ease, box-shadow var(--dur-base, .35s) ease;
 }
 .season-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
 .season-card:focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 3px; }
+.season-body { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; padding: var(--space-6) var(--space-6) var(--space-5); }
 .season-card h3 {
   font-family: var(--font-display); font-weight: 500;
-  font-size: clamp(2.6rem, 5.2vw, 3.6rem); line-height: 1.02; margin: 0;
+  font-size: clamp(2.4rem, 5.2vw, 3.6rem); line-height: 1.02; margin: 0; color: inherit;
 }
 .season-card p { margin: 0; max-width: 34ch; font-size: .95rem; }
 .season-card-winter { background: linear-gradient(165deg, var(--winter-1) 0%, var(--winter-2) 100%); color: var(--winter-ink); }
 .season-card-summer { background: linear-gradient(165deg, var(--summer-1) 0%, var(--summer-2) 100%); color: var(--summer-ink); }
-.season-arch { position: absolute; top: 1.4rem; inset-inline-end: 1.4rem; width: 84px; height: auto; opacity: .5; }
+/* decoration sits in the flow above the title, so it can never cover text */
+.season-arch { width: 52px; height: auto; opacity: .55; margin-bottom: .4rem; }
+.season-count { font-size: .78rem; font-weight: 600; letter-spacing: .08em; opacity: .9; }
 .season-card-cta {
-  display: inline-flex; align-items: center; gap: .6rem; margin-top: var(--space-4);
+  display: inline-flex; align-items: center; gap: .6rem; margin-top: var(--space-3);
   font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
   color: inherit; border-top: 1px solid currentColor; padding-top: .8rem;
 }
 html[lang="ar"] .season-card-cta { letter-spacing: .02em; text-transform: none; font-size: .8rem; }
+.season-card-cta svg { transition: transform var(--dur-fast, .2s) ease; }
+.season-card:hover .season-card-cta svg { transform: translateX(4px); }
+html[dir="rtl"] .season-card:hover .season-card-cta svg { transform: scaleX(-1) translateX(4px); }
+
+/* with photos: full-bleed images, a plum veil at the bottom, light text */
+.season-media { display: none; }
+.season-card.has-media { min-height: 440px; background: var(--plum-deep); color: var(--ivory); border-color: transparent; }
+.season-card.has-media .season-media { display: flex; position: absolute; inset: 0; z-index: -1; gap: 2px; }
+.season-media img { flex: 1 1 0; min-width: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%;
+  transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.season-card.has-media:hover .season-media img { transform: scale(1.04); }
+.season-card.has-media::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(to top, rgba(28,14,36,.92) 0%, rgba(28,14,36,.55) 38%, rgba(28,14,36,0) 68%); }
+.season-card.has-media .season-arch { display: none; }
+.season-card.has-media .season-count { color: var(--champagne-2, #E9D9B4); }
+.season-card.has-media .season-card-cta { color: var(--champagne-2, #E9D9B4); }
+.season-grid:not(.is-single) .season-media img:nth-child(n+3) { display: none; }
 @media (max-width: 900px) {
   .season-grid { grid-template-columns: 1fr; }
-  .season-card { min-height: 240px; }
+  .season-card { min-height: 0; }
+  .season-card.has-media { min-height: 400px; }
+  .season-body { padding: var(--space-5); }
+  .season-media img:nth-child(n+3) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-card, .season-media img, .season-card-cta svg { transition: none; }
+  .season-card:hover, .season-card.has-media:hover .season-media img { transform: none; }
 }
 
 /* ==========================================================================
