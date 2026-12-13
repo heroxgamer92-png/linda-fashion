@@ -508,13 +508,6 @@ html[lang="ar"] .cta-band h2 em { font-style: normal; }
 .contact-card small { display: block; color: var(--gray); font-size: .72rem; margin-top: .1rem; }
 .contact-icon { width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0; background: radial-gradient(120% 120% at 30% 25%, #3B2449 0%, var(--plum-deep) 70%); border: 1px solid rgba(212,175,124,.6); color: var(--gold-light); display: grid; place-items: center; }
 
-/* ---------- About: palette swatches ---------- */
-.palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin-top: 1.2rem; }
-.swatch { border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--line); background: var(--cream); text-align: center; }
-.swatch-color { height: 84px; }
-.swatch-body { padding: .5rem .4rem .7rem; }
-.swatch-body strong { display: block; font-size: .72rem; color: var(--plum); }
-.swatch-body code { font-size: .62rem; color: var(--gray); letter-spacing: .05em; }
 
 .tag-row { display: flex; flex-wrap: wrap; gap: .5rem; }
 .tag { font-size: .72rem; border: 1px solid var(--line-gold); color: var(--gold-ink); background: var(--sand-tint); border-radius: var(--r-pill); padding: .3rem .85rem; font-weight: 600; }
@@ -695,7 +688,6 @@ html.lf-motion-ready .reveal:not(.in) { opacity: 0; transform: translateY(26px);
   .admin-side a.active { border-bottom-color: var(--gold); }
   .editor-grid { grid-template-columns: 1fr; }
   .two-col { grid-template-columns: 1fr; }
-  .palette { grid-template-columns: repeat(2, 1fr); }
   .image-slots { grid-template-columns: 1fr 1fr; }
   .product-layout { grid-template-columns: minmax(0, 1fr); }
   .slot-tabs { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; min-width: 0; }
