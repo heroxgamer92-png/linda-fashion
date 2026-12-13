@@ -290,9 +290,8 @@
       var alt = name + ' — ' + t(VIEW_KEY[e.slotKey]) + ' — ' + colorName(c);
       var imgs = (p.imagesByColor || {})[e.colorId] || {};
       var back = (e.slotKey === 'modelFront' && imgs.modelBack) ? imgs.modelBack : '';
-      return '<figure class="card-slide' + (i === 0 ? ' is-active' : '') + '" data-color="' + escapeAttr(e.colorId) + '" data-slot="' + e.slotKey + '" aria-hidden="' + (i === 0 ? 'false' : 'true') + '">' +
+      return '<figure class="card-slide' + (i === 0 ? ' is-active' : '') + '" data-color="' + escapeAttr(e.colorId) + '" data-slot="' + e.slotKey + '"' + (back ? ' data-back="' + escapeAttr(back) + '"' : '') + ' aria-hidden="' + (i === 0 ? 'false' : 'true') + '">' +
         '<img src="' + escapeAttr(e.src) + '" alt="' + escapeAttr(alt) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async">' +
-        (back ? '<img class="card-back" data-src="' + escapeAttr(back) + '" alt="" aria-hidden="true" decoding="async">' : '') +
       '</figure>';
     }).join('');
     if (!slides) {
@@ -414,7 +413,11 @@
       } else { onScreen = true; }
       /* desktop: the back view of the same colour fades in on hover; fetched on first hover only */
       card.addEventListener('mouseenter', function () {
-        $$('.card-back[data-src]', card).forEach(function (b) { b.src = b.getAttribute('data-src'); b.removeAttribute('data-src'); });
+        $$('.card-slide[data-back]', card).forEach(function (fig) {
+          var b = document.createElement('img');
+          b.className = 'card-back'; b.alt = ''; b.decoding = 'async'; b.setAttribute('aria-hidden', 'true');
+          b.src = fig.getAttribute('data-back'); fig.removeAttribute('data-back'); fig.appendChild(b);
+        });
       });
       card.addEventListener('mouseenter', stop);
       card.addEventListener('mouseleave', function () { if (!interacted) start(); });
