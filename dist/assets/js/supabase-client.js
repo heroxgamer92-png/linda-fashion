@@ -237,12 +237,24 @@
     return (u && Array.isArray(u.factors)) ? u.factors : [];
   }
 
+  /* GoTrue returns the QR as "data:image/svg+xml;utf-8,<raw svg>": unescaped markup (a "#" ends the
+     URL, some mobile browsers reject raw "<" and newlines). Re-encode it so every browser can draw it. */
+  function encodeSvgDataUri(uri) {
+    var m = /^data:image\/svg\+xml(;[^,]*)?,([\s\S]*)$/.exec(String(uri || ''));
+    if (!m || /;base64/i.test(m[1] || '')) return uri;
+    var svg = m[2];
+    if (svg.indexOf('<') === -1) { try { svg = decodeURIComponent(svg); } catch (e) { return uri; } }
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
   async function enrollTOTP() {
-    return request('/auth/v1/factors', {
+    var out = await request('/auth/v1/factors', {
       method: 'POST',
       /* friendly_name must be unique per user — stamp it so a second device can be added */
       body: JSON.stringify({ factor_type: 'totp', issuer: 'LINDA FASHION', friendly_name: 'LINDA FASHION ' + new Date().toISOString().slice(0, 16).replace('T', ' ') })
     });
+    if (out && out.totp && out.totp.qr_code) out.totp.qr_code = encodeSvgDataUri(out.totp.qr_code);
+    return out;
   }
 
   async function challengeFactor(factorId) {

@@ -119,6 +119,9 @@
       if (totp.qr_code) { qr.src = totp.qr_code; qr.alt = window.lfT('admin.mfaQrAlt'); qr.hidden = false; }
       else { qr.hidden = true; }
     }
+    /* on a phone the QR cannot be scanned by the same phone: offer the otpauth:// link instead */
+    var link = $('#mfa-enroll-link');
+    if (link) { link.hidden = !totp.uri; if (totp.uri) link.href = totp.uri; }
     var secret = $('#mfa-enroll-secret');
     if (secret) secret.textContent = totp.secret || '—';
     showMsg('');
