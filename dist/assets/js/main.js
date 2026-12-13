@@ -841,13 +841,21 @@
   }
   document.addEventListener('lf:catalog', bootDataPages);
   if (window.LF_CATALOG_READY) bootDataPages();
-  /* Absolute fallback: never leave the skeleton spinning forever */
+  /* Never leave the skeleton spinning forever — but do NOT boot with an empty
+     catalogue: show the calm error state, and still render normally when the
+     store settles later (live data or the snapshot can take up to ~8 s). */
+  window.setTimeout(function () {
+    if (dataBooted) return;
+    var sk = $('#designs-skeleton'); if (sk) sk.hidden = true;
+    var er = $('#designs-error'); if (er) er.hidden = false;
+  }, 6000);
+  /* Hard stop: if the store never reports (script blocked), boot with what exists. */
   window.setTimeout(function () {
     if (!dataBooted) {
       if (window.LINDA_CATALOG_OK !== true) window.LINDA_CATALOG_OK = false;
       bootDataPages();
     }
-  }, 6000);
+  }, 20000);
 
   // Language change refreshes anything language-dependent
   window.lfOnLangChange = function () { /* re-rendered via lf:langchange listeners */ };

@@ -14,6 +14,7 @@
 
   var ROOT = window.LF_ROOT || '';
   var READY = false;
+  var PUBLIC_TIMEOUT_MS = 8000; /* public pages: give up on the live DB and use the snapshot */
   window.LF_CATALOG_READY = false;
 
   /* site-relative asset path -> absolute for the current page depth */
@@ -184,7 +185,7 @@
      Only source 1 or 2 can switch WhatsApp off. */
   async function fetchSettings() {
     try {
-      var rows = await window.LINDA_SB.rest('site_settings', 'select=key,value&order=key.asc');
+      var rows = await window.LINDA_SB.rest('site_settings', 'select=key,value&order=key.asc', { timeout: PUBLIC_TIMEOUT_MS });
       return applySettings(rows);
     } catch (e) {
       if (window.console) console.warn('Settings fetch failed — using snapshot/build-time WhatsApp:', e);
@@ -209,10 +210,13 @@
 
   /* Public pages: published products only; pending/drafts never resolved */
   async function loadPublic() {
-    await fetchSettings();
+    /* settings and catalogue load in parallel; a slow or paused database
+       falls back to the snapshot after PUBLIC_TIMEOUT_MS instead of 15 s each */
+    var settingsDone = fetchSettings();
     try {
       var rows = await window.LINDA_SB.rest('products',
-        'select=*,product_variants(*,variant_images(*))&status=eq.published&order=sort_order.asc');
+        'select=*,product_variants(*,variant_images(*))&status=eq.published&order=sort_order.asc',
+        { timeout: PUBLIC_TIMEOUT_MS });
       window.LINDA_CATALOG = shapeCatalog(rows, { includePending: false });
       window.LINDA_CATALOG_OK = true;
     } catch (e) {
@@ -239,6 +243,7 @@
         window.LINDA_CATALOG_OK = false;
       }
     }
+    await settingsDone;
     fireCatalog();
   }
 

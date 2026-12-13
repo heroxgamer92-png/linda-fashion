@@ -78,7 +78,7 @@
       headers['Content-Type'] = 'application/json';
     }
     var ctrl = new AbortController();
-    var t = window.setTimeout(function () { ctrl.abort(); }, REQUEST_TIMEOUT_MS);
+    var t = window.setTimeout(function () { ctrl.abort(); }, opts.timeout || REQUEST_TIMEOUT_MS);
     var resp;
     try {
       resp = await fetch(SUPABASE_URL + path, {
@@ -264,7 +264,8 @@
     return request('/rest/v1/' + table + (query ? '?' + query : ''), {
       method: opts.method || 'GET',
       body: opts.body,
-      headers: opts.headers
+      headers: opts.headers,
+      timeout: opts.timeout
     });
   }
 
