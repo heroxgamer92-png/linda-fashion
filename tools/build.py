@@ -65,6 +65,11 @@ def read(p: pathlib.Path) -> str:
     return p.read_text(encoding="utf-8")
 
 def main() -> int:
+    # Keep the last good catalogue snapshot: dist/ is wiped below, and the
+    # export at the end can fail offline (or while the database is paused).
+    snapshot_path = DIST / "catalog-snapshot.json"
+    previous_snapshot = snapshot_path.read_bytes() if snapshot_path.exists() else None
+
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
@@ -174,18 +179,36 @@ def main() -> int:
 
     print("\nDone. Static site written to", DIST)
 
-    # Phase 6 — pause resilience: export the published catalogue to a static
-    # JSON snapshot so the public site can fall back to it if the database is
-    # paused. Best-effort: a network failure here must not fail the build.
+    # Pause resilience: export the published catalogue (+ public settings) to a
+    # static JSON snapshot the public site falls back to when the database is
+    # unavailable. Export to a temp file and only replace the snapshot on
+    # success; otherwise restore the previous one so an offline build never
+    # ships without a snapshot.
+    import subprocess
+    tmp_snapshot = DIST / "catalog-snapshot.json.tmp"
+    ok = False
     try:
-        import subprocess
-        subprocess.run(
-            [sys.executable, str(ROOT / "tools" / "export_snapshot.py"),
-             str(DIST / "catalog-snapshot.json")],
-            cwd=str(ROOT), check=False,
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "export_snapshot.py"), str(tmp_snapshot)],
+            cwd=str(ROOT), check=False, capture_output=True, text=True, timeout=90,
         )
-    except Exception as exc:  # pragma: no cover — offline builds keep the old snapshot
-        print("note: snapshot export skipped (%s)" % exc)
+        ok = result.returncode == 0 and tmp_snapshot.exists()
+        if ok:
+            tmp_snapshot.replace(snapshot_path)
+            print(result.stdout.strip())
+        else:
+            last = (result.stderr.strip().splitlines() or ["unknown error"])[-1]
+            print("note: snapshot export failed (%s)" % last)
+    except Exception as exc:
+        print("note: snapshot export failed (%s)" % exc)
+    if tmp_snapshot.exists():
+        tmp_snapshot.unlink()
+    if not ok:
+        if previous_snapshot is not None:
+            snapshot_path.write_bytes(previous_snapshot)
+            print("note: kept the previous catalog-snapshot.json")
+        else:
+            print("WARNING: no catalog-snapshot.json — the site has no fallback if the database is down")
 
     return 0
 

@@ -74,13 +74,12 @@ sha256sum -c staging/media-manifest.sha256   # media integrity (45 entries, all 
 ```
 Playwright + Chromium are pre-installed in cloud sessions (`require('playwright')`), so screenshots,
 viewport tests and console checks **are possible now** (earlier sessions could not).
-`*.supabase.co` is **not** in this cloud environment's network allowlist: snapshot export, `verify.py` and any
-live DB test fail here until the owner allows that host. With Supabase blocked, the public site shows the snapshot
-(handy for testing the pause fallback).
+Supabase was reachable from the cloud session on 2026-12-13 (it was blocked on 2026-12-12). To test the pause
+fallback, block it in Playwright with `page.route('**/*.supabase.co/**', r => r.abort())`.
 
-**Offline-build trap:** `build.py` deletes `dist/` first, so if the snapshot export fails the build ends with
-**no `catalog-snapshot.json`**. Back up `dist/catalog-snapshot.json` before building and restore it after,
-until this is fixed (Phase 1, item 6).
+**Offline builds:** `build.py` exports the snapshot to a temp file and keeps the previous
+`catalog-snapshot.json` if the export fails (fixed 2026-12-13). A build with network access refreshes it from the
+live DB — commit that change only when the data really changed (`generated_at` alone is noise).
 
 ---
 
