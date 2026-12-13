@@ -39,7 +39,7 @@
       'home.collectionsText': 'Each collection is published by the factory once its designs are photographed, reviewed and approved. No designs are shown before publication.',
       'home.featuredKicker': 'Curated Selection',
       'home.featuredTitle': 'Featured Designs',
-      'home.featuredText': 'Featured designs chosen by the factory will appear here as soon as the first designs are published.',
+      'home.featuredText': 'A selection of the factory\'s published designs. Open a design to see every colour and view.',
       'home.viewAll': 'View All Designs',
 
       'empty.designsTitle': 'Designs Coming Soon',
@@ -496,7 +496,7 @@
       'home.collectionsText': 'تُنشر كل مجموعة من المصنع بعد تصوير تصاميمها ومراجعتها واعتمادها. ولا تُعرض أي تصاميم قبل النشر.',
       'home.featuredKicker': 'اختيار منسق',
       'home.featuredTitle': 'تصاميم مميزة',
-      'home.featuredText': 'ستظهر هنا التصاميم المميزة التي يختارها المصنع فور نشر أول تصاميم.',
+      'home.featuredText': 'مختارات من تصاميم المصنع المنشورة. افتح أي تصميم لترى كل ألوانه وزواياه.',
       'home.viewAll': 'عرض جميع التصاميم',
 
       'empty.designsTitle': 'التصاميم قريبًا',
