@@ -1034,16 +1034,16 @@ html[lang="ar"] .season-card-cta { letter-spacing: .02em; text-transform: none; 
 /* season — the required big choice */
 .season-choice { margin:.2rem 0 .4rem; }
 .season-options { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin-top:.4rem; }
-.season-card { position:relative; display:flex; flex-direction:column; align-items:center; gap:.35rem; padding:1rem .6rem; border:2px solid var(--line); border-radius:var(--r-md); cursor:pointer; background:var(--cream); transition:all .18s var(--ease); text-align:center; }
-.season-card input { position:absolute; opacity:0; }
-.season-card:hover { border-color:var(--gold); }
-.season-card input:checked + .season-icon { transform:scale(1.12); }
-.season-card input:checked ~ .season-name { color:var(--plum-deep); }
-.season-card:has(input:checked) { border-color:var(--plum); background:var(--sand-tint); box-shadow:var(--shadow-md); }
-.season-card:focus-within { outline:2px solid var(--plum); outline-offset:2px; }
+.season-option { position:relative; display:flex; flex-direction:column; align-items:center; gap:.35rem; padding:1rem .6rem; border:2px solid var(--line); border-radius:var(--r-md); cursor:pointer; background:var(--cream); transition:all .18s var(--ease); text-align:center; }
+.season-option input { position:absolute; opacity:0; }
+.season-option:hover { border-color:var(--gold); }
+.season-option input:checked + .season-icon { transform:scale(1.12); }
+.season-option input:checked ~ .season-name { color:var(--plum-deep); }
+.season-option:has(input:checked) { border-color:var(--plum); background:var(--sand-tint); box-shadow:var(--shadow-md); }
+.season-option:focus-within { outline:2px solid var(--plum); outline-offset:2px; }
 .season-icon { color:var(--plum-2); transition:transform .2s var(--ease); }
 .season-name { font-family:var(--font-en-head); font-size:1.05rem; font-weight:600; color:var(--gray); letter-spacing:.04em; }
-.season-choice.has-error .season-card { border-color:var(--bad-line); }
+.season-choice.has-error .season-option { border-color:var(--bad-line); }
 
 /* colors */
 .colors-list { display:flex; flex-direction:column; gap:.6rem; margin-bottom:.6rem; }
