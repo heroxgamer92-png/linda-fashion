@@ -126,6 +126,8 @@ _One line per change. Phase, date, what changed, tag. Secrets are never recorded
   no floating WA button on update-password.
 - `7a6ee02` Scroll reveal: content visible without JS; no blanket 700 ms reveal; reduced motion respected.
 - Tests: Playwright with mocked auth/storage (MFA 4 scenarios + Settings guard, publish 6 scenarios, WA 4 scenarios,
-  slow/hanging DB, sub-path reset). Smoke run (12 pages × EN/AR × 390/1440 × live/DB-down): result pending.
+  slow/hanging DB, sub-path reset). Smoke run (12 pages × EN/AR × 390/1440 × live/DB-down = 96 loads): no page errors, no horizontal overflow,
+  no `[object Object]`, RTL correct in AR, no error state. Only flag: the hidden, src-less MFA QR `<img>` on
+  admin login counted as "broken" (not visible; gets its src at enrolment) — no fix needed.
   **Not run:** real owner login, real admin writes, security tests S1/S3/S6/S7/S9/S11/S12.
 - Deferred: snapshot/sitemap auto-refresh after publishing (Phase 14 GitHub Action), absolute `og:image` (needs domain).
