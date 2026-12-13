@@ -463,7 +463,7 @@
         (pending ? ' <em>(+' + pending + ' ' + escapeHtml(t('admin.slotPending')) + ')</em>' : '') + '</span></li>';
       if (approved < 3) issues.push((c.color_name_en || c.color_slug) + ' — ' + approved + '/5');
     });
-    checklistEl.innerHTML = html || '<li class="checklist-empty">' + escapeHtml(t('admin.emptyState')) + '</li>';
+    checklistEl.innerHTML = html || '<li class="checklist-empty">' + escapeHtml(t('admin.checklistEmpty')) + '</li>';
     approvedSummary.textContent = t('admin.photosApproved').replace('{approved}', String(totalApproved)).replace('{total}', String(total));
     return issues;
   }

@@ -980,6 +980,12 @@ html[dir="rtl"] .season-card:hover .season-card-cta svg { transform: scaleX(-1) 
 .link-quiet { background:none; border:0; color:var(--plum); font-size:.78rem; margin-top:.6rem; cursor:pointer; text-decoration:underline; text-underline-offset:3px; padding:.35rem .2rem; }
 .link-quiet:hover { color:var(--plum-2); }
 .link-inline { background:none; border:0; color:var(--plum); font:inherit; text-decoration:underline; cursor:pointer; padding:0 .15rem; }
+/* admin cards: the .panel class was used by every admin screen but never styled */
+.panel { background:var(--cream); border:1px solid var(--line); border-radius:var(--r-lg); padding:clamp(1rem, 3vw, 1.6rem); box-shadow:var(--shadow-sm); min-width:0; }
+fieldset.panel { margin:0 0 1rem; }
+fieldset.panel > legend { float:left; width:100%; margin:0 0 1rem; padding:0; }
+fieldset.panel > legend + * { clear:both; }
+.panel-head { display:flex; align-items:baseline; justify-content:space-between; gap:.6rem 1rem; flex-wrap:wrap; margin-bottom:1rem; }
 .panel-note { font-size:.82rem; color:var(--gray); line-height:1.6; }
 .panel-note-soft { opacity:.85; }
 .crumbs { font-size:.74rem; margin:0 0 .3rem; }
@@ -1058,7 +1064,7 @@ html[dir="rtl"] .season-card:hover .season-card-cta svg { transform: scaleX(-1) 
 
 /* ---------- editor: panels & form grid ---------- */
 .editor-panel { margin-bottom:1rem; }
-.editor-panel legend { display:flex; align-items:center; gap:.6rem; font-family:var(--font-en-head); font-size:1.15rem; color:var(--plum-deep); padding:0 .5rem 0 .2rem; }
+.editor-panel legend { display:flex; align-items:center; gap:.6rem; font-family:var(--font-en-head); font-size:1.15rem; color:var(--plum-deep); }
 .step-num { display:inline-grid; place-items:center; width:1.7rem; height:1.7rem; border-radius:50%; background:var(--plum); color:var(--champagne); font-size:.8rem; font-family:var(--font-body); }
 .form-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:.8rem; margin-top:.6rem; }
 .field-wide { grid-column:1 / -1; }
@@ -1179,6 +1185,9 @@ html[dir="rtl"] .season-card:hover .season-card-cta svg { transform: scaleX(-1) 
 }
 @media (max-width: 560px) {
   .head-actions { width:100%; }
-  .head-actions .btn { flex:1; justify-content:center; }
+  .head-actions .btn { flex:1; justify-content:center; white-space:nowrap; }
+  /* three actions (editor): two on the first row, the main one full width below */
+  .head-actions:has(> .btn:nth-child(3)) { display:grid; grid-template-columns:1fr 1fr; }
+  .head-actions > .btn:nth-child(3):last-child { grid-column:1 / -1; }
   .admin-head { align-items:stretch; flex-direction:column; }
 }
