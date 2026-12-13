@@ -205,7 +205,12 @@
   }
 
   async function resetPasswordForEmail(email) {
-    var redirectTo = window.location.origin + '/update-password.html';
+    /* Resolve against the site root the page is served from, so the link also
+       works when the site lives under a sub-path (e.g. /linda-fashion/). */
+    var path = window.location.pathname;
+    var adminAt = path.indexOf('/admin/');
+    var siteRoot = adminAt !== -1 ? path.slice(0, adminAt + 1) : path.slice(0, path.lastIndexOf('/') + 1);
+    var redirectTo = window.location.origin + siteRoot + 'update-password.html';
     return request('/auth/v1/recover', {
       method: 'POST',
       auth: 'none',
