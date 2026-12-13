@@ -131,3 +131,18 @@ _One line per change. Phase, date, what changed, tag. Secrets are never recorded
   admin login counted as "broken" (not visible; gets its src at enrolment) — no fix needed.
   **Not run:** real owner login, real admin writes, security tests S1/S3/S6/S7/S9/S11/S12.
 - Deferred: snapshot/sitemap auto-refresh after publishing (Phase 14 GitHub Action), absolute `og:image` (needs domain).
+
+## 2026-12-13 — Ponytail skills + audit follow-ups
+- `9afe49a` Ponytail skills `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt` (text only, MIT) in
+  `.claude/skills/`. Not added: Ponytail hooks/plugin and gain/help/task-to-pr; Graphify (installs an unverified
+  PyPI package each run, writes a repo map); OmniRoute (an AI gateway server, not a skill; routes data via third parties).
+- `b886501` Editor: published designs no longer autosave (a half-typed price could go live); Save button only.
+- `e47734e` Dashboard delete: row first (cascade), then Storage files.
+- `0ff41b6` Editor: warning before replacing a photo on a published design (slot hides until the new one is approved).
+- `8d04c2d` Content-Security-Policy `<meta>` on every page (scripts self + inline hashes; Supabase only);
+  inline `onerror`/`onsubmit` moved into `main.js`.
+- `1d33c40` Removed `assets/js/data/products.js` and `tools/build_snapshot_db.py` (dead, −342 lines).
+- Tests (Playwright, mocked Supabase writes): autosave draft vs published, Save button on published, delete order +
+  failed row delete keeps files, replace warning cancel/confirm, MFA 4 scenarios, 96-load smoke with CSP violation
+  capture (0 violations), image-error fallback and search Enter without the inline handlers.
+- Deferred to Phase 13: unit tests for price/bundle logic; `tools/verify.py` (needs Python Playwright, port 8080).

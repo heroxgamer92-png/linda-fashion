@@ -10,11 +10,19 @@ _Agent-maintained continuity file. Update before ending every turn. Read this fi
 - Project now continues from `CLAUDE.md` (overview, review findings, phase plan 8–14). Sections below dated
   2026-12-08 are history from the LM Arena sessions; the Arena paths (`/home/user/backups/…`) no longer exist.
 
+- 2026-12-13 (later) — Ponytail audit follow-ups: no autosave on published designs, delete row-then-files,
+  replace-photo warning on published designs, CSP on every page, dead code removed. Ponytail skills
+  (ponytail, -review, -audit, -debt) added in `.claude/skills/`. Graphify/OmniRoute rejected (see CHANGELOG).
+- Test copy: GitHub Pages from this branch → `https://heroxgamer92-png.github.io/linda-fashion/dist/` (owner must
+  enable it in Settings → Pages; test only, not the release). Local read-only data copy taken before the owner's
+  test: `backups/db-2026-12-13-before-admin-test.json` (git-ignored; published rows + public settings only).
+- **Repo is PUBLIC** (not private as older notes say). `staging/` (22 MB) kept for now on owner's instruction.
+
 ### Owner actions needed now
-1. Sign in to `/admin/` on a real host: if no authenticator is set, the login page now shows a QR to enrol (mandatory).
-2. Run the admin walkthrough once (create test draft, upload, approve, preview, publish, unpublish, delete) — admin
-   writes have never worked before this fix (see CHANGELOG `94516f6`).
-3. Answer: do you hold the Arena `backups/` and `uploads/` (original photos)?
+1. Enable GitHub Pages (branch `claude/youthful-allen-bpnmx4`, root), set Supabase Site URL + redirect URLs, export
+   the 5 tables to CSV, then sign in on the phone (QR enrolment is mandatory) and run the admin walkthrough.
+2. Tag `phase-9` must be created by the owner (the session's git proxy refuses tag pushes).
+- Original photos: the owner holds them on their phone (they are the photos sent to LM Arena). Arena `backups/` not held.
 
 ## Phase map (CLAUDE.md numbering, continues the brief's)
 | Phase | Scope | Status |
