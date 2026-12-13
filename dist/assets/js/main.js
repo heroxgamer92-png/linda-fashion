@@ -45,18 +45,29 @@
 
   /* ---------- Reveal on scroll ---------- */
   var revealEls = $$('.reveal');
-  if ('IntersectionObserver' in window && revealEls.length) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach(function (el) { io.observe(el); });
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && revealEls.length && !reduceMotion) {
+    try {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(function (el) { io.observe(el); });
+      document.documentElement.classList.add('lf-motion-ready'); /* only now may content start hidden */
+      /* Safety net for IO quirks (embedded webviews): reveal whatever is already
+         on screen or above it. Below-the-fold content still reveals on scroll. */
+      window.setTimeout(function () {
+        var vh = window.innerHeight || 0;
+        revealEls.forEach(function (el) { if (el.getBoundingClientRect().top < vh) el.classList.add('in'); });
+      }, 1500);
+    } catch (e) {
+      document.documentElement.classList.remove('lf-motion-ready');
+      revealEls.forEach(function (el) { el.classList.add('in'); });
+    }
   } else {
     revealEls.forEach(function (el) { el.classList.add('in'); });
   }
-  /* Fallback: never leave content invisible (e.g. IO quirks, embedded webviews) */
-  window.setTimeout(function () { revealEls.forEach(function (el) { el.classList.add('in'); }); }, 700);
 
   /* ---------- Phase 7: hero gold particles (E2) ----------
      12-24 tiny drifting gold dots. Paused off-screen / hidden tab.
