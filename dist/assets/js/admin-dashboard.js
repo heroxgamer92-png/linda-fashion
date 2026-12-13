@@ -94,7 +94,6 @@
       var meta = STATUS[p.status] || STATUS.draft;
       var seasonKey = SEASON_LABEL[p.season] || null;
       var season = seasonKey ? t(seasonKey) : '—';
-      var lang = (window.LF_I18N && window.LF_I18N.getLang()) || 'en';
       return '<tr data-id="' + escapeHtml(p.id) + '">' +
         '<td class="td-num">' + escapeHtml(String(p.sort_order == null ? '—' : p.sort_order)) + '</td>' +
         '<td class="td-model">' + escapeHtml(p.model_number || '—') + '</td>' +
@@ -105,7 +104,6 @@
         '<td class="td-actions">' + actionButtons(p) + '</td>' +
       '</tr>';
     }).join('');
-    void lang;
   }
 
   async function load() {
