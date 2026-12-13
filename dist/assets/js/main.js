@@ -85,13 +85,16 @@
       wrap.appendChild(dot);
     }
     hero.appendChild(wrap);
-    var raf = null;
-    var pause = function () { if (!raf) { wrap.classList.add('is-paused'); } };
-    var resume = function () { if (raf) { wrap.classList.remove('is-paused'); } };
+    /* Paused when the hero is off-screen OR the tab is hidden; runs only when both are fine. */
+    var heroVisible = true;
+    var sync = function () { wrap.classList.toggle('is-paused', !heroVisible || document.hidden); };
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? resume() : pause(); }); }, { threshold: 0 }).observe(hero);
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { heroVisible = e.isIntersecting; });
+        sync();
+      }, { threshold: 0 }).observe(hero);
     }
-    document.addEventListener('visibilitychange', function () { document.hidden ? pause() : resume(); });
+    document.addEventListener('visibilitychange', sync);
   })();
 
   /* ---------- Phase 7: gentle hero parallax (E2) ----------
