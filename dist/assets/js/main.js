@@ -305,7 +305,7 @@
       ? '<span class="price">' + wholesale + '<small>' + t('product.perPiece') + '</small></span>'
       : (retail ? '<span class="price">' + retail + '<small>' + t('price.retail') + '</small></span>' : '');
     var offerChip = (p.offer && p.offer.qty && p.offer.priceEGP)
-      ? '<span class="offer-chip" title="' + escapeAttr(t('product.offerLine').replace('{qty}', p.offer.qty).replace('{offer}', LF.formatPrice(p.offer.priceEGP) || p.offer.priceEGP).replace('{full}', LF.formatPrice(p.offer.valueEGP) || p.offer.valueEGP)) + '">' + p.offer.qty + ' × ' + (LF.formatPrice(p.offer.priceEGP) || p.offer.priceEGP) + '</span>'
+      ? '<span class="offer-chip" title="' + escapeAttr(t('product.offerLine').replace('{qty}', LF.formatNum(p.offer.qty)).replace('{offer}', LF.formatPrice(p.offer.priceEGP) || p.offer.priceEGP).replace('{full}', LF.formatPrice(p.offer.valueEGP) || p.offer.valueEGP)) + '">' + LF.formatNum(p.offer.qty) + ' × ' + (LF.formatPrice(p.offer.priceEGP) || p.offer.priceEGP) + '</span>'
       : '';
     var arrows = entries.length > 1
       ? '<button class="card-arrow prev" type="button" aria-label="' + t('card.prevImage') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>' +
@@ -713,7 +713,7 @@
       var code = product.designCode || '';
       if (lang === 'ar') {
         var m = 'مرحبًا LINDA FASHION، أود الاستفسار عن "' + name + '" (كود ' + code + ') — اللون: ' + cName + ' — جملة فقط.';
-        if (product.offer) m += ' مهتم بعرض الجملة: ' + product.offer.qty + ' قطع بـ ' + (LF.formatPrice(product.offer.priceEGP) || product.offer.priceEGP) + '.';
+        if (product.offer) m += ' مهتم بعرض الجملة: ' + LF.formatNum(product.offer.qty) + ' قطع بـ ' + (LF.formatPrice(product.offer.priceEGP) || product.offer.priceEGP) + '.';
         return m;
       }
       var m2 = 'Hello LINDA FASHION, I would like to inquire about "' + name + '" (design code ' + code + ') — color: ' + cName + ' — wholesale only.';
@@ -834,6 +834,7 @@
       if (offerBox && offer) {
         offerBox.hidden = false;
         var setText = function (sel, val) { var el = $(sel); if (el) el.textContent = val; };
+        setText('#pd-offer-title', t('product.offerTitle').replace('{qty}', LF.formatNum(offer.qty)));
         setText('#pd-offer-price', LF.formatPrice(offer.priceEGP) || offer.priceEGP);
         setText('#pd-offer-value', LF.formatPrice(offer.valueEGP) || offer.valueEGP);
         setText('#pd-offer-save', t('product.offerSave').replace('{save}', LF.formatPrice(offer.saveEGP) || offer.saveEGP));
@@ -860,7 +861,7 @@
         var wholesaleRow2 = $('#row-wholesale');
         if (wholesaleRow2 && !wholesaleRow2.hidden) { var w = LF.formatPrice(product.wholesalePriceEGP); if (w) $('#pd-wholesale').innerHTML = escapeAttr(w) + ' <span style="font-size:.72em;color:var(--gray)">/ ' + t('product.perPiece') + '</span>'; }
         var offerBox2 = $('#pd-offer');
-        if (offerBox2 && !offerBox2.hidden && product.offer) { var sv = $('#pd-offer-save'); if (sv) sv.textContent = t('product.offerSave').replace('{save}', LF.formatPrice(product.offer.saveEGP) || product.offer.saveEGP); }
+        if (offerBox2 && !offerBox2.hidden && product.offer) { var ot = $('#pd-offer-title'); if (ot) ot.textContent = t('product.offerTitle').replace('{qty}', LF.formatNum(product.offer.qty)); var sv = $('#pd-offer-save'); if (sv) sv.textContent = t('product.offerSave').replace('{save}', LF.formatPrice(product.offer.saveEGP) || product.offer.saveEGP); }
         refreshInquiry();
       }
       var currentTab = root.querySelector('.slot-tab[aria-selected="true"]');

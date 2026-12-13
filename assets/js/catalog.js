@@ -67,6 +67,12 @@
       return (lang === 'ar' ? p.descAr || p.descEn : p.descEn || p.descAr) || '';
     },
 
+    /** A plain count in the same digits as the prices of the current language (4 / ٤). */
+    formatNum: function (n) {
+      var lang = (window.LF_I18N && window.LF_I18N.getLang()) || 'en';
+      try { return new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-EG').format(n); } catch (e) { return String(n); }
+    },
+
     /** "3 designs" / "٣ تصاميم" — Arabic number agreement, digits as in prices. */
     designCount: function (n) {
       var lang = (window.LF_I18N && window.LF_I18N.getLang()) || 'en';
