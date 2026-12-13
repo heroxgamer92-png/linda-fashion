@@ -907,7 +907,7 @@ html[lang="ar"] .season-empty-kicker { letter-spacing: .04em; }
 .season-empty .ornament { color: var(--ornament); }
 
 /* ---------- Home: the two seasons (editorial; real photos when the season has designs) ---------- */
-.season-section { padding-top: 0; }
+.season-section { padding-top: clamp(2.75rem, 6vw, 4.5rem); }
 .season-grid { display: grid; grid-template-columns: 1.18fr .82fr; gap: var(--space-5); }
 .season-grid.is-single { grid-template-columns: 1fr; }
 .season-card {
