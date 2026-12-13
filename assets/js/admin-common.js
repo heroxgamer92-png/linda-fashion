@@ -64,7 +64,9 @@
       document.body.appendChild(backdrop);
       document.body.style.overflow = 'hidden';
       var prevFocus = document.activeElement;
+      function onKey(e) { if (e.key === 'Escape') done(false); }
       function done(answer) {
+        document.removeEventListener('keydown', onKey);
         document.body.removeChild(backdrop);
         document.body.style.overflow = '';
         if (prevFocus && prevFocus.focus) try { prevFocus.focus(); } catch (e) { /* ignore */ }
@@ -73,9 +75,7 @@
       backdrop.querySelector('.modal-confirm').addEventListener('click', function () { done(true); });
       backdrop.querySelector('.modal-cancel').addEventListener('click', function () { done(false); });
       backdrop.addEventListener('mousedown', function (e) { if (e.target === backdrop) done(false); });
-      document.addEventListener('keydown', function onKey(e) {
-        if (e.key === 'Escape') { document.removeEventListener('keydown', onKey); done(false); }
-      });
+      document.addEventListener('keydown', onKey);
       var target = options.danger ? backdrop.querySelector('.modal-cancel') : backdrop.querySelector('.modal-confirm');
       if (options.focus === 'confirm') target = backdrop.querySelector('.modal-confirm');
       if (target && target.focus) target.focus();
@@ -105,7 +105,9 @@
       document.body.style.overflow = 'hidden';
       var input = backdrop.querySelector('.type-confirm-input');
       var confirmBtn = backdrop.querySelector('.modal-confirm');
+      function onKey(e) { if (e.key === 'Escape') done(false); }
       function done(answer) {
+        document.removeEventListener('keydown', onKey);
         document.body.removeChild(backdrop);
         document.body.style.overflow = '';
         resolve(answer);
@@ -116,9 +118,7 @@
       confirmBtn.addEventListener('click', function () { if (!confirmBtn.disabled) done(true); });
       backdrop.querySelector('.modal-cancel').addEventListener('click', function () { done(false); });
       backdrop.addEventListener('mousedown', function (e) { if (e.target === backdrop) done(false); });
-      document.addEventListener('keydown', function onKey(e) {
-        if (e.key === 'Escape') { document.removeEventListener('keydown', onKey); done(false); }
-      });
+      document.addEventListener('keydown', onKey);
       if (input && input.focus) input.focus();
     });
   }

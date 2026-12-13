@@ -212,6 +212,12 @@
   function escapeAttr(str) {
     return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
+  /* Swatch background from the DB: allow only colour/gradient characters, so a
+     stored value can never break out of the style attribute. */
+  function swatchCss(c) {
+    var v = String((c && (c.sw || c.hex)) || '#ccc');
+    return /^[#a-zA-Z0-9(),.%\s-]+$/.test(v) ? v : '#ccc';
+  }
   function colorName(c) {
     var lang = (window.LF_I18N && window.LF_I18N.getLang()) || 'en';
     return (lang === 'ar' ? (c.nameAr || c.nameEn) : (c.nameEn || c.nameAr)) || '';
@@ -254,8 +260,8 @@
     var slides = entries.map(function (e, i) {
       var c = (p.colors || []).filter(function (cc) { return cc.id === e.colorId; })[0] || {};
       var alt = name + ' — ' + t(VIEW_KEY[e.slotKey]) + ' — ' + colorName(c);
-      return '<figure class="card-slide' + (i === 0 ? ' is-active' : '') + '" data-color="' + e.colorId + '" data-slot="' + e.slotKey + '" aria-hidden="' + (i === 0 ? 'false' : 'true') + '">' +
-        '<img src="' + e.src + '" alt="' + escapeAttr(alt) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async" onerror="window.lfImgError(this)">' +
+      return '<figure class="card-slide' + (i === 0 ? ' is-active' : '') + '" data-color="' + escapeAttr(e.colorId) + '" data-slot="' + e.slotKey + '" aria-hidden="' + (i === 0 ? 'false' : 'true') + '">' +
+        '<img src="' + escapeAttr(e.src) + '" alt="' + escapeAttr(alt) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async" onerror="window.lfImgError(this)">' +
       '</figure>';
     }).join('');
     if (!slides) {
@@ -270,7 +276,7 @@
         '</div>'
       : '';
     var swatches = (p.colors || []).map(function (c, i) {
-      return '<button type="button" class="card-swatch' + (i === 0 ? ' is-active' : '') + '" data-color="' + c.id + '" style="background:' + (c.sw || c.hex || '#ccc') + '" aria-label="' + escapeAttr(colorName(c)) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '"></button>';
+      return '<button type="button" class="card-swatch' + (i === 0 ? ' is-active' : '') + '" data-color="' + escapeAttr(c.id) + '" style="background:' + swatchCss(c) + '" aria-label="' + escapeAttr(colorName(c)) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '"></button>';
     }).join('');
     var wholesaleBadge = p.wholesaleOnly ? '<span class="badge badge-wholesale card-badge">' + t('product.wholesaleOnly') + '</span>' : '';
     var season = window.LF.seasonOf(p);
@@ -294,7 +300,7 @@
           '<div class="card-swatches" role="group" aria-label="' + t('product.colors') + '">' + swatches + '</div>' +
         '</div>' +
         '<a class="product-card-body" href="product.html?id=' + encodeURIComponent(p.id) + '" aria-label="' + escapeAttr(name) + '">' +
-          '<span class="design-code">' + (p.designCode || '—') + '</span>' +
+          '<span class="design-code">' + escapeAttr(p.designCode || '—') + '</span>' +
           '<h3>' + escapeAttr(name) + '</h3>' +
           '<span class="card-foot">' + priceBlock + offerChip + '</span>' +
         '</a>' +
@@ -574,13 +580,13 @@
         var list = groups[name];
         var withImg = list.find(function (p) { return p.images && p.images.modelFront; });
         var visual = withImg
-          ? '<img src="' + withImg.images.modelFront + '" alt="' + name + '" loading="lazy" style="width:100%;height:100%;object-fit:cover">'
+          ? '<img src="' + escapeAttr(withImg.images.modelFront) + '" alt="' + escapeAttr(name) + '" loading="lazy" style="width:100%;height:100%;object-fit:cover">'
           : slotHTML('view.isolated', null, null);
         var lang = (window.LF_I18N && window.LF_I18N.getLang()) || 'en';
         var countLabel = lang === 'ar' ? ' تصميم' : (list.length === 1 ? ' design' : ' designs');
         return '<a class="collection-card reveal in" href="designs.html">' +
           '<figure class="collection-visual">' + visual + '</figure>' +
-          '<span class="collection-body"><h3>' + name + '</h3>' +
+          '<span class="collection-body"><h3>' + escapeAttr(name) + '</h3>' +
           '<span class="collection-count">' + list.length + countLabel + '</span></span></a>';
       }).join('');
       var hasAny = items.length > 0;
@@ -677,7 +683,7 @@
         var chip = (window.LF_PREVIEW && meta && meta.status === 'pending')
           ? '<span class="pending-chip">' + t('admin.pendingChip') + '</span>' : '';
         mainSlot.innerHTML = src
-          ? '<span class="gallery-frame"><img class="gallery-fade" src="' + src + '" alt="' + alt + '" style="width:100%;height:100%;object-fit:cover;border-radius:var(--r-md)" onerror="window.lfImgError(this)">' + chip + '</span>'
+          ? '<span class="gallery-frame"><img class="gallery-fade" src="' + escapeAttr(src) + '" alt="' + alt + '" style="width:100%;height:100%;object-fit:cover;border-radius:var(--r-md)" onerror="window.lfImgError(this)">' + chip + '</span>'
           : slotHTML(label, null, IMAGE_ORDER.indexOf(key) + 1);
       }
       tabs.forEach(function (tab) { tab.setAttribute('aria-selected', tab.getAttribute('data-slot') === key ? 'true' : 'false'); });
@@ -687,8 +693,8 @@
       if (!box || !product) return;
       box.innerHTML = colors.map(function (c) {
         var on = c.id === state.color;
-        return '<button type="button" class="color-swatch' + (on ? ' is-active' : '') + '" data-color="' + c.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + escapeAttr(colorName(c)) + '">' +
-          '<span class="swatch-fill" style="background:' + (c.sw || c.hex || '#ccc') + '"></span>' +
+        return '<button type="button" class="color-swatch' + (on ? ' is-active' : '') + '" data-color="' + escapeAttr(c.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + escapeAttr(colorName(c)) + '">' +
+          '<span class="swatch-fill" style="background:' + swatchCss(c) + '"></span>' +
           '<span class="swatch-name">' + escapeAttr(colorName(c)) + '</span>' +
         '</button>';
       }).join('');
