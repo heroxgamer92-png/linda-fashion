@@ -62,7 +62,7 @@
   function setDirty(v) {
     state.dirty = v;
     var note = $('#autosave-note');
-    if (note && state.uuid) note.hidden = !v;
+    if (note && state.uuid) note.hidden = !v || state.status === 'published';
   }
 
   /* ---------------- colors UI ---------------- */
@@ -543,7 +543,8 @@
 
   var autosaveTimer = null;
   function scheduleAutosave() {
-    if (!state.uuid) return;
+    /* published designs are live: save only on the Save button, never mid-typing */
+    if (!state.uuid || state.status === 'published') return;
     window.clearTimeout(autosaveTimer);
     autosaveTimer = window.setTimeout(function () { save({ quiet: true }); }, 1500);
   }
