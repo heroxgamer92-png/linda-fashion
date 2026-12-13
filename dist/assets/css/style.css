@@ -268,9 +268,6 @@ html[lang="ar"] .hero-title { font-family: var(--font-ar); font-style: normal; f
 .hero-sub { font-size: clamp(.95rem, 1.6vw, 1.12rem); color: rgba(248,247,244,.97); max-width: 32rem; font-weight: 300; text-shadow: 0 1px 14px rgba(20,8,26,.7); }
 .hero-sub strong { color: var(--gold-light); font-weight: 500; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2rem; }
-.hero-dots { display: flex; gap: .45rem; margin-top: 2.4rem; align-items: center; }
-.hero-dots span { width: .5rem; height: .5rem; border-radius: 50%; background: rgba(248,247,244,.35); }
-.hero-dots span.active { background: var(--gold); transform: scale(1.25); }
 .scroll-cue { position:absolute; bottom:1.4rem; inset-inline-start:50%; transform:translateX(-50%); color:rgba(248,247,244,.68); font-size:.62rem; letter-spacing:.3em; text-transform:uppercase; display:flex; flex-direction:column; align-items:center; gap:.5rem; }
 html[dir="rtl"] .scroll-cue { transform:translateX(50%); }
 .scroll-cue::after { content:""; width:1px; height:2.2rem; background: linear-gradient(var(--gold), transparent); animation: cue 2.4s var(--ease) infinite; }
