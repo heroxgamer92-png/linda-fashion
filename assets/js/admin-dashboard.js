@@ -189,7 +189,8 @@
     });
     if (!ok) return;
     try {
-      /* collect storage paths for this product, then delete rows, then files */
+      /* collect storage paths, delete the row (variants + images cascade), then the files:
+         if the row delete fails nothing is lost; a failed file delete only leaves a stray file */
       var variants = await window.LINDA_SB.rest('product_variants?product_id=eq.' + encodeURIComponent(p.id) + '&select=id');
       var variantIds = (variants || []).map(function (v) { return v.id; });
       var storagePaths = [];
@@ -199,9 +200,11 @@
       }
       var pubPaths = storagePaths.filter(function (s) { return s.indexOf('catalog-public/') === 0; }).map(function (s) { return s.replace(/^catalog-public\//, ''); });
       var privPaths = storagePaths.filter(function (s) { return s.indexOf('catalog-private/') === 0; }).map(function (s) { return s.replace(/^catalog-private\//, ''); });
-      await window.LINDA_SB.removeObjects('catalog-public', pubPaths);
-      await window.LINDA_SB.removeObjects('catalog-private', privPaths);
       await window.LINDA_SB.rest('products?id=eq.' + encodeURIComponent(p.id), { method: 'DELETE', headers: { 'Prefer': 'return=minimal' } });
+      try {
+        await window.LINDA_SB.removeObjects('catalog-public', pubPaths);
+        await window.LINDA_SB.removeObjects('catalog-private', privPaths);
+      } catch (e) { if (window.console) console.warn('Design deleted; some files were left in Storage:', e); }
       window.lfToast(t('admin.deleted'));
       await load();
     } catch (e) {
