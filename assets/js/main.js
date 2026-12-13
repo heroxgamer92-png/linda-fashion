@@ -258,7 +258,7 @@
       /* point every non-prefilled WhatsApp link at the editable settings value */
       var generic = window.LF.waLink ? window.LF.waLink(window.LF.inquiryMessage(null)) : base;
       $$('a[href*="wa.me/"]').forEach(function (a) {
-        if (a.id === 'pd-inquiry') return; /* keeps its product + colour message */
+        if (a.id === 'pd-inquiry' || a.id === 'pd-sticky') return; /* keep their product + colour message */
         a.setAttribute('href', generic || base);
       });
     }
@@ -802,11 +802,24 @@
     function refreshInquiry() {
       var btn = $('#pd-inquiry');
       if (!btn) return;
-      if (window.LF_WA_ENABLED === false) { btn.hidden = true; return; }
+      var sticky = $('#pd-sticky');
+      if (window.LF_WA_ENABLED === false) { btn.hidden = true; if (sticky) sticky.hidden = true; return; }
       btn.hidden = false;
       if (product) {
         var href = LF.waLink(inquiryMessage());
         if (href) btn.href = href; else btn.hidden = true;
+      }
+      /* phones: the same message in a bar fixed to the bottom, shown while the
+         main inquiry button is off screen (CSS limits it to narrow screens) */
+      if (sticky) {
+        sticky.hidden = btn.hidden || !product;
+        sticky.href = btn.href;
+        if (!sticky._watch && 'IntersectionObserver' in window) {
+          sticky._watch = new IntersectionObserver(function (es) {
+            es.forEach(function (en) { sticky.classList.toggle('is-on', !en.isIntersecting); });
+          });
+          sticky._watch.observe(btn);
+        } else if (!('IntersectionObserver' in window)) { sticky.classList.add('is-on'); }
       }
     }
     function showSlot(key) {

@@ -404,6 +404,20 @@ html[lang="ar"] .slot-label { letter-spacing: .02em; }
 .gallery-main { position: relative; }
 .gallery-main .slot { aspect-ratio: 4 / 5; }
 .gallery-main { touch-action: pan-y; }
+/* Phones: one WhatsApp entry on the product page — a bar at the bottom instead of the floating button */
+.pd-sticky { display: none; }
+@media (max-width: 700px) {
+  .page-product .wa-float { display: none !important; }
+  .page-product main { padding-bottom: 5rem; }
+  .pd-sticky {
+    display: flex; position: fixed; z-index: 90; inset-inline: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom, 0px));
+    align-items: center; justify-content: center; gap: .6rem; min-height: 52px; border-radius: var(--r-pill);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold) 55%, var(--gold-deep)); color: var(--plum-deep);
+    font-weight: 700; font-size: .95rem; text-decoration: none; box-shadow: 0 10px 26px rgba(46,26,63,.28);
+    opacity: 0; transform: translateY(140%); pointer-events: none; transition: opacity .35s var(--ease), transform .35s var(--ease);
+  }
+  .pd-sticky.is-on { opacity: 1; transform: none; pointer-events: auto; }
+}
 .gal-count { position: absolute; z-index: 4; top: .7rem; inset-inline-end: .7rem; padding: .2rem .65rem; border-radius: var(--r-pill); background: rgba(46,26,63,.55); color: #F8F7F4; font-size: .72rem; font-weight: 600; letter-spacing: .08em; backdrop-filter: blur(3px); unicode-bidi: isolate; }
 .gallery-frame img + img { position: absolute; inset: 0; }
 .gallery-fade.is-swap { animation: none; opacity: 0; transition: opacity .3s var(--ease); }
