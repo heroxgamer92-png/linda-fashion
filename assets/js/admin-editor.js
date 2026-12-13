@@ -469,9 +469,15 @@
   }
 
   /* ---------------- save / bundle math ---------------- */
+  /* Text fields (not type=number, which phones draw in the device language, e.g. "١٠٠"):
+     accept Arabic-Indic / Persian digits and thousands separators, store plain integers. */
   function intOrNull(v) {
-    var s = String(v == null ? '' : v).trim();
+    var s = String(v == null ? '' : v).trim()
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[,\u066C\s]/g, '');
     if (!s) return null;
+    if (!/^-?\d+(\.\d+)?$/.test(s)) return null;
     var n = Math.round(Number(s));
     return isFinite(n) ? n : null;
   }

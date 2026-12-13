@@ -153,7 +153,7 @@
           </div>
           <div class="field">
             <label for="f-sort"><span data-i18n="admin.sortOrder">Sort order</span></label>
-            <input id="f-sort" name="sort_order" type="number" min="0" max="9999" step="1" value="100">
+            <input id="f-sort" name="sort_order" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" dir="ltr" value="100">
           </div>
           <div class="field">
             <label for="f-name-en"><span data-i18n="admin.fieldNameEn">Name (English)</span> <span class="req" aria-hidden="true">*</span></label>
@@ -198,15 +198,15 @@
         <div class="form-grid">
           <div class="field">
             <label for="f-piece"><span data-i18n="admin.piecePrice">Wholesale price per piece (EGP)</span> <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-piece" name="price_piece_egp" type="number" min="0" step="1" inputmode="numeric" required>
+            <input id="f-piece" name="price_piece_egp" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" dir="ltr" required>
           </div>
           <div class="field">
             <label for="f-qty" data-i18n="admin.bundleQty">Bundle quantity</label>
-            <input id="f-qty" name="bundle_qty" type="number" min="2" step="1" inputmode="numeric" placeholder="4">
+            <input id="f-qty" name="bundle_qty" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" dir="ltr" placeholder="4">
           </div>
           <div class="field">
             <label for="f-bundle" data-i18n="admin.bundlePrice">Bundle total price (EGP)</label>
-            <input id="f-bundle" name="bundle_price_egp" type="number" min="0" step="1" inputmode="numeric" placeholder="4500">
+            <input id="f-bundle" name="bundle_price_egp" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" dir="ltr" placeholder="4500">
           </div>
           <div class="field bundle-readout" aria-live="polite">
             <dl class="bundle-figure">
@@ -296,7 +296,7 @@
 <script src="../assets/js/catalog.js?v=86db9d861e"></script>
 <script src="../assets/js/supabase-client.js?v=98c3611143"></script>
 <script src="../assets/js/admin-common.js?v=9d59d59f2b"></script>
-<script src="../assets/js/admin-editor.js?v=38a7d9ba63"></script>
+<script src="../assets/js/admin-editor.js?v=f2ac949a7b"></script>
 <script src="../assets/js/main.js?v=25ad0593c9"></script>
 </body>
 </html>
