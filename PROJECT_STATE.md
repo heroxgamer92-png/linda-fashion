@@ -3,6 +3,11 @@
 _Agent-maintained continuity file. Update before ending every turn. Read this first after any context loss or new session._
 
 ## Last updated
+- 2026-12-14 (owner answers) — Owner exported the 5 tables to CSV **outside GitHub**: products 2, product_variants 9,
+  variant_images 41, site_settings 8, admin_allowlist 1 (matches the snapshot: 2 / 9 / 41; snapshot keeps 7 public
+  setting keys by design). Supabase is **active, not paused**. Original photos are on the owner's phone.
+  `sha256sum -c staging/media-manifest.sha256` run in the session: **41/41 OK**. PR #1 (branch → `main`) CI green,
+  mergeable; owner merges it from the phone, then points GitHub Pages at `main`. Tags: owner later, via Releases.
 - 2026-12-14 (later) — Owner's **Development Plan v1.0** adopted (`docs/Linda_Fashion_Development_Plan_v1.0_2026-12-14.pdf`,
   decisions in `docs/owner-decisions-2026-12-14.md`). **Phase 0 and Phase 4A done**; owner said: stop after 4A, no
   further phase without approval. Tests: `tests/` (see `tests/README.md`), CI in `.github/workflows/ci.yml`,
