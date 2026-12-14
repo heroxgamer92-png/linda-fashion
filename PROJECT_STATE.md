@@ -3,6 +3,9 @@
 _Agent-maintained continuity file. Update before ending every turn. Read this first after any context loss or new session._
 
 ## Last updated
+- 2026-12-14 — Owner review fixes + approved inspiration report (`docs/inspiration-report.md`) + polish/motion
+  done (25 commits since `4b89066`, see CHANGELOG). Still **no live DB write**. Open for the owner: confirm the
+  minimum-order wording (D7) and clear `minimum_order_note_*` in the admin if it is wrong; test on a real phone.
 - 2026-12-13 — **Phase 9 (critical fixes) DONE in code** on branch `claude/youthful-allen-bpnmx4` (GitHub remote,
   Claude Code cloud session). 13 fix commits, see CHANGELOG. **No live DB write was made.** Tested with
   Playwright against mocked auth/storage and with the real (read-only) Supabase REST; not yet tested with the

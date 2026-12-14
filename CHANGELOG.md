@@ -146,3 +146,30 @@ _One line per change. Phase, date, what changed, tag. Secrets are never recorded
   failed row delete keeps files, replace warning cancel/confirm, MFA 4 scenarios, 96-load smoke with CSP violation
   capture (0 violations), image-error fallback and search Enter without the inline handlers.
 - Deferred to Phase 13: unit tests for price/bundle logic; `tools/verify.py` (needs Python Playwright, port 8080).
+
+## 2026-12-13/14 — Owner review fixes, inspiration report, polish & motion
+Urgent fixes from the owner's test of the GitHub Pages copy:
+- `4b89066` Admin login QR drew nothing (GoTrue's raw SVG data URI); re-encoded. Phones get an "add to authenticator" link.
+- `5338588` Editor season picker shared `.season-card` with Home → huge cards on both. Renamed `.season-option`.
+- `17cfc87` Editor number fields show Latin digits; Arabic/Persian digits typed in are converted.
+- `582583b` Home season cards: real photos, design count, empty seasons hidden, no decoration over text.
+- `9c27a7d` Collections group by season when no collection is named. `80a2d04` Featured Designs copy + layout.
+- `29cfcfb` Offer title uses the real bundle quantity; counts follow the page's digits. `1297a10` spacing.
+- `e0121ab` Admin `.panel` style; `c425177` dashboard no sideways overflow on phones (cards).
+- `31e567a` `docs/inspiration-report.md` (6 sites studied; approved by the owner 2026-12-14).
+Second owner review (screenshots):
+- `06710a4` Arabic headings never below line-height 1.45 (dots/descenders overlapped).
+- `e7b71ed` Fake hero slider dots removed (one hero image). `6e78be9` One WhatsApp entry: header chip removed.
+- `e7ee056` "Flexible minimum order" claim removed everywhere public (owner to confirm D7). The DB
+  `minimum_order_note_*` still holds it but no public page shows it.
+Polish (from the approved report):
+- `2d36ace` `90429f1` Internal-looking notes removed (brand palette, pending boxes, "five standard views", price note).
+- `e3f2691` Reveal 12px/600ms with 80ms stagger; gold divider lines draw out.
+- `3260cd9` `42b8ec0` Cards: pause button (WCAG 2.2.2), rotation only on screen, desktop hover zoom + back view
+  (loaded on first hover), gold line under the name. `0e3b110` RTL arrows mirrored.
+- `c32480e` Product gallery: n/N counter, swipe, arrow keys, decode-then-cross-fade 300ms, next view preloaded.
+- `cc0dfec` Phones: "Ask about this model" bar on the product page replaces the floating button.
+- `f8515de` Scroll cue localised. `61a604c` Designs: empty season filters hidden, larger cards.
+- Tests (Playwright, Supabase blocked → snapshot path): card 16/16, gallery 24/24, sticky bar 18/18, Arabic
+  line-height audit 0 tight headings (9 pages × 390/1000), 96-load smoke: no errors/overflow/CSP violations
+  (only the 8 known hidden-QR flags). **Not run:** live DB (host not allowed in this session), real phone, Lighthouse.
