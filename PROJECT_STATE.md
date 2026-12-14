@@ -3,6 +3,9 @@
 _Agent-maintained continuity file. Update before ending every turn. Read this first after any context loss or new session._
 
 ## Last updated
+- 2026-12-14 (Phase 1) — PR #1 merged; GitHub Pages now serves `main` (owner). D-09 implemented (Arabic default,
+  Western digits, Arabic baked into HTML). Phase 1 documents in `docs/phase1/` — **waiting for owner approval
+  before Phase 2.** Next owner question: design descriptions / minimum note in the DB (D-06), see ux-architecture §7.
 - 2026-12-14 (owner answers) — Owner exported the 5 tables to CSV **outside GitHub**: products 2, product_variants 9,
   variant_images 41, site_settings 8, admin_allowlist 1 (matches the snapshot: 2 / 9 / 41; snapshot keeps 7 public
   setting keys by design). Supabase is **active, not paused**. Original photos are on the owner's phone.
