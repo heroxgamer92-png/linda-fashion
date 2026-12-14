@@ -30,6 +30,8 @@
    • missing images          → elegant EMPTY slots, never stock imagery
    ========================================================================== */
 (function () {
+  /* Arabic text, Western digits: "1,200 ج.م." (owner decision D-09) */
+  var AR_LATN = 'ar-EG-u-nu-latn';
   'use strict';
 
   /** Phase 1: always empty. Phase 3: hydrated from the database. */
@@ -49,7 +51,7 @@
       if (!isFinite(n) || n <= 0) return null;
       var lang = (window.LF_I18N && window.LF_I18N.getLang()) || 'en';
       try {
-        return new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-EG', {
+        return new Intl.NumberFormat(lang === 'ar' ? AR_LATN : 'en-EG', {
           style: 'currency', currency: 'EGP', maximumFractionDigits: 0
         }).format(n);
       } catch (e) {
@@ -67,19 +69,18 @@
       return (lang === 'ar' ? p.descAr || p.descEn : p.descEn || p.descAr) || '';
     },
 
-    /** A plain count in the same digits as the prices of the current language (4 / ٤). */
+    /** A plain count; Western digits in both languages (D-09). */
     formatNum: function (n) {
-      var lang = (window.LF_I18N && window.LF_I18N.getLang()) || 'en';
-      try { return new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-EG').format(n); } catch (e) { return String(n); }
+      try { return new Intl.NumberFormat('en-EG').format(n); } catch (e) { return String(n); }
     },
 
-    /** "3 designs" / "٣ تصاميم" — Arabic number agreement, digits as in prices. */
+    /** "3 designs" / "3 تصاميم" — Arabic number agreement, Western digits (D-09). */
     designCount: function (n) {
       var lang = (window.LF_I18N && window.LF_I18N.getLang()) || 'en';
       if (lang !== 'ar') return n + (n === 1 ? ' design' : ' designs');
       if (n === 1) return 'تصميم واحد';
       if (n === 2) return 'تصميمان';
-      var d = new Intl.NumberFormat('ar-EG').format(n);
+      var d = String(n);
       return d + (n % 100 >= 3 && n % 100 <= 10 ? ' تصاميم' : ' تصميمًا');
     },
 

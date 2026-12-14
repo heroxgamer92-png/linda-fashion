@@ -23,9 +23,12 @@ test('prices: never shown when empty, zero, negative or not a number', () => {
   for (const v of [null, undefined, 0, -5, '', 'abc', NaN, Infinity]) assert.equal(LF.formatPrice(v), null, String(v));
 });
 
-test('prices: EGP, no decimals, in the page language', () => {
+test('prices: EGP, no decimals, Western digits in both languages (D-09)', () => {
   assert.match(load('en').LF.formatPrice(1200), /^EGP\s?1,200$/);
-  assert.match(load('ar').LF.formatPrice(1200), /١٬٢٠٠/);
+  const ar = load('ar').LF.formatPrice(1200);
+  assert.match(ar, /1,200/);
+  assert.match(ar, /ج\.م/, 'Arabic keeps its currency label');
+  assert.doesNotMatch(ar + load('ar').LF.formatNum(4500), /[٠-٩]/, 'no Arabic-Indic digits');
   assert.match(load('en').LF.formatPrice(4499.6), /4,500/);
 });
 
@@ -35,8 +38,8 @@ test('design counts follow Arabic number agreement', () => {
   assert.equal(en.designCount(2), '2 designs');
   assert.equal(ar.designCount(1), 'تصميم واحد');
   assert.equal(ar.designCount(2), 'تصميمان');
-  assert.equal(ar.designCount(5), '٥ تصاميم');
-  assert.equal(ar.designCount(11), '١١ تصميمًا');
+  assert.equal(ar.designCount(5), '5 تصاميم');
+  assert.equal(ar.designCount(11), '11 تصميمًا');
 });
 
 test('bundle offer: qty, price, regular value and saving come through from the data', () => {
