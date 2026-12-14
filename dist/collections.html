@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gjOwD++3k2Z6g84f/goAFwhGr3tygu64HOmfpT1aSgk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://kwadbcyzpcmpkisophkg.supabase.co; connect-src 'self' https://kwadbcyzpcmpkisophkg.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zMOljNIzkqd7ec6Z1Wv91d3/eKbwnjXqnXtIbK+TLHU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://kwadbcyzpcmpkisophkg.supabase.co; connect-src 'self' https://kwadbcyzpcmpkisophkg.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#2E1A3F">
 <meta property="og:type" content="website">
@@ -21,6 +21,8 @@
 <script>
 /* Set language & direction before first paint to avoid a flash of the wrong locale. */
 (function () {
+  /* no attribute = no JavaScript: CSS then hides loading skeletons */
+  document.documentElement.setAttribute('data-catalog', 'loading');
   try {
     var lang = localStorage.getItem('lf-lang') || 'en';
     var dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -34,7 +36,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
-<link rel="stylesheet" href="assets/css/style.css?v=c4259c0385">
+<link rel="stylesheet" href="assets/css/style.css?v=9efff2cf0e">
 <body class="page-collections">
 <header class="site-header" id="top">
   <div class="skip-links"><a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a></div>
@@ -82,13 +84,14 @@
 
   <section class="section">
     <div class="container">
-      <div id="collections-empty" class="empty-state reveal">
+      <div id="collections-empty" class="empty-state reveal" hidden>
         <div class="ornament" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25 9h14l5.6 11.2-3.3 3.5 4.6 27a3.6 3.6 0 0 1-3.6 4H21.7a3.6 3.6 0 0 1-3.6-4l4.6-27-3.3-3.5L25 9z"/><path d="M26.5 9a5.5 5.5 0 0 0 11 0"/><path d="M32 26v25"/></svg></div>
         <h3 data-i18n="empty.collectionsTitle">Collections Added by the Factory</h3>
         <p data-i18n="empty.collectionsText">No collections have been published yet. When the factory adds and publishes its collections, they will appear here automatically.</p>
         <a class="btn btn-gold" href="designs.html"><span data-i18n="collections.browse">Browse all designs</span></a>
       </div>
       <div id="collections-grid" class="collection-grid" hidden></div>
+      <noscript><p class="noscript-note"><span lang="ar" dir="rtl">لعرض التصاميم فعّل JavaScript، أو راسلنا على واتساب.</span> <span lang="en" dir="ltr">To see the designs, turn on JavaScript or message us on WhatsApp.</span> <a class="btn btn-gold" href="https://wa.me/201012452636" target="_blank" rel="noopener">WhatsApp · واتساب</a></p></noscript>
     </div>
   </section>
 
@@ -146,7 +149,7 @@
 <script src="assets/js/i18n.js?v=844e6af470"></script>
 <script src="assets/js/catalog.js?v=773e7a0b9c"></script>
 <script src="assets/js/supabase-client.js?v=98c3611143"></script>
-<script src="assets/js/catalog-store.js?v=64d8b88bf9"></script>
-<script src="assets/js/main.js?v=58739c81c4"></script>
+<script src="assets/js/catalog-store.js?v=6fdd4ddcd6"></script>
+<script src="assets/js/main.js?v=1c76ca169a"></script>
 </body>
 </html>

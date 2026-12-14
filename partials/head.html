@@ -21,6 +21,8 @@
 <script>
 /* Set language & direction before first paint to avoid a flash of the wrong locale. */
 (function () {
+  /* no attribute = no JavaScript: CSS then hides loading skeletons */
+  document.documentElement.setAttribute('data-catalog', 'loading');
   try {
     var lang = localStorage.getItem('lf-lang') || 'en';
     var dir = lang === 'ar' ? 'rtl' : 'ltr';

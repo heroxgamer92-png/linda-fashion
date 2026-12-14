@@ -404,6 +404,8 @@ html[lang="ar"] .slot-label { letter-spacing: .02em; }
 .product-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
 .gallery-main { position: relative; }
 .gallery-main .slot { aspect-ratio: 4 / 5; }
+/* reserve the photo frame before the data and image arrive (no layout shift) */
+#gallery-main-slot { aspect-ratio: 4 / 5; border-radius: var(--r-md); background: var(--ivory-2); }
 .gallery-main { touch-action: pan-y; }
 /* Phones: one WhatsApp entry on the product page — a bar at the bottom instead of the floating button */
 .pd-sticky { display: none; }
@@ -913,6 +915,16 @@ html[lang="ar"] .card-img-missing-label { letter-spacing: .02em; text-transform:
 }
 @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .skeleton-card { animation: none; } }
+/* design name while the catalogue loads (never a fake title) */
+.skel-line {
+  display: inline-block; width: min(14ch, 80%); height: .9em; vertical-align: middle; border-radius: var(--r-sm);
+  background: linear-gradient(100deg, var(--ivory-2) 20%, var(--cream) 40%, var(--ivory-2) 60%);
+  background-size: 200% 100%; animation: shimmer 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) { .skel-line { animation: none; } }
+/* without JavaScript nothing is loading: no skeletons, a WhatsApp line instead */
+html:not([data-catalog]) :is(.skeleton-grid, .skel-line) { display: none; }
+.noscript-note { display: grid; gap: .6rem; justify-items: center; text-align: center; color: var(--ink); padding: var(--space-5) 0; }
 
 /* ---------- Error + season-empty states ---------- */
 .error-actions { display: flex; gap: .9rem; justify-content: center; flex-wrap: wrap; margin-top: 1.2rem; }
