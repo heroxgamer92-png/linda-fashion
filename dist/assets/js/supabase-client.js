@@ -78,7 +78,7 @@
       headers['Content-Type'] = 'application/json';
     }
     var ctrl = new AbortController();
-    var t = window.setTimeout(function () { ctrl.abort(); }, REQUEST_TIMEOUT_MS);
+    var t = window.setTimeout(function () { ctrl.abort(); }, opts.timeout || REQUEST_TIMEOUT_MS);
     var resp;
     try {
       resp = await fetch(SUPABASE_URL + path, {
@@ -205,7 +205,12 @@
   }
 
   async function resetPasswordForEmail(email) {
-    var redirectTo = window.location.origin + '/update-password.html';
+    /* Resolve against the site root the page is served from, so the link also
+       works when the site lives under a sub-path (e.g. /linda-fashion/). */
+    var path = window.location.pathname;
+    var adminAt = path.indexOf('/admin/');
+    var siteRoot = adminAt !== -1 ? path.slice(0, adminAt + 1) : path.slice(0, path.lastIndexOf('/') + 1);
+    var redirectTo = window.location.origin + siteRoot + 'update-password.html';
     return request('/auth/v1/recover', {
       method: 'POST',
       auth: 'none',
@@ -226,13 +231,30 @@
   }
 
   /* ---------- MFA (TOTP; Supabase free plan) ---------- */
-  async function listFactors() { return request('/auth/v1/factors', { method: 'GET' }); }
+  /* Same source as supabase-js listFactors(): the factors array on GET /auth/v1/user. */
+  async function listFactors() {
+    var u = await request('/auth/v1/user', { method: 'GET' });
+    return (u && Array.isArray(u.factors)) ? u.factors : [];
+  }
+
+  /* GoTrue returns the QR as "data:image/svg+xml;utf-8,<raw svg>": unescaped markup (a "#" ends the
+     URL, some mobile browsers reject raw "<" and newlines). Re-encode it so every browser can draw it. */
+  function encodeSvgDataUri(uri) {
+    var m = /^data:image\/svg\+xml(;[^,]*)?,([\s\S]*)$/.exec(String(uri || ''));
+    if (!m || /;base64/i.test(m[1] || '')) return uri;
+    var svg = m[2];
+    if (svg.indexOf('<') === -1) { try { svg = decodeURIComponent(svg); } catch (e) { return uri; } }
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
 
   async function enrollTOTP() {
-    return request('/auth/v1/factors', {
+    var out = await request('/auth/v1/factors', {
       method: 'POST',
-      body: JSON.stringify({ factor_type: 'totp', friendly_name: 'LINDA FASHION owner' })
+      /* friendly_name must be unique per user — stamp it so a second device can be added */
+      body: JSON.stringify({ factor_type: 'totp', issuer: 'LINDA FASHION', friendly_name: 'LINDA FASHION ' + new Date().toISOString().slice(0, 16).replace('T', ' ') })
     });
+    if (out && out.totp && out.totp.qr_code) out.totp.qr_code = encodeSvgDataUri(out.totp.qr_code);
+    return out;
   }
 
   async function challengeFactor(factorId) {
@@ -254,12 +276,17 @@
   }
 
   /* ================= REST (tables) ================= */
+  /* rest(table, query, opts) — or rest('table?filters', opts), the form every
+     admin write uses. Without this, the options object was read as the query
+     string and every PATCH/POST/DELETE went out as a GET. */
   function restTable(table, query, opts) {
+    if (query && typeof query === 'object') { opts = query; query = ''; }
     opts = opts || {};
     return request('/rest/v1/' + table + (query ? '?' + query : ''), {
       method: opts.method || 'GET',
       body: opts.body,
-      headers: opts.headers
+      headers: opts.headers,
+      timeout: opts.timeout
     });
   }
 

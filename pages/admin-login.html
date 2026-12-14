@@ -34,13 +34,29 @@
           <input id="mfa-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000" required>
         </div>
         <button type="submit" class="btn btn-plum" id="mfa-submit" style="width:100%;justify-content:center">
+          <span data-i18n="admin.mfaVerify">Verify</span>
+        </button>
+      </form>
+
+      <form class="login-body" id="mfa-enroll-step" hidden novalidate>
+        <p class="mfa-lead"><strong data-i18n="admin.mfaEnrollTitle">Set up two-step verification</strong></p>
+        <p class="field-hint" data-i18n="admin.mfaEnrollLead">Two-step verification is required for the admin area. Scan this code with an authenticator app (for example Google Authenticator), then enter the 6-digit code it shows.</p>
+        <div class="mfa-qr-wrap"><img id="mfa-enroll-qr" class="mfa-qr" alt="" width="200" height="200" hidden></div>
+        <a class="btn btn-outline mfa-app-link" id="mfa-enroll-link" href="#" hidden data-i18n="admin.mfaOpenApp">Add to the authenticator app on this phone</a>
+        <p class="field-hint" data-i18n="admin.twoFactorSecret">If you cannot scan, type this secret into your authenticator app:</p>
+        <code class="secret-box" id="mfa-enroll-secret"></code>
+        <div class="field">
+          <label for="mfa-enroll-code" data-i18n="admin.twoFactorCode">Enter the 6-digit code</label>
+          <input id="mfa-enroll-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000" required>
+        </div>
+        <button type="submit" class="btn btn-plum" id="mfa-enroll-submit" style="width:100%;justify-content:center">
           <span data-i18n="admin.twoFactorVerify">Verify &amp; turn on</span>
         </button>
       </form>
 
       <div class="login-foot">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-inline-end:.3rem" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-        <span data-i18n="admin.loginNoteLive">Sign-in is real and private. The factory owner manages this account in the hosting dashboard — password resets arrive by verified email.</span>
+        <span data-i18n="admin.loginNoteLive">Sign-in is real and private. Password resets arrive by verified email; an authenticator app code is required at every sign-in.</span>
       </div>
     </div>
   </div>

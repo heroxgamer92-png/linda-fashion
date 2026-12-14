@@ -1,5 +1,5 @@
-/* LINDA FASHION — Admin sign-in (Phase 3). Email + password, then optional
-   TOTP challenge if the owner enrolled an authenticator. */
+/* LINDA FASHION — Admin sign-in. Email + password, then a MANDATORY TOTP step:
+   challenge if an authenticator is enrolled, otherwise enrol one right here. */
 (function () {
   'use strict';
   if (!window.LINDA_SB || !window.LF_ADMIN) return;
@@ -66,23 +66,67 @@
     });
   }
 
+  var enrollBox = document.getElementById('mfa-enroll-step');
+  var enrollSubmit = document.getElementById('mfa-enroll-submit');
+  var pendingEnrollId = null;
+
+  function showOnly(box) {
+    [form, mfaBox, enrollBox].forEach(function (el) { if (el) el.hidden = el !== box; });
+  }
+
+  /* Admin rights require a completed MFA session (is_admin() checks aal2),
+     so two-step verification is MANDATORY here:
+       verified TOTP factor  -> challenge step
+       no verified factor    -> enrolment step (aal1 is enough to enrol)
+     A failed factor lookup never falls through to an aal1 session. */
   async function proceedAfterPassword() {
+    var factors;
     try {
-      var factors = factorsOf(await window.LINDA_SB.listFactors());
-      var totp = verifiedTOTP(factors);
-      if (totp.length) {
-        pendingFactorId = totp[0].id;
-        var challenge = await window.LINDA_SB.challengeFactor(pendingFactorId);
-        pendingChallengeId = challenge && challenge.id ? challenge.id : null;
-        if (form) form.hidden = true;
-        if (mfaBox) { mfaBox.hidden = false; var input = $('#mfa-code'); if (input) input.focus(); }
-        return;
-      }
+      factors = factorsOf(await window.LINDA_SB.listFactors());
     } catch (e) {
-      /* Factor lookup failed — do not lock the owner out; continue, but note it. */
       if (window.console) console.warn('Factor lookup failed:', e);
+      try { await window.LINDA_SB.signOut(); } catch (e2) { /* ignore */ }
+      showOnly(form);
+      showMsg(window.lfT('admin.mfaLookupFailed'), 'error');
+      return;
     }
-    await finishSignIn();
+    var totp = verifiedTOTP(factors);
+    if (totp.length) {
+      pendingFactorId = totp[0].id;
+      var challenge = await window.LINDA_SB.challengeFactor(pendingFactorId);
+      pendingChallengeId = challenge && challenge.id ? challenge.id : null;
+      showOnly(mfaBox);
+      var input = $('#mfa-code'); if (input) input.focus();
+      return;
+    }
+    await startEnrollment(factors);
+  }
+
+  async function startEnrollment(factors) {
+    /* Clear abandoned, never-verified TOTP factors first so enrolment can restart cleanly. */
+    var stale = (factors || []).filter(function (f) {
+      return (f.factor_type || f.type) === 'totp' && (f.status || '') !== 'verified';
+    });
+    for (var i = 0; i < stale.length; i++) {
+      try { await window.LINDA_SB.unenrollFactor(stale[i].id); } catch (e) { /* best effort */ }
+    }
+    var enroll = await window.LINDA_SB.enrollTOTP();
+    pendingEnrollId = enroll && enroll.id ? enroll.id : null;
+    if (!pendingEnrollId) throw new Error(window.lfT('admin.genericError'));
+    var totp = (enroll && enroll.totp) || {};
+    var qr = $('#mfa-enroll-qr');
+    if (qr) {
+      if (totp.qr_code) { qr.src = totp.qr_code; qr.alt = window.lfT('admin.mfaQrAlt'); qr.hidden = false; }
+      else { qr.hidden = true; }
+    }
+    /* on a phone the QR cannot be scanned by the same phone: offer the otpauth:// link instead */
+    var link = $('#mfa-enroll-link');
+    if (link) { link.hidden = !totp.uri; if (totp.uri) link.href = totp.uri; }
+    var secret = $('#mfa-enroll-secret');
+    if (secret) secret.textContent = totp.secret || '—';
+    showMsg('');
+    showOnly(enrollBox);
+    var input = $('#mfa-enroll-code'); if (input) input.focus();
   }
 
   async function finishSignIn() {
@@ -90,8 +134,7 @@
     if (!who.isAdmin) {
       try { await window.LINDA_SB.signOut(); } catch (e) { /* ignore */ }
       showMsg(window.lfT('admin.notAuthorized'), 'error');
-      if (form) form.hidden = false;
-      if (mfaBox) mfaBox.hidden = true;
+      showOnly(form);
       return;
     }
     clearFailures();
@@ -117,6 +160,7 @@
           ? 'Incorrect email or password.'
           : (err && err.status === 0 ? 'Network error — check your connection.' : 'Could not sign in. Please try again.');
         showMsg(text + (detail ? ' (' + detail + ')' : ''), 'error');
+        showOnly(form);
       }).finally(function () {
         if (submitBtn) submitBtn.disabled = false;
       });
@@ -137,6 +181,27 @@
         if (codeInput) { codeInput.value = ''; codeInput.focus(); }
       }).finally(function () {
         if (mfaSubmit) mfaSubmit.disabled = false;
+      });
+    });
+  }
+
+  if (enrollBox) {
+    enrollBox.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var codeInput = $('#mfa-enroll-code');
+      var code = codeInput ? codeInput.value.replace(/\D+/g, '') : '';
+      if (code.length !== 6) { showMsg(window.lfT('admin.mfaCodeLength'), 'error'); return; }
+      if (!pendingEnrollId) { showMsg(window.lfT('admin.genericError'), 'error'); return; }
+      if (enrollSubmit) enrollSubmit.disabled = true;
+      window.LINDA_SB.challengeFactor(pendingEnrollId).then(function (ch) {
+        return window.LINDA_SB.verifyFactor(pendingEnrollId, ch && ch.id ? ch.id : null, code);
+      }).then(function () {
+        return finishSignIn();
+      }).catch(function () {
+        showMsg(window.lfT('admin.mfaCodeWrong'), 'error');
+        if (codeInput) { codeInput.value = ''; codeInput.focus(); }
+      }).finally(function () {
+        if (enrollSubmit) enrollSubmit.disabled = false;
       });
     });
   }

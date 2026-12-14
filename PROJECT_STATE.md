@@ -3,9 +3,51 @@
 _Agent-maintained continuity file. Update before ending every turn. Read this first after any context loss or new session._
 
 ## Last updated
-- 2026-12-08 — Phase 0 audit completed (read-only). See `staging/phase0-report.md` and CHANGELOG.
+- 2026-12-14 (owner answers) — Owner exported the 5 tables to CSV **outside GitHub**: products 2, product_variants 9,
+  variant_images 41, site_settings 8, admin_allowlist 1 (matches the snapshot: 2 / 9 / 41; snapshot keeps 7 public
+  setting keys by design). Supabase is **active, not paused**. Original photos are on the owner's phone.
+  `sha256sum -c staging/media-manifest.sha256` run in the session: **41/41 OK**. PR #1 (branch → `main`) CI green,
+  mergeable; owner merges it from the phone, then points GitHub Pages at `main`. Tags: owner later, via Releases.
+- 2026-12-14 (later) — Owner's **Development Plan v1.0** adopted (`docs/Linda_Fashion_Development_Plan_v1.0_2026-12-14.pdf`,
+  decisions in `docs/owner-decisions-2026-12-14.md`). **Phase 0 and Phase 4A done**; owner said: stop after 4A, no
+  further phase without approval. Tests: `tests/` (see `tests/README.md`), CI in `.github/workflows/ci.yml`,
+  baseline + after-4A numbers in `docs/baseline-2026-12/`. PR branch → `main` opened for D-01 (not merged).
+  Waiting on the owner: tags on GitHub, CSV export of the 5 tables, photo masters location + manifest check,
+  Pages source / Supabase status / Site URL. D-02 and D-06 need live DB edits (backup + approval first).
+  D-09 (Arabic default, Western digits) not implemented yet — Phase 1.
+- 2026-12-14 — Owner review fixes + approved inspiration report (`docs/inspiration-report.md`) + polish/motion
+  done (25 commits since `4b89066`, see CHANGELOG). Still **no live DB write**. Open for the owner: confirm the
+  minimum-order wording (D7) and clear `minimum_order_note_*` in the admin if it is wrong; test on a real phone.
+- 2026-12-13 — **Phase 9 (critical fixes) DONE in code** on branch `claude/youthful-allen-bpnmx4` (GitHub remote,
+  Claude Code cloud session). 13 fix commits, see CHANGELOG. **No live DB write was made.** Tested with
+  Playwright against mocked auth/storage and with the real (read-only) Supabase REST; not yet tested with the
+  owner's real login.
+- Project now continues from `CLAUDE.md` (overview, review findings, phase plan 8–14). Sections below dated
+  2026-12-08 are history from the LM Arena sessions; the Arena paths (`/home/user/backups/…`) no longer exist.
 
-## Phase map (brief numbering is authoritative)
+- 2026-12-13 (later) — Ponytail audit follow-ups: no autosave on published designs, delete row-then-files,
+  replace-photo warning on published designs, CSP on every page, dead code removed. Ponytail skills
+  (ponytail, -review, -audit, -debt) added in `.claude/skills/`. Graphify/OmniRoute rejected (see CHANGELOG).
+- Test copy: GitHub Pages from this branch → `https://heroxgamer92-png.github.io/linda-fashion/dist/` (owner must
+  enable it in Settings → Pages; test only, not the release). Local read-only data copy taken before the owner's
+  test: `backups/db-2026-12-13-before-admin-test.json` (git-ignored; published rows + public settings only).
+- **Repo is PUBLIC** (not private as older notes say). `staging/` (22 MB) kept for now on owner's instruction.
+
+### Owner actions needed now
+1. Enable GitHub Pages (branch `claude/youthful-allen-bpnmx4`, root), set Supabase Site URL + redirect URLs, export
+   the 5 tables to CSV, then sign in on the phone (QR enrolment is mandatory) and run the admin walkthrough.
+2. Tag `phase-9` must be created by the owner (the session's git proxy refuses tag pushes).
+- Original photos: the owner holds them on their phone (they are the photos sent to LM Arena). Arena `backups/` not held.
+
+## Phase map (CLAUDE.md numbering, continues the brief's)
+| Phase | Scope | Status |
+|---|---|---|
+| 8 | Housekeeping (README, this file in full, phase0-report note) | Not started (this header is the interim update) |
+| 9 | Critical fixes (code only) | **DONE 2026-12-13** — awaiting owner's real-login walkthrough |
+| 10–14 | Frontend features, schema/security, content decisions, QA, release | Not started — see CLAUDE.md §5 |
+
+## Phase map (brief numbering, 2026-12-08 history)
+
 | Brief phase | Scope | Status |
 |---|---|---|
 | 0 | Inspect, back up, baseline, capability tests, workspace plan | **DONE (audit only)** — awaiting owner approval of report + cleanup list |

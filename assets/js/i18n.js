@@ -36,10 +36,10 @@
 
       'home.collectionsKicker': 'The House',
       'home.collectionsTitle': 'Our Collections',
-      'home.collectionsText': 'Each collection is published by the factory once its designs are photographed, reviewed and approved. No designs are shown before publication.',
+      'home.collectionsText': 'The factory\'s designs, grouped by collection.',
       'home.featuredKicker': 'Curated Selection',
       'home.featuredTitle': 'Featured Designs',
-      'home.featuredText': 'Featured designs chosen by the factory will appear here as soon as the first designs are published.',
+      'home.featuredText': 'A selection of the factory\'s published designs. Open a design to see every colour and view.',
       'home.viewAll': 'View All Designs',
 
       'empty.designsTitle': 'Designs Coming Soon',
@@ -51,10 +51,10 @@
 
       'cta.bandKicker': 'Wholesale',
       'cta.bandTitle': 'Direct from the <em>factory</em> to the trade',
-      'cta.bandText': 'LINDA FASHION is an Egyptian manufacturer of modest Gulf-style abayas. Minimum order quantities are flexible and vary by design. Tell us what you need — we confirm availability and terms on WhatsApp.',
+      'cta.bandText': 'LINDA FASHION is an Egyptian manufacturer of modest Gulf-style abayas. Tell us what you need — we confirm quantities, availability and terms on WhatsApp.',
       'cta.bandBtn': 'Start a Wholesale Inquiry',
       'cta.point1': 'Factory-direct',
-      'cta.point2': 'Flexible minimums',
+      'cta.point2': 'Wholesale only',
       'cta.point3': 'Arabic & English',
 
       'catalog.searchLabel': 'Search designs',
@@ -76,8 +76,8 @@
       'season.all': 'All',
       'season.winter': 'Winter',
       'season.summer': 'Summer',
-      'season.winterText': 'Warm stone — taupe and warm gold. The current edit.',
-      'season.summerText': 'Ivory, sand and light beige. No published designs yet.',
+      'season.winterText': 'Warm stone — taupe and warm gold.',
+      'season.summerText': 'Ivory, sand and light beige.',
       'season.browseWinter': 'Explore the Winter edit',
       'season.browseSummer': 'Explore the Summer edit',
       'season.summerEmptyTitle': 'The Summer edit is not published yet',
@@ -100,14 +100,12 @@
 
       'collections.kicker': 'Collections',
       'collections.title': 'The Collections',
-      'collections.lead': 'Every collection is curated by the factory and appears here once its designs are published. Nothing is shown before publication.',
-      'collections.howTitle': 'How collections appear',
-      'collections.howText': 'The factory adds designs from the private admin dashboard, assigns each design to a collection, and publishes it. Until then, this page stays intentionally empty — no placeholders pretending to be real garments.',
+      'collections.lead': 'Browse the factory\'s designs by season.',
       'collections.browse': 'Browse all designs',
 
       'designs.kicker': 'Gallery',
       'designs.title': 'All Designs',
-      'designs.lead': 'The published catalog, organized by season — photographed and approved by the factory before appearing here.',
+      'designs.lead': 'The factory\'s published designs, by season.',
 
       'product.breadcrumbDesigns': 'All Designs',
       'product.breadcrumbCurrent': 'Design Details',
@@ -116,13 +114,10 @@
       'product.retail': 'Retail price',
       'product.wholesale': 'Wholesale price',
       'product.availability': 'Availability',
-      'product.priceNote': 'Prices are shown only when entered by the factory. Empty prices — and zero — are never displayed.',
       'product.inquiry': 'Inquire on WhatsApp',
       'product.back': 'Back to All Designs',
       'product.templateTitle': 'Live template — awaiting first publication',
       'product.templateText': 'This page is the template every published design will use. No designs have been published yet, so each field below is intentionally empty. Nothing on this page is a real product.',
-      'product.fiveViews': 'The Five Standard Views',
-      'product.fiveViewsText': 'Every design is published with the same five views, in the same order:',
       'product.notFoundTitle': 'Design not found',
       'product.notFoundText': 'This design either does not exist or is not published yet. Only published designs are visible to the public.',
       'product.notFoundCta': 'Back to the gallery',
@@ -130,7 +125,7 @@
       'product.colors': 'Color',
       'product.perPiece': 'per piece',
       'product.wholesaleOnly': 'Wholesale only',
-      'product.offerTitle': 'Wholesale offer — 4 pieces',
+      'product.offerTitle': 'Wholesale offer — {qty} pieces',
       'product.offerLine': '{qty} pieces for {offer} instead of {full}',
       'product.offerInstead': 'instead of',
       'product.offerSave': 'Save {save}',
@@ -138,6 +133,10 @@
       'product.prevView': 'Previous view',
       'product.nextView': 'Next view',
       'card.prevImage': 'Previous image',
+      'hero.scroll': 'Scroll',
+      'product.askModel': 'Ask about this model',
+      'card.pause': 'Pause slideshow',
+      'card.play': 'Play slideshow',
       'card.nextImage': 'Next image',
 
       'view.modelFront': 'Model — Front',
@@ -157,8 +156,8 @@
       'wholesale.kicker': 'Wholesale',
       'wholesale.title': 'Made for the Trade',
       'wholesale.lead': 'LINDA FASHION is an Egyptian manufacturer specializing in modest Gulf-style abayas. We serve wholesale traders — every inquiry is handled personally on WhatsApp.',
-      'wholesale.moqTitle': 'Flexible Minimum Order Quantities',
-      'wholesale.moqText': 'Minimum order quantities vary depending on the design. Ask us about the design you want — we confirm quantity, availability and terms for that specific design on WhatsApp.',
+      'wholesale.moqTitle': 'Quantities & Terms',
+      'wholesale.moqText': 'Ask us about the design you want — we confirm quantity, availability and terms for that specific design on WhatsApp.',
       'wholesale.audienceTitle': 'Who We Serve',
       'audience.traders': 'Wholesale Traders',
       'audience.tradersSub': 'Bulk quantities for your business — ask about the current catalog.',
@@ -193,7 +192,7 @@
       'about.title': 'LINDA FASHION',
       'about.lead': 'An Egyptian manufacturer specializing in modest Gulf-style abayas.',
       'about.story1': 'LINDA FASHION — GULF ABAYAS is an Egyptian manufacturer specializing in modest Gulf-style abayas. The house works with wholesale traders and shop owners.',
-      'about.story2': 'Every design is photographed from five standard views and published only after review. Prices are shown only once entered by the factory — and never as zero. The minimum order quantity is flexible and varies by design.',
+      'about.story2': 'Every design is shown in each of its colours with clear photographs, so you can choose before you ask. Prices are listed as set by the factory.',
       'about.valuesTitle': 'What the House Stands For',
       'about.value1': 'Timeless Elegance',
       'about.value1Sub': 'Fabric, cut and finish are confirmed for each design before publication.',
@@ -203,13 +202,6 @@
       'about.value3Sub': 'One house serving wholesale traders.',
       'about.value4': 'Arabic & English',
       'about.value4Sub': 'The full experience in both languages.',
-      'about.pendingTitle': 'Information Pending Publication',
-      'about.pendingText': 'The factory address, founding story, certifications, export markets and production capacity are intentionally not published yet. They will appear here once the owner confirms them — nothing on this page is invented.',
-      'about.paletteTitle': 'The Brand Palette',
-      'swatch.ivory': 'Ivory White',
-      'swatch.gold': 'Champagne Gold',
-      'swatch.plum': 'Deep Plum',
-      'swatch.gray': 'Soft Gray',
       'about.categoryLine': 'Category: Modest Gulf abayas · Audience: Wholesale traders · Languages: Arabic & English · Currency: EGP',
 
       'contact.kicker': 'Contact Us',
@@ -221,7 +213,6 @@
       'contact.expect1': 'The design code, if you have one',
       'contact.expect2': 'The quantity you need',
       'contact.expect3': 'Your city — and whether you are a trader or a shop owner',
-      'contact.pending': 'The factory address, email and official website will be published here once confirmed by the owner.',
       'contact.formTitle': 'Send an Inquiry',
 
       'notfound.title': 'Page Not Found',
@@ -234,7 +225,7 @@
       'footer.explore': 'Explore',
       'footer.contactTitle': 'Contact',
       'footer.waNote': 'Wholesale inquiries',
-      'footer.note': 'Inquiries are answered via WhatsApp. The factory address and email will be published once confirmed by the owner.',
+      'footer.note': 'Wholesale inquiries are answered on WhatsApp.',
       'footer.rights': 'All rights reserved.',
       'footer.currency': 'Prices in EGP',
       'footer.langs': 'Arabic & English',
@@ -267,6 +258,7 @@
       'admin.editorTitle': 'Design Editor',
       'admin.fieldCode': 'Design code',
       'admin.fieldCodePh': 'Code assigned in the atelier',
+      'admin.colName': 'Name',
       'admin.fieldNameEn': 'Name (English)',
       'admin.fieldNameAr': 'Name (Arabic)',
       'admin.fieldDescEn': 'Description (English)',
@@ -346,6 +338,7 @@
       'admin.deleteConfirmPlaceholder': 'Type the model number',
       'admin.deletePermanent': 'Delete permanently',
       'admin.replaceConfirmTitle': 'Replace this image?',
+      'admin.replaceLiveBody': 'This design is published. The new photo will be pending, so this slot disappears from the website until you approve it. The current photo is deleted.',
       'admin.replaceConfirmBody': 'The “{slot}” image for “{color}” will be replaced and the old file removed.',
       'admin.approveConfirmTitle': 'Approve this image?',
       'admin.approveConfirmBody': 'The “{slot}” image for “{color}” will become visible once the design is published.',
@@ -379,6 +372,7 @@
       'admin.dashboardLoading': 'Loading designs…',
       'admin.dashboardError': 'Could not load the catalog. Check your connection and try again.',
       'admin.dashboardSub': 'Manage the catalog. Changes here go live after you save or publish.',
+      'admin.checklistEmpty': 'No colours yet — add a colour, then its photos.',
       'admin.emptyState': 'No designs yet — add the first one.',
       'admin.statusDraftBadge': 'Draft',
       'admin.statusPublishedBadge': 'Published',
@@ -402,7 +396,19 @@
       'admin.passwordMismatch': 'The two passwords do not match.',
       'admin.passwordChanged': 'Password updated.',
       'admin.twoFactor': 'Two-step verification',
-      'admin.twoFactorSub': 'Add an authenticator app (free) — after your password, you will be asked for a 6-digit code. Optional, recommended.',
+      'admin.twoFactorSub': 'Required for the admin area. After your password you are asked for the 6-digit code from your authenticator app. You can add a second phone, but the last authenticator cannot be removed.',
+      'admin.twoFactorAddAnother': 'Add another authenticator (new phone)',
+      'admin.twoFactorLastNote': 'Required — the last authenticator cannot be removed.',
+      'admin.twoFactorRemoveBody': 'This phone will no longer be able to sign in. Your other authenticator stays active.',
+      'admin.twoFactorRemoved': 'Authenticator removed.',
+      'admin.mfaOpenApp': 'Add to the authenticator app on this phone',
+      'admin.mfaEnrollTitle': 'Set up two-step verification',
+      'admin.mfaEnrollLead': 'Two-step verification is required for the admin area. Scan this code with an authenticator app (for example Google Authenticator), then enter the 6-digit code it shows.',
+      'admin.mfaQrAlt': 'QR code for your authenticator app',
+      'admin.mfaVerify': 'Verify',
+      'admin.mfaCodeLength': 'Enter the 6-digit code from your authenticator app.',
+      'admin.mfaCodeWrong': 'That code did not match. Codes refresh every 30 seconds — try the newest one.',
+      'admin.mfaLookupFailed': 'Could not check two-step verification right now. Please sign in again.',
       'admin.twoFactorEnable': 'Set up authenticator app',
       'admin.twoFactorRemove': 'Remove authenticator',
       'admin.twoFactorCode': 'Enter the 6-digit code',
@@ -412,6 +418,11 @@
       'admin.twoFactorOff': 'Two-step verification is OFF.',
       'admin.notAuthorized': 'This account is not authorized for the admin area.',
       'admin.sessionExpired': 'Your session ended. Please sign in again.',
+      'admin.publishBlockedNoColor': 'Add at least one colour before publishing.',
+      'admin.publishBlockedNoImage': 'Approve at least one photo before publishing.',
+      'admin.publishFilesFailed': 'Publishing stopped: some photos could not be moved to the public site. The design is still a draft — try again.',
+      'admin.unpublishFilesWarn': 'Hidden from the public. Some photo files could not be moved back — they are not linked anywhere on the site.',
+      'admin.deleteBlockedPublished': 'Unpublish this design before deleting it.',
       'admin.genericError': 'Something went wrong. Please try again.',
       'admin.loading': 'Loading…',
       'admin.stepOf': 'Step {n} of 5',
@@ -438,7 +449,7 @@
       'admin.photosLocked': 'Save the draft first — then the photo slots unlock.',
       'admin.checklistNote': 'Three approved views per color are enough to start; five is complete. Warnings never block publishing.',
       'admin.autosaveNote': 'Draft auto-saves as you work.',
-      'admin.loginNoteLive': 'Sign-in is real and private. Password resets arrive by verified email; two-step verification can be added under Settings.',
+      'admin.loginNoteLive': 'Sign-in is real and private. Password resets arrive by verified email; an authenticator app code is required at every sign-in.',
       'admin.restore': 'Restore',
       'admin.restoreTitle': 'Restore this design?',
       'admin.removeImageBody': 'The photo will be permanently deleted.',
@@ -475,10 +486,10 @@
 
       'home.collectionsKicker': 'دار LINDA',
       'home.collectionsTitle': 'مجموعاتنا',
-      'home.collectionsText': 'تُنشر كل مجموعة من المصنع بعد تصوير تصاميمها ومراجعتها واعتمادها. ولا تُعرض أي تصاميم قبل النشر.',
+      'home.collectionsText': 'تصاميم المصنع مجمّعة حسب المجموعة.',
       'home.featuredKicker': 'اختيار منسق',
       'home.featuredTitle': 'تصاميم مميزة',
-      'home.featuredText': 'ستظهر هنا التصاميم المميزة التي يختارها المصنع فور نشر أول تصاميم.',
+      'home.featuredText': 'مختارات من تصاميم المصنع المنشورة. افتح أي تصميم لترى كل ألوانه وزواياه.',
       'home.viewAll': 'عرض جميع التصاميم',
 
       'empty.designsTitle': 'التصاميم قريبًا',
@@ -490,10 +501,10 @@
 
       'cta.bandKicker': 'الجملة',
       'cta.bandTitle': 'من <em>المصنع</em> مباشرة إلى أهل التجارة',
-      'cta.bandText': 'LINDA FASHION مصنع مصري متخصص في العبايات الخليجية المحتشمة. الحد الأدنى للطلب مرن ويختلف حسب التصميم. أخبرنا بما تحتاجه — نؤكد التوفر والشروط عبر واتساب.',
+      'cta.bandText': 'LINDA FASHION مصنع مصري متخصص في العبايات الخليجية المحتشمة. أخبرنا بما تحتاجه — نؤكد الكميات والتوفر والشروط عبر واتساب.',
       'cta.bandBtn': 'ابدأ استفسار جملة',
       'cta.point1': 'مباشرة من المصنع',
-      'cta.point2': 'حد أدنى مرن',
+      'cta.point2': 'جملة فقط',
       'cta.point3': 'العربية والإنجليزية',
 
       'catalog.searchLabel': 'ابحث في التصاميم',
@@ -515,8 +526,8 @@
       'season.all': 'الكل',
       'season.winter': 'شتوي',
       'season.summer': 'صيفي',
-      'season.winterText': 'دفء الحجر — تاوبي وذهبي دافئ. التشكيلة الحالية.',
-      'season.summerText': 'عاجي ورملي وبيج فاتح. لا توجد تصاميم منشورة بعد.',
+      'season.winterText': 'دفء الحجر — تاوبي وذهبي دافئ.',
+      'season.summerText': 'عاجي ورملي وبيج فاتح.',
       'season.browseWinter': 'استكشف التشكيلة الشتوية',
       'season.browseSummer': 'استكشف التشكيلة الصيفية',
       'season.summerEmptyTitle': 'التشكيلة الصيفية لم تُنشر بعد',
@@ -539,14 +550,12 @@
 
       'collections.kicker': 'المجموعات',
       'collections.title': 'المجموعات',
-      'collections.lead': 'تُنسّق كل مجموعة بمعرفة المصنع وتظهر هنا فور نشر تصاميمها. ولا يُعرض أي شيء قبل النشر.',
-      'collections.howTitle': 'كيف تظهر المجموعات؟',
-      'collections.howText': 'يضيف المصنع التصاميم من لوحة الإدارة الخاصة، ويسند كل تصميم إلى مجموعة، ثم ينشره. وحتى ذلك الحين تبقى هذه الصفحة فارغة عمدًا — بلا أي عناصر تتظاهر بأنها منتجات حقيقية.',
+      'collections.lead': 'تصفّح تصاميم المصنع حسب الموسم.',
       'collections.browse': 'تصفح جميع التصاميم',
 
       'designs.kicker': 'المعرض',
       'designs.title': 'جميع التصاميم',
-      'designs.lead': 'الكتالوج المنشور مُنظَّم حسب الموسم — كل تصميم يُصوَّر ويُعتمد من المصنع قبل ظهوره هنا.',
+      'designs.lead': 'تصاميم المصنع المنشورة، حسب الموسم.',
 
       'product.breadcrumbDesigns': 'جميع التصاميم',
       'product.breadcrumbCurrent': 'تفاصيل التصميم',
@@ -555,13 +564,10 @@
       'product.retail': 'سعر القطاعي',
       'product.wholesale': 'سعر الجملة',
       'product.availability': 'التوفر',
-      'product.priceNote': 'تظهر الأسعار فقط عند إدخالها من المصنع. ولا تُعرض الأسعار الفارغة — ولا الصفر — أبدًا.',
       'product.inquiry': 'استفسار عبر واتساب',
       'product.back': 'عودة إلى جميع التصاميم',
       'product.templateTitle': 'قالب حي — بانتظار أول نشر',
       'product.templateText': 'هذه الصفحة هي القالب الذي سيستخدمه كل تصميم منشور. لم تُنشر أي تصاميم بعد، لذا فكل حقل أدناه فارغ عمدًا. لا يوجد في هذه الصفحة أي منتج حقيقي.',
-      'product.fiveViews': 'الأوصاف الخمسة القياسية',
-      'product.fiveViewsText': 'يُنشر كل تصميم بنفس الأوصاف الخمسة، بنفس الترتيب:',
       'product.notFoundTitle': 'التصميم غير موجود',
       'product.notFoundText': 'هذا التصميم غير موجود أو لم يُنشر بعد. التصاميم المنشورة فقط هي الظاهرة للجمهور.',
       'product.notFoundCta': 'عودة إلى المعرض',
@@ -569,7 +575,7 @@
       'product.colors': 'اللون',
       'product.perPiece': 'للقطعة',
       'product.wholesaleOnly': 'بيع بالجملة فقط',
-      'product.offerTitle': 'عرض الجملة — 4 قطع',
+      'product.offerTitle': 'عرض الجملة — {qty} قطع',
       'product.offerLine': '{qty} قطع بـ {offer} بدلًا من {full}',
       'product.offerInstead': 'بدلًا من',
       'product.offerSave': 'وفّر {save}',
@@ -577,6 +583,10 @@
       'product.prevView': 'الوصف السابق',
       'product.nextView': 'الوصف التالي',
       'card.prevImage': 'الصورة السابقة',
+      'hero.scroll': 'اكتشف المزيد',
+      'product.askModel': 'اسأل عن هذا الموديل',
+      'card.pause': 'إيقاف تبديل الصور',
+      'card.play': 'تشغيل تبديل الصور',
       'card.nextImage': 'الصورة التالية',
 
       'view.modelFront': 'عارضة — أمامي',
@@ -596,8 +606,8 @@
       'wholesale.kicker': 'الجملة',
       'wholesale.title': 'صُنع لأهل التجارة',
       'wholesale.lead': 'LINDA FASHION مصنع مصري متخصص في العبايات الخليجية المحتشمة. نخدم تجار الجملة — وكل استفسار يُدار شخصيًا عبر واتساب.',
-      'wholesale.moqTitle': 'حد أدنى مرن للطلب',
-      'wholesale.moqText': 'الحد الأدنى للطلب يختلف حسب التصميم. اسألنا عن التصميم المطلوب — نؤكد الكمية والتوفر والشروط لهذا التصميم تحديدًا عبر واتساب.',
+      'wholesale.moqTitle': 'الكميات والشروط',
+      'wholesale.moqText': 'اسألنا عن التصميم المطلوب — نؤكد الكمية والتوفر والشروط لهذا التصميم تحديدًا عبر واتساب.',
       'wholesale.audienceTitle': 'من نخدم',
       'audience.traders': 'تجار الجملة',
       'audience.tradersSub': 'كميات كبيرة لنشاطك — اسأل عن المجموعة الحالية.',
@@ -632,7 +642,7 @@
       'about.title': 'LINDA FASHION',
       'about.lead': 'مصنع مصري متخصص في العبايات الخليجية المحتشمة.',
       'about.story1': 'LINDA FASHION — GULF ABAYAS مصنع مصري متخصص في العبايات الخليجية المحتشمة. يعمل البيت مع تجار الجملة وأصحاب المحلات.',
-      'about.story2': 'يُصوَّر كل تصميم من خمسة أوصاف قياسية ولا يُنشر إلا بعد المراجعة. تظهر الأسعار فقط عند إدخالها من المصنع — ولا تظهر كصفر أبدًا. الحد الأدنى للطلب مرن ويختلف حسب التصميم.',
+      'about.story2': 'يُعرض كل تصميم بكل ألوانه وبصور واضحة، لتختار قبل أن تسأل. والأسعار كما يحددها المصنع.',
       'about.valuesTitle': 'قيم البيت',
       'about.value1': 'أناقة خالدة',
       'about.value1Sub': 'يتم تأكيد القماش والقص والتشطيب لكل تصميم قبل نشره.',
@@ -642,13 +652,6 @@
       'about.value3Sub': 'بيت واحد يخدم تجار الجملة.',
       'about.value4': 'العربية والإنجليزية',
       'about.value4Sub': 'التجربة الكاملة باللغتين.',
-      'about.pendingTitle': 'معلومات بانتظار النشر',
-      'about.pendingText': 'عنوان المصنع وقصة التأسيس والشهادات والأسواق التصديرية والطاقة الإنتاجية غير منشورة عمدًا حتى يؤكدها المالك. ستظهر هنا فور تأكيدها — لا يوجد في هذه الصفحة أي معلومة مختلقة.',
-      'about.paletteTitle': 'ألوان الهوية',
-      'swatch.ivory': 'أبيض عاجي',
-      'swatch.gold': 'ذهبي شمبانيا',
-      'swatch.plum': 'برقوقي داكن',
-      'swatch.gray': 'رمادي ناعم',
       'about.categoryLine': 'الفئة: عبايات خليجية محتشمة · الجمهور: تجار الجملة · اللغات: العربية والإنجليزية · العملة: جنيه مصري',
 
       'contact.kicker': 'تواصل معنا',
@@ -660,7 +663,6 @@
       'contact.expect1': 'كود التصميم إن وجد',
       'contact.expect2': 'الكمية المطلوبة',
       'contact.expect3': 'مدينتك — ونوعك: تاجر أم صاحب محل',
-      'contact.pending': 'سيُنشر عنوان المصنع والبريد الإلكتروني والموقع الرسمي هنا فور تأكيدها من المالك.',
       'contact.formTitle': 'أرسل استفسارك',
 
       'notfound.title': 'الصفحة غير موجودة',
@@ -673,7 +675,7 @@
       'footer.explore': 'استكشف',
       'footer.contactTitle': 'تواصل معنا',
       'footer.waNote': 'استفسارات الجملة',
-      'footer.note': 'تُدار الاستفسارات عبر واتساب. سيُنشر عنوان المصنع والبريد الإلكتروني فور تأكيدهما من المالك.',
+      'footer.note': 'نرد على استفسارات الجملة عبر واتساب.',
       'footer.rights': 'جميع الحقوق محفوظة.',
       'footer.currency': 'الأسعار بالجنيه المصري',
       'footer.langs': 'العربية والإنجليزية',
@@ -705,6 +707,7 @@
       'admin.editorTitle': 'محرر التصميم',
       'admin.fieldCode': 'كود التصميم',
       'admin.fieldCodePh': 'الكود المعتمد في الأتيليه',
+      'admin.colName': 'الاسم',
       'admin.fieldNameEn': 'الاسم (بالإنجليزية)',
       'admin.fieldNameAr': 'الاسم (بالعربية)',
       'admin.fieldDescEn': 'الوصف (بالإنجليزية)',
@@ -784,6 +787,7 @@
       'admin.deleteConfirmPlaceholder': 'اكتب رقم الموديل',
       'admin.deletePermanent': 'حذف نهائي',
       'admin.replaceConfirmTitle': 'استبدال هذه الصورة؟',
+      'admin.replaceLiveBody': 'هذا الموديل منشور. الصورة الجديدة ستكون قيد المراجعة، فتختفي هذه الخانة من الموقع حتى توافق عليها. الصورة الحالية ستُحذف.',
       'admin.replaceConfirmBody': 'ستُستبدل صورة «{slot}» لـ«{color}» ويُزال الملف القديم.',
       'admin.approveConfirmTitle': 'اعتماد هذه الصورة؟',
       'admin.approveConfirmBody': 'ستصبح صورة «{slot}» لـ«{color}» مرئية بعد نشر التصميم.',
@@ -817,6 +821,7 @@
       'admin.dashboardLoading': 'جارٍ تحميل التصاميم…',
       'admin.dashboardError': 'تعذر تحميل الكتالوج. تحقق من الاتصال وحاول مرة أخرى.',
       'admin.dashboardSub': 'إدارة الكتالوج. تظهر التغييرات هنا بعد الحفظ أو النشر.',
+      'admin.checklistEmpty': 'لا توجد ألوان بعد — أضف لونًا ثم صوره.',
       'admin.emptyState': 'لا توجد تصاميم بعد — أضف أول تصميم.',
       'admin.statusDraftBadge': 'مسودة',
       'admin.statusPublishedBadge': 'منشورة',
@@ -840,7 +845,19 @@
       'admin.passwordMismatch': 'كلمتا المرور غير متطابقتين.',
       'admin.passwordChanged': 'حُدثت كلمة المرور.',
       'admin.twoFactor': 'التحقق بخطوتين',
-      'admin.twoFactorSub': 'أضف تطبيق مصادقة (مجاني) — ستُطلب منك شفرة ذات ٦ أرقام بعد كلمة المرور. اختياري ومستحسن.',
+      'admin.twoFactorSub': 'مطلوب لدخول لوحة التحكم. بعد كلمة المرور تُطلب الشفرة ذات الـ ٦ أرقام من تطبيق المصادقة. يمكنك إضافة هاتف ثانٍ، لكن لا يمكن حذف آخر تطبيق مصادقة.',
+      'admin.twoFactorAddAnother': 'إضافة تطبيق مصادقة آخر (هاتف جديد)',
+      'admin.twoFactorLastNote': 'مطلوب — لا يمكن حذف آخر تطبيق مصادقة.',
+      'admin.twoFactorRemoveBody': 'لن يتمكن هذا الهاتف من تسجيل الدخول بعد الآن. يبقى تطبيق المصادقة الآخر مفعّلًا.',
+      'admin.twoFactorRemoved': 'تم حذف تطبيق المصادقة.',
+      'admin.mfaOpenApp': 'أضِف الحساب لتطبيق المصادقة على هذا الموبايل',
+      'admin.mfaEnrollTitle': 'إعداد التحقق بخطوتين',
+      'admin.mfaEnrollLead': 'التحقق بخطوتين مطلوب لدخول لوحة التحكم. امسح هذا الرمز بتطبيق مصادقة (مثل Google Authenticator) ثم اكتب الشفرة ذات الـ ٦ أرقام التي يعرضها.',
+      'admin.mfaQrAlt': 'رمز QR لتطبيق المصادقة',
+      'admin.mfaVerify': 'تحقق',
+      'admin.mfaCodeLength': 'اكتب الشفرة ذات الـ ٦ أرقام من تطبيق المصادقة.',
+      'admin.mfaCodeWrong': 'الشفرة غير مطابقة. تتجدد الشفرات كل ٣٠ ثانية — جرّب أحدث شفرة.',
+      'admin.mfaLookupFailed': 'تعذّر التحقق من الخطوة الثانية الآن. سجّل الدخول مرة أخرى.',
       'admin.twoFactorEnable': 'إعداد تطبيق المصادقة',
       'admin.twoFactorRemove': 'إزالة تطبيق المصادقة',
       'admin.twoFactorCode': 'أدخل الشفرة ذات الـ ٦ أرقام',
@@ -850,6 +867,11 @@
       'admin.twoFactorOff': 'التحقق بخطوتين متوقف.',
       'admin.notAuthorized': 'هذا الحساب غير مصرح له بدخول الإدارة.',
       'admin.sessionExpired': 'انتهت الجلسة. يرجى تسجيل الدخول مرة أخرى.',
+      'admin.publishBlockedNoColor': 'أضف لونًا واحدًا على الأقل قبل النشر.',
+      'admin.publishBlockedNoImage': 'اعتمد صورة واحدة على الأقل قبل النشر.',
+      'admin.publishFilesFailed': 'توقّف النشر: تعذّر نقل بعض الصور إلى الموقع العام. التصميم ما زال مسودة — حاول مرة أخرى.',
+      'admin.unpublishFilesWarn': 'تم إخفاء التصميم عن الجمهور. تعذّر إرجاع بعض ملفات الصور — لكنها غير مرتبطة بأي صفحة في الموقع.',
+      'admin.deleteBlockedPublished': 'ألغِ نشر هذا التصميم قبل حذفه.',
       'admin.genericError': 'حدث خطأ. يرجى المحاولة مرة أخرى.',
       'admin.loading': 'جارٍ التحميل…',
       'admin.stepOf': 'الخطوة {n} من ٥',
@@ -876,7 +898,7 @@
       'admin.photosLocked': 'احفظ المسودة أولًا — عندها تُفتح خانات الصور.',
       'admin.checklistNote': 'ثلاث صور معتمدة لكل لون تكفي للبداية؛ والاكتمال بخمس خانات. التحذيرات لا تمنع النشر.',
       'admin.autosaveNote': 'تُحفظ المسودة تلقائيًا أثناء عملك.',
-      'admin.loginNoteLive': 'تسجيل الدخول حقيقي وخاص. تصل روابط استعادة كلمة المرور عبر البريد المثبت؛ ويمكن إضافة التحقق بخطوتين من الإعدادات.',
+      'admin.loginNoteLive': 'تسجيل الدخول حقيقي وخاص. تصل روابط استعادة كلمة المرور عبر البريد المثبت؛ ويُطلب رمز تطبيق المصادقة عند كل تسجيل دخول.',
       'admin.restore': 'استعادة',
       'admin.restoreTitle': 'استعادة هذا التصميم؟',
       'admin.removeImageBody': 'ستُحذف الصورة نهائيًا.',
@@ -888,17 +910,22 @@
 
   var STORAGE_KEY = 'lf-lang';
 
+  /* The visitor's own choice (saved when they press a language button) wins;
+     otherwise the site default from site_settings.default_language; else EN. */
+  function storedLang() {
+    try { var v = localStorage.getItem(STORAGE_KEY); return (v === 'ar' || v === 'en') ? v : null; }
+    catch (e) { return null; }
+  }
   function getLang() {
-    try { return localStorage.getItem(STORAGE_KEY) === 'ar' ? 'ar' : 'en'; }
-    catch (e) { return 'en'; }
+    return storedLang() || (window.LF_DEFAULT_LANG === 'ar' ? 'ar' : 'en');
   }
 
-  function applyLang(lang) {
+  function applyLang(lang, persist) {
     var dir = lang === 'ar' ? 'rtl' : 'ltr';
     var root = document.documentElement;
     root.setAttribute('lang', lang);
     root.setAttribute('dir', dir);
-    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* ignore */ }
+    if (persist) { try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* ignore */ } }
 
     var dict = DICT[lang];
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
@@ -925,7 +952,13 @@
     document.dispatchEvent(new CustomEvent('lf:langchange', { detail: { lang: lang } }));
   }
 
-  window.LF_I18N = { dict: DICT, getLang: getLang, applyLang: applyLang };
+  /* Called by catalog-store.js once settings are known. */
+  function setDefaultLang(lang) {
+    window.LF_DEFAULT_LANG = lang === 'ar' ? 'ar' : 'en';
+    if (!storedLang() && document.documentElement.getAttribute('lang') !== window.LF_DEFAULT_LANG) applyLang(window.LF_DEFAULT_LANG);
+  }
+
+  window.LF_I18N = { dict: DICT, getLang: getLang, applyLang: applyLang, setDefaultLang: setDefaultLang };
   window.lfT = function (key) {
     var dict = DICT[getLang()] || DICT.en;
     return dict[key] || DICT.en[key] || key;
@@ -935,7 +968,7 @@
     var btn = event.target.closest('[data-lang-btn]');
     if (!btn) return;
     event.preventDefault();
-    applyLang(btn.getAttribute('data-lang-btn'));
+    applyLang(btn.getAttribute('data-lang-btn'), true);
   });
 
   document.addEventListener('DOMContentLoaded', function () { applyLang(getLang()); });

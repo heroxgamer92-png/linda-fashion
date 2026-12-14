@@ -38,8 +38,22 @@ QUERY = (
 )
 
 
-def fetch() -> list:
-    url = SUPABASE_URL + "/rest/v1/" + QUERY
+# Public settings the showroom needs when the database is unreachable
+# (WhatsApp must keep working during a pause). Allowlist — never copy
+# arbitrary keys into a public file.
+PUBLIC_SETTING_KEYS = (
+    "whatsapp_number",
+    "whatsapp_link",
+    "default_inquiry_message_en",
+    "default_inquiry_message_ar",
+    "default_language",
+    "currency",
+    "contact_email",
+)
+
+
+def fetch(query: str = QUERY) -> list:
+    url = SUPABASE_URL + "/rest/v1/" + query
     req = urllib.request.Request(
         url,
         headers={
@@ -73,11 +87,19 @@ def main():
         p["product_variants"] = variants
         clean.append(p)
 
+    settings_rows = fetch("site_settings?select=key,value")
+    settings = {
+        r["key"]: r["value"]
+        for r in settings_rows
+        if r.get("key") in PUBLIC_SETTING_KEYS
+    }
+
     snapshot = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "generator": "tools/export_snapshot.py",
         "count": len(clean),
         "products": clean,
+        "settings": settings,
     }
 
     with open(out, "w", encoding="utf-8") as f:
@@ -90,6 +112,7 @@ def main():
         len(v["variant_images"]) for p in clean for v in p["product_variants"]
     )
     print(f"Variants: {total_variants} | Approved images: {total_images}")
+    print(f"Public settings: {', '.join(sorted(settings)) or 'none'}")
 
 
 if __name__ == "__main__":

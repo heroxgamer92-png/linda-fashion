@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zMOljNIzkqd7ec6Z1Wv91d3/eKbwnjXqnXtIbK+TLHU=' 'sha256-Vgcb2RvsqJAOtNvNfPOxRftlYLwPr23vGU7EA4AqS48='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://kwadbcyzpcmpkisophkg.supabase.co; connect-src 'self' https://kwadbcyzpcmpkisophkg.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#2E1A3F">
 <meta property="og:type" content="website">
@@ -20,6 +21,8 @@
 <script>
 /* Set language & direction before first paint to avoid a flash of the wrong locale. */
 (function () {
+  /* no attribute = no JavaScript: CSS then hides loading skeletons */
+  document.documentElement.setAttribute('data-catalog', 'loading');
   try {
     var lang = localStorage.getItem('lf-lang') || 'en';
     var dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -33,7 +36,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
-<link rel="stylesheet" href="assets/css/style.css?v=8344cc875b">
+<link rel="stylesheet" href="assets/css/style.css?v=9efff2cf0e">
 <body class="page-product">
 <header class="site-header" id="top">
   <div class="skip-links"><a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a></div>
@@ -64,9 +67,6 @@
         <span class="lang-sep" aria-hidden="true">|</span>
         <button type="button" class="lang-btn" data-lang-btn="ar" lang="ar">عربي</button>
       </div>
-      <a data-wa-hide class="wa-chip" href="https://wa.me/201012452636" target="_blank" rel="noopener" aria-label="WhatsApp">
-        <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.9-.23.272-.53.43-.832.43a.89.89 0 0 1-.633-.311c-.453-.468-1.9-1.949-2.9-3.033-.567-.615-1.06-1.578-.6-2.53.263-.545 1.017-1.177 1.39-1.645.219-.274.28-.67.168-1.035-.373-1.266-1.037-2.596-2.087-3.274a1.18 1.18 0 0 0-.98-.173 1.95 1.95 0 0 0-.926.586c-.68.797-1.05 1.927-.868 3.02.135.82.556 1.975 2.49 4.153 1.486 1.675 3.337 3.087 5.6 4.147a7.2 7.2 0 0 0 2.63.805c1.196.109 2.408-.452 3.19-1.42a2.13 2.13 0 0 0 .266-1.294c-.302-.605-.92-1.512-1.137-1.898-.263-.464-.75-.437-1.132-.437M16.02 3C9.4 3 4 8.4 4 15.02c0 2.393.716 4.642 1.97 6.54L4.2 27.1a1 1 0 0 0 1.22 1.24l5.75-1.7a11.94 11.94 0 0 0 4.85 1.03C22.14 27.67 28 22.27 28 15.65S22.64 3 16.02 3m0 21.9c-1.6 0-3.14-.4-4.5-1.17l-.32-.19-3.32.98.99-3.24-.21-.34a10.13 10.13 0 0 1-1.6-5.38c0-5.59 4.55-10.14 10.16-10.14S26.2 10.02 26.2 15.6 21.63 24.9 16.02 24.9"/></svg>
-      </a>
     </div>
 
   </div>
@@ -98,9 +98,20 @@
         <a class="btn btn-outline" href="designs.html"><span data-i18n="product.notFoundCta">Back to the gallery</span></a>
       </div>
 
+      <div id="product-error" class="empty-state error-state" hidden>
+        <div class="ornament" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8 6 54h52L32 8Z"/><path d="M32 24v12"/><circle cx="32" cy="45" r="0.5" fill="currentColor"/></svg></div>
+        <h3 data-i18n="designs.errorTitle">We could not load the catalog</h3>
+        <p data-i18n="designs.errorText">Something interrupted loading. Check your connection and try again — or reach us on WhatsApp.</p>
+        <div class="error-actions">
+          <button type="button" class="btn btn-outline" id="product-retry"><span data-i18n="designs.errorRetry">Try again</span></button>
+          <a data-wa-hide class="btn btn-gold" href="https://wa.me/201012452636" target="_blank" rel="noopener"><span data-i18n="empty.cta">Contact via WhatsApp</span></a>
+          <p class="wa-absent" hidden data-i18n="wa.absentNote"></p>
+        </div>
+      </div>
+
       <div id="product-template">
 
-        <div id="template-banner" class="template-banner" role="status">
+        <div id="template-banner" class="template-banner" role="status" hidden>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="flex-shrink:0;margin-top:.15rem" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11.5V16"/></svg>
           <span><strong data-i18n="product.templateTitle">Live template — awaiting first publication</strong><br><span data-i18n="product.templateText">This page is the template every published design will use. No designs have been published yet, so each field below is intentionally empty. Nothing on this page is a real product.</span></span>
         </div>
@@ -109,7 +120,8 @@
 
           <!-- ── Gallery: five slots ─────────────────────────── -->
           <div>
-            <div class="gallery-main"><div id="gallery-main-slot"></div>
+            <div class="gallery-main" id="gallery-main"><div id="gallery-main-slot"></div>
+              <span class="gal-count" id="gal-count" aria-hidden="true" hidden></span>
               <button class="gal-arrow prev" type="button" id="gal-prev" aria-label="Previous view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
               <button class="gal-arrow next" type="button" id="gal-next" aria-label="Next view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
             </div>
@@ -126,7 +138,7 @@
           <div class="product-info">
             <span class="design-code" id="pd-code">—</span>
             <span class="wholesale-flag" id="pd-wholesale-only" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.7-4.5A1 1 0 0 1 5.6 4h12.8a1 1 0 0 1 .9.5L21 9M3 9h18M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9M9 13h6"/></svg><span data-i18n="product.wholesaleOnly">Wholesale only</span></span>
-            <h1 id="pd-name">LINDA FASHION</h1>
+            <h1 id="pd-name"><span class="skel-line" aria-hidden="true"></span></h1>
             <p class="info-collection" id="row-collection"><span data-i18n="product.collection">Collection</span>: <span id="pd-collection">—</span></p>
             <div class="info-divider" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg></div>
             <p id="pd-desc" class="info-collection" style="font-size:.92rem;color:var(--ink)"></p>
@@ -142,10 +154,9 @@
               <div class="spec-row" id="row-wholesale"><dt data-i18n="product.wholesale">Wholesale price</dt><dd id="pd-wholesale">—</dd></div>
               <div class="spec-row"><dt data-i18n="product.availability">Availability</dt><dd id="pd-availability">—</dd></div>
             </dl>
-            <p class="spec-note" id="price-note" data-i18n="product.priceNote">Prices are shown only when entered by the factory. Empty prices — and zero — are never displayed.</p>
 
             <div class="offer-box" id="pd-offer" hidden>
-              <div class="offer-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3H4a1 1 0 0 0-1 1v5.59A2 2 0 0 0 3.83 11l9.58 9.59a2 2 0 0 0 2.83 0l4.35-4.35a2 2 0 0 0 0-2.83z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span data-i18n="product.offerTitle">Wholesale offer — 4 pieces</span></div>
+              <div class="offer-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3H4a1 1 0 0 0-1 1v5.59A2 2 0 0 0 3.83 11l9.58 9.59a2 2 0 0 0 2.83 0l4.35-4.35a2 2 0 0 0 0-2.83z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span id="pd-offer-title">Wholesale offer</span></div>
               <div class="offer-figures"><strong class="offer-price" id="pd-offer-price"></strong><span class="offer-instead"><span data-i18n="product.offerInstead">instead of</span> <s id="pd-offer-value"></s></span></div>
               <span class="offer-save" id="pd-offer-save"></span>
               <p class="offer-note" data-i18n="product.offerNote">No online payment here — inquire and confirm the details on WhatsApp.</p>
@@ -163,22 +174,11 @@
         </div>
       </div><!-- /#product-template -->
 
-      <!-- ── The five standard views ── -->
-      <div class="views-legend reveal">
-        <h2 data-i18n="product.fiveViews">The Five Standard Views</h2>
-        <p class="info-collection" style="text-align:center;margin-bottom:1.4rem" data-i18n="product.fiveViewsText">Every design is published with the same five views, in the same order:</p>
-        <div class="views-grid">
-          <div class="view-cell"><span class="view-num">1</span><strong data-i18n="view.modelFront">Model — Front</strong><span data-i18n="view.modelFrontSub">Abaya worn by a model — front view</span></div>
-          <div class="view-cell"><span class="view-num">2</span><strong data-i18n="view.modelBack">Model — Back</strong><span data-i18n="view.modelBackSub">Abaya worn by a model — back view</span></div>
-          <div class="view-cell"><span class="view-num">3</span><strong data-i18n="view.mannequinFront">Mannequin — Front</strong><span data-i18n="view.mannequinFrontSub">Abaya on a mannequin — front view</span></div>
-          <div class="view-cell"><span class="view-num">4</span><strong data-i18n="view.mannequinBack">Mannequin — Back</strong><span data-i18n="view.mannequinBackSub">Abaya on a mannequin — back view</span></div>
-          <div class="view-cell"><span class="view-num">5</span><strong data-i18n="view.isolated">Isolated Product</strong><span data-i18n="view.isolatedSub">The abaya alone — no model or mannequin</span></div>
-        </div>
-      </div>
 
     </div>
   </section>
 
+  <a class="pd-sticky" id="pd-sticky" hidden href="https://wa.me/201012452636" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.9-.23.272-.53.43-.832.43a.89.89 0 0 1-.633-.311c-.453-.468-1.9-1.949-2.9-3.033-.567-.615-1.06-1.578-.6-2.53.263-.545 1.017-1.177 1.39-1.645.219-.274.28-.67.168-1.035-.373-1.266-1.037-2.596-2.087-3.274a1.18 1.18 0 0 0-.98-.173 1.95 1.95 0 0 0-.926.586c-.68.797-1.05 1.927-.868 3.02.135.82.556 1.975 2.49 4.153 1.486 1.675 3.337 3.087 5.6 4.147a7.2 7.2 0 0 0 2.63.805c1.196.109 2.408-.452 3.19-1.42a2.13 2.13 0 0 0 .266-1.294c-.302-.605-.92-1.512-1.137-1.898-.263-.464-.75-.437-1.132-.437M16.02 3C9.4 3 4 8.4 4 15.02c0 2.393.716 4.642 1.97 6.54L4.2 27.1a1 1 0 0 0 1.22 1.24l5.75-1.7a11.94 11.94 0 0 0 4.85 1.03C22.14 27.67 28 22.27 28 15.65S22.64 3 16.02 3m0 21.9c-1.6 0-3.14-.4-4.5-1.17l-.32-.19-3.32.98.99-3.24-.21-.34a10.13 10.13 0 0 1-1.6-5.38c0-5.59 4.55-10.14 10.16-10.14S26.2 10.02 26.2 15.6 21.63 24.9 16.02 24.9"/></svg><span data-i18n="product.askModel">Ask about this model</span></a>
 </main>
 <footer class="site-footer">
   <div class="footer-ornament" aria-hidden="true">
@@ -214,7 +214,7 @@
         <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.9-.23.272-.53.43-.832.43a.89.89 0 0 1-.633-.311c-.453-.468-1.9-1.949-2.9-3.033-.567-.615-1.06-1.578-.6-2.53.263-.545 1.017-1.177 1.39-1.645.219-.274.28-.67.168-1.035-.373-1.266-1.037-2.596-2.087-3.274a1.18 1.18 0 0 0-.98-.173 1.95 1.95 0 0 0-.926.586c-.68.797-1.05 1.927-.868 3.02.135.82.556 1.975 2.49 4.153 1.486 1.675 3.337 3.087 5.6 4.147a7.2 7.2 0 0 0 2.63.805c1.196.109 2.408-.452 3.19-1.42a2.13 2.13 0 0 0 .266-1.294c-.302-.605-.92-1.512-1.137-1.898-.263-.464-.75-.437-1.132-.437M16.02 3C9.4 3 4 8.4 4 15.02c0 2.393.716 4.642 1.97 6.54L4.2 27.1a1 1 0 0 0 1.22 1.24l5.75-1.7a11.94 11.94 0 0 0 4.85 1.03C22.14 27.67 28 22.27 28 15.65S22.64 3 16.02 3m0 21.9c-1.6 0-3.14-.4-4.5-1.17l-.32-.19-3.32.98.99-3.24-.21-.34a10.13 10.13 0 0 1-1.6-5.38c0-5.59 4.55-10.14 10.16-10.14S26.2 10.02 26.2 15.6 21.63 24.9 16.02 24.9"/></svg>
         <span><strong dir="ltr">+20 101 245 2636</strong><small data-i18n="footer.waNote">Wholesale inquiries</small></span>
       </a>
-      <p class="footer-note" data-i18n="footer.note">Inquiries are answered via WhatsApp. Factory address and email will be published once confirmed by the owner.</p>
+      <p class="footer-note" data-i18n="footer.note">Wholesale inquiries are answered on WhatsApp.</p>
     </div>
   </div>
 
@@ -226,15 +226,15 @@
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/201012452636" target="_blank" rel="noopener" aria-label="WhatsApp">
+<a class="wa-float" href="https://wa.me/201012452636" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-i18n-aria="common.chatWhatsApp">
   <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.9-.23.272-.53.43-.832.43a.89.89 0 0 1-.633-.311c-.453-.468-1.9-1.949-2.9-3.033-.567-.615-1.06-1.578-.6-2.53.263-.545 1.017-1.177 1.39-1.645.219-.274.28-.67.168-1.035-.373-1.266-1.037-2.596-2.087-3.274a1.18 1.18 0 0 0-.98-.173 1.95 1.95 0 0 0-.926.586c-.68.797-1.05 1.927-.868 3.02.135.82.556 1.975 2.49 4.153 1.486 1.675 3.337 3.087 5.6 4.147a7.2 7.2 0 0 0 2.63.805c1.196.109 2.408-.452 3.19-1.42a2.13 2.13 0 0 0 .266-1.294c-.302-.605-.92-1.512-1.137-1.898-.263-.464-.75-.437-1.132-.437M16.02 3C9.4 3 4 8.4 4 15.02c0 2.393.716 4.642 1.97 6.54L4.2 27.1a1 1 0 0 0 1.22 1.24l5.75-1.7a11.94 11.94 0 0 0 4.85 1.03C22.14 27.67 28 22.27 28 15.65S22.64 3 16.02 3m0 21.9c-1.6 0-3.14-.4-4.5-1.17l-.32-.19-3.32.98.99-3.24-.21-.34a10.13 10.13 0 0 1-1.6-5.38c0-5.59 4.55-10.14 10.16-10.14S26.2 10.02 26.2 15.6 21.63 24.9 16.02 24.9"/></svg>
 </a>
 
-<script src="assets/js/i18n.js?v=0e7483f7cb"></script>
-<script src="assets/js/catalog.js?v=a1ac68ca46"></script>
-<script src="assets/js/supabase-client.js?v=b746520662"></script>
-<script src="assets/js/catalog-store.js?v=d8f1fbd96f"></script>
+<script src="assets/js/i18n.js?v=844e6af470"></script>
+<script src="assets/js/catalog.js?v=773e7a0b9c"></script>
+<script src="assets/js/supabase-client.js?v=98c3611143"></script>
+<script src="assets/js/catalog-store.js?v=6fdd4ddcd6"></script>
 <script src="assets/js/preview.js?v=1172ea1d88"></script>
-<script src="assets/js/main.js?v=1f7b018923"></script>
+<script src="assets/js/main.js?v=1c76ca169a"></script>
 </body>
 </html>

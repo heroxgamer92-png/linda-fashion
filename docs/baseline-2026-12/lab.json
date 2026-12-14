@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-14T13:35:43.839Z",
+  "profile": "390x844 mobile, 150 ms RTT, 1.6 Mbit/s, CPU x4, cache off, Arabic",
+  "rows": [
+    {
+      "route": "index.html",
+      "db": "abort",
+      "lcp": 4596,
+      "cls": 0.082,
+      "cardsAt": 5704,
+      "transferKB": 955
+    },
+    {
+      "route": "index.html",
+      "db": "hang",
+      "lcp": 4580,
+      "cls": 0.082,
+      "cardsAt": 13711,
+      "transferKB": 932
+    },
+    {
+      "route": "designs.html",
+      "db": "abort",
+      "lcp": 5396,
+      "cls": 0,
+      "cardsAt": 5606,
+      "transferKB": 1009
+    },
+    {
+      "route": "designs.html",
+      "db": "hang",
+      "lcp": 5396,
+      "cls": 0,
+      "cardsAt": 13646,
+      "transferKB": 1009
+    },
+    {
+      "route": "product.html?id=model-2002",
+      "db": "abort",
+      "lcp": 7496,
+      "cls": 0.636,
+      "cardsAt": null,
+      "transferKB": 1196
+    },
+    {
+      "route": "product.html?id=model-2002",
+      "db": "hang",
+      "lcp": 2500,
+      "cls": 0.636,
+      "cardsAt": null,
+      "transferKB": 733
+    }
+  ]
+}

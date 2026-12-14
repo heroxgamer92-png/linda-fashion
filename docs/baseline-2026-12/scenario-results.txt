@@ -1,0 +1,250 @@
+TAP version 13
+# Subtest: designs: healthy database — designs shown at once, never an error or "empty"
+not ok 1 - designs: healthy database — designs shown at once, never an error or "empty"
+  ---
+  duration_ms: 3722.129507
+  type: 'test'
+  location: '/home/user/linda-fashion/tests/e2e/catalog-scenarios.test.js:25:3'
+  failureType: 'testCodeFailure'
+  error: '"Coming Soon" was shown although designs exist — {"empty":106,"skeleton":106,"cards":211.5} load=146 state=null'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/linda-fashion/tests/e2e/catalog-scenarios.test.js:33:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: designs: database fails fast — designs shown at once, never an error or "empty"
+not ok 2 - designs: database fails fast — designs shown at once, never an error or "empty"
+  ---
+  duration_ms: 3135.2202
+  type: 'test'
+  location: '/home/user/linda-fashion/tests/e2e/catalog-scenarios.test.js:25:3'
+  failureType: 'testCodeFailure'
+  error: '"Coming Soon" was shown although designs exist — {"empty":38.29999999998836,"skeleton":38.29999999998836,"cards":91.5} load=48 state=null'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/linda-fashion/tests/e2e/catalog-scenarios.test.js:33:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: designs: database hangs — designs shown at once, never an error or "empty"
+not ok 3 - designs: database hangs — designs shown at once, never an error or "empty"
+  ---
+  duration_ms: 10180.544831
+  type: 'test'
+  location: '/home/user/linda-fashion/tests/e2e/catalog-scenarios.test.js:25:3'
+  failureType: 'testCodeFailure'
+  error: 'designs took 8027 ms after load — {"empty":62,"skeleton":62,"error":6092.299999999988,"cards":8109.700000000012} load=83 state=null'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/linda-fashion/tests/e2e/catalog-scenarios.test.js:31:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: designs: database AND snapshot fail — calm error with Try again + WhatsApp, never "empty"
+not ok 4 - designs: database AND snapshot fail — calm error with Try again + WhatsApp, never "empty"
+  ---
+  duration_ms: 8211.472652
+  type: 'test'
+  location: '/home/user/linda-fashion/tests/e2e/catalog-scenarios.test.js:38:1'
+  failureType: 'testCodeFailure'
+  error: 'claimed the catalogue is empty — {"empty":64.90000000002328,"skeleton":64.90000000002328,"error":132} load=91 state=null'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/linda-fashion/tests/e2e/catalog-scenarios.test.js:47:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: designs: genuinely empty catalogue — the honest empty state, and only that
+ok 5 - designs: genuinely empty catalogue — the honest empty state, and only that
+  ---
+  duration_ms: 4152.783625
+  type: 'test'
+  ...
+# Subtest: designs: live data newer than the snapshot — snapshot first, then one quiet update
+not ok 6 - designs: live data newer than the snapshot — snapshot first, then one quiet update
+  ---
+  duration_ms: 6114.200155
+  type: 'test'
+  location: '/home/user/linda-fashion/tests/e2e/catalog-scenarios.test.js:60:1'
+  failureType: 'testCodeFailure'
+  error: 'snapshot designs not shown first — {"empty":38.79999999998836,"skeleton":38.79999999998836,"cards":3092.2999999999884} load=49 state=null'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/linda-fashion/tests/e2e/catalog-scenarios.test.js:67:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: home + collections: database hangs — no "Coming Soon" / "No collections" while designs exist
+not ok 7 - home + collections: database hangs — no "Coming Soon" / "No collections" while designs exist
+  ---
+  duration_ms: 10145.994192
+  type: 'test'
+  location: '/home/user/linda-fashion/tests/e2e/catalog-scenarios.test.js:74:1'
+  failureType: 'testCodeFailure'
+  error: 'index.html: empty block shown — {"empty":61.29999999998836,"cards":8134.099999999977} load=95 state=null'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/linda-fashion/tests/e2e/catalog-scenarios.test.js:79:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: design page: database hangs — real name at once, never the "LINDA FASHION" placeholder
+not ok 8 - design page: database hangs — real name at once, never the "LINDA FASHION" placeholder
+  ---
+  duration_ms: 10122.039066
+  type: 'test'
+  location: '/home/user/linda-fashion/tests/e2e/catalog-scenarios.test.js:84:1'
+  failureType: 'testCodeFailure'
+  error: 'design name late or missing — {"placeholderTitle":51.29999999998836,"productName":8095.900000000023} load=66 state=null'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/linda-fashion/tests/e2e/catalog-scenarios.test.js:88:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: no JavaScript: nothing claims the catalogue is empty; WhatsApp is reachable
+not ok 9 - no JavaScript: nothing claims the catalogue is empty; WhatsApp is reachable
+  ---
+  duration_ms: 117.874544
+  type: 'test'
+  location: '/home/user/linda-fashion/tests/e2e/catalog-scenarios.test.js:92:1'
+  failureType: 'testCodeFailure'
+  error: 'index.html shows an empty/error text without JS'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/linda-fashion/tests/e2e/catalog-scenarios.test.js:98:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: smoke en 360px — no script error, no sideways scroll, right direction, no missing file
+ok 10 - smoke en 360px — no script error, no sideways scroll, right direction, no missing file
+  ---
+  duration_ms: 7276.446422
+  type: 'test'
+  ...
+# Subtest: smoke en 390px — no script error, no sideways scroll, right direction, no missing file
+ok 11 - smoke en 390px — no script error, no sideways scroll, right direction, no missing file
+  ---
+  duration_ms: 7081.598419
+  type: 'test'
+  ...
+# Subtest: smoke en 430px — no script error, no sideways scroll, right direction, no missing file
+ok 12 - smoke en 430px — no script error, no sideways scroll, right direction, no missing file
+  ---
+  duration_ms: 7075.841225
+  type: 'test'
+  ...
+# Subtest: smoke en 768px — no script error, no sideways scroll, right direction, no missing file
+ok 13 - smoke en 768px — no script error, no sideways scroll, right direction, no missing file
+  ---
+  duration_ms: 7170.791851
+  type: 'test'
+  ...
+# Subtest: smoke en 1440px — no script error, no sideways scroll, right direction, no missing file
+ok 14 - smoke en 1440px — no script error, no sideways scroll, right direction, no missing file
+  ---
+  duration_ms: 7162.566304
+  type: 'test'
+  ...
+# Subtest: smoke ar 360px — no script error, no sideways scroll, right direction, no missing file
+ok 15 - smoke ar 360px — no script error, no sideways scroll, right direction, no missing file
+  ---
+  duration_ms: 7098.698593
+  type: 'test'
+  ...
+# Subtest: smoke ar 390px — no script error, no sideways scroll, right direction, no missing file
+ok 16 - smoke ar 390px — no script error, no sideways scroll, right direction, no missing file
+  ---
+  duration_ms: 7055.482986
+  type: 'test'
+  ...
+# Subtest: smoke ar 430px — no script error, no sideways scroll, right direction, no missing file
+ok 17 - smoke ar 430px — no script error, no sideways scroll, right direction, no missing file
+  ---
+  duration_ms: 7019.102947
+  type: 'test'
+  ...
+# Subtest: smoke ar 768px — no script error, no sideways scroll, right direction, no missing file
+ok 18 - smoke ar 768px — no script error, no sideways scroll, right direction, no missing file
+  ---
+  duration_ms: 7078.770639
+  type: 'test'
+  ...
+# Subtest: smoke ar 1440px — no script error, no sideways scroll, right direction, no missing file
+ok 19 - smoke ar 1440px — no script error, no sideways scroll, right direction, no missing file
+  ---
+  duration_ms: 7055.98774
+  type: 'test'
+  ...
+# Subtest: design page inquiry (en, database abort) names the design, colour and language
+ok 20 - design page inquiry (en, database abort) names the design, colour and language
+  ---
+  duration_ms: 264.296527
+  type: 'test'
+  ...
+# Subtest: design page inquiry (ar, database abort) names the design, colour and language
+ok 21 - design page inquiry (ar, database abort) names the design, colour and language
+  ---
+  duration_ms: 178.623133
+  type: 'test'
+  ...
+# Subtest: design page inquiry (en, database healthy) names the design, colour and language
+ok 22 - design page inquiry (en, database healthy) names the design, colour and language
+  ---
+  duration_ms: 162.192072
+  type: 'test'
+  ...
+# Subtest: floating button and contact form use the number when the database is down
+ok 23 - floating button and contact form use the number when the database is down
+  ---
+  duration_ms: 3077.078023
+  type: 'test'
+  ...
+# Subtest: an empty WhatsApp number in the live settings hides WhatsApp (owner choice)
+ok 24 - an empty WhatsApp number in the live settings hides WhatsApp (owner choice)
+  ---
+  duration_ms: 2620.881037
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 16
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 134065.766672

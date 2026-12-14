@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: designs: healthy database — designs shown at once, never an error or "empty"
+ok 1 - designs: healthy database — designs shown at once, never an error or "empty"
+  ---
+  duration_ms: 3275.027529
+  type: 'test'
+  ...
+# Subtest: designs: database fails fast — designs shown at once, never an error or "empty"
+ok 2 - designs: database fails fast — designs shown at once, never an error or "empty"
+  ---
+  duration_ms: 3134.662086
+  type: 'test'
+  ...
+# Subtest: designs: database hangs — designs shown at once, never an error or "empty"
+ok 3 - designs: database hangs — designs shown at once, never an error or "empty"
+  ---
+  duration_ms: 10195.59218
+  type: 'test'
+  ...
+# Subtest: designs: database AND snapshot fail — calm error with Try again + WhatsApp, never "empty"
+ok 4 - designs: database AND snapshot fail — calm error with Try again + WhatsApp, never "empty"
+  ---
+  duration_ms: 8181.505118
+  type: 'test'
+  ...
+# Subtest: designs: genuinely empty catalogue — the honest empty state, and only that
+ok 5 - designs: genuinely empty catalogue — the honest empty state, and only that
+  ---
+  duration_ms: 4149.284721
+  type: 'test'
+  ...
+# Subtest: designs: live data newer than the snapshot — snapshot first, then one quiet update
+ok 6 - designs: live data newer than the snapshot — snapshot first, then one quiet update
+  ---
+  duration_ms: 6166.73145
+  type: 'test'
+  ...
+# Subtest: home + collections: database hangs — no "Coming Soon" / "No collections" while designs exist
+ok 7 - home + collections: database hangs — no "Coming Soon" / "No collections" while designs exist
+  ---
+  duration_ms: 20252.126234
+  type: 'test'
+  ...
+# Subtest: design page: database hangs — real name at once, never the "LINDA FASHION" placeholder
+ok 8 - design page: database hangs — real name at once, never the "LINDA FASHION" placeholder
+  ---
+  duration_ms: 10104.984066
+  type: 'test'
+  ...
+# Subtest: no JavaScript: nothing claims the catalogue is empty; WhatsApp is reachable
+ok 9 - no JavaScript: nothing claims the catalogue is empty; WhatsApp is reachable
+  ---
+  duration_ms: 345.604819
+  type: 'test'
+  ...
+# Subtest: design page: database AND snapshot fail — honest error with Try again, never "not found"
+ok 10 - design page: database AND snapshot fail — honest error with Try again, never "not found"
+  ---
+  duration_ms: 137.311047
+  type: 'test'
+  ...
+# Subtest: smoke en 360px — no script error, no sideways scroll, right direction, no missing file
+ok 11 - smoke en 360px — no script error, no sideways scroll, right direction, no missing file
+  ---
+  duration_ms: 7129.303659
+  type: 'test'
+  ...
+# Subtest: smoke en 390px — no script error, no sideways scroll, right direction, no missing file
+ok 12 - smoke en 390px — no script error, no sideways scroll, right direction, no missing file
+  ---
+  duration_ms: 7263.708131
+  type: 'test'
+  ...
+# Subtest: smoke en 430px — no script error, no sideways scroll, right direction, no missing file
+ok 13 - smoke en 430px — no script error, no sideways scroll, right direction, no missing file
+  ---
+  duration_ms: 7049.887199
+  type: 'test'
+  ...
+# Subtest: smoke en 768px — no script error, no sideways scroll, right direction, no missing file
+ok 14 - smoke en 768px — no script error, no sideways scroll, right direction, no missing file
+  ---
+  duration_ms: 7172.867936
+  type: 'test'
+  ...
+# Subtest: smoke en 1440px — no script error, no sideways scroll, right direction, no missing file
+ok 15 - smoke en 1440px — no script error, no sideways scroll, right direction, no missing file
+  ---
+  duration_ms: 7183.477748
+  type: 'test'
+  ...
+# Subtest: smoke ar 360px — no script error, no sideways scroll, right direction, no missing file
+ok 16 - smoke ar 360px — no script error, no sideways scroll, right direction, no missing file
+  ---
+  duration_ms: 7182.46151
+  type: 'test'
+  ...
+# Subtest: smoke ar 390px — no script error, no sideways scroll, right direction, no missing file
+ok 17 - smoke ar 390px — no script error, no sideways scroll, right direction, no missing file
+  ---
+  duration_ms: 7154.386235
+  type: 'test'
+  ...
+# Subtest: smoke ar 430px — no script error, no sideways scroll, right direction, no missing file
+ok 18 - smoke ar 430px — no script error, no sideways scroll, right direction, no missing file
+  ---
+  duration_ms: 7220.832453
+  type: 'test'
+  ...
+# Subtest: smoke ar 768px — no script error, no sideways scroll, right direction, no missing file
+ok 19 - smoke ar 768px — no script error, no sideways scroll, right direction, no missing file
+  ---
+  duration_ms: 7192.873722
+  type: 'test'
+  ...
+# Subtest: smoke ar 1440px — no script error, no sideways scroll, right direction, no missing file
+ok 20 - smoke ar 1440px — no script error, no sideways scroll, right direction, no missing file
+  ---
+  duration_ms: 7154.500998
+  type: 'test'
+  ...
+# Subtest: design page inquiry (en, database abort) names the design, colour and language
+ok 21 - design page inquiry (en, database abort) names the design, colour and language
+  ---
+  duration_ms: 258.24186
+  type: 'test'
+  ...
+# Subtest: design page inquiry (ar, database abort) names the design, colour and language
+ok 22 - design page inquiry (ar, database abort) names the design, colour and language
+  ---
+  duration_ms: 160.036053
+  type: 'test'
+  ...
+# Subtest: design page inquiry (en, database healthy) names the design, colour and language
+ok 23 - design page inquiry (en, database healthy) names the design, colour and language
+  ---
+  duration_ms: 157.58606
+  type: 'test'
+  ...
+# Subtest: floating button and contact form use the number when the database is down
+ok 24 - floating button and contact form use the number when the database is down
+  ---
+  duration_ms: 3068.6596
+  type: 'test'
+  ...
+# Subtest: an empty WhatsApp number in the live settings hides WhatsApp (owner choice)
+ok 25 - an empty WhatsApp number in the live settings hides WhatsApp (owner choice)
+  ---
+  duration_ms: 2617.554232
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 144580.941194

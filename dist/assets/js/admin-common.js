@@ -64,7 +64,9 @@
       document.body.appendChild(backdrop);
       document.body.style.overflow = 'hidden';
       var prevFocus = document.activeElement;
+      function onKey(e) { if (e.key === 'Escape') done(false); }
       function done(answer) {
+        document.removeEventListener('keydown', onKey);
         document.body.removeChild(backdrop);
         document.body.style.overflow = '';
         if (prevFocus && prevFocus.focus) try { prevFocus.focus(); } catch (e) { /* ignore */ }
@@ -73,9 +75,7 @@
       backdrop.querySelector('.modal-confirm').addEventListener('click', function () { done(true); });
       backdrop.querySelector('.modal-cancel').addEventListener('click', function () { done(false); });
       backdrop.addEventListener('mousedown', function (e) { if (e.target === backdrop) done(false); });
-      document.addEventListener('keydown', function onKey(e) {
-        if (e.key === 'Escape') { document.removeEventListener('keydown', onKey); done(false); }
-      });
+      document.addEventListener('keydown', onKey);
       var target = options.danger ? backdrop.querySelector('.modal-cancel') : backdrop.querySelector('.modal-confirm');
       if (options.focus === 'confirm') target = backdrop.querySelector('.modal-confirm');
       if (target && target.focus) target.focus();
@@ -105,7 +105,9 @@
       document.body.style.overflow = 'hidden';
       var input = backdrop.querySelector('.type-confirm-input');
       var confirmBtn = backdrop.querySelector('.modal-confirm');
+      function onKey(e) { if (e.key === 'Escape') done(false); }
       function done(answer) {
+        document.removeEventListener('keydown', onKey);
         document.body.removeChild(backdrop);
         document.body.style.overflow = '';
         resolve(answer);
@@ -116,9 +118,7 @@
       confirmBtn.addEventListener('click', function () { if (!confirmBtn.disabled) done(true); });
       backdrop.querySelector('.modal-cancel').addEventListener('click', function () { done(false); });
       backdrop.addEventListener('mousedown', function (e) { if (e.target === backdrop) done(false); });
-      document.addEventListener('keydown', function onKey(e) {
-        if (e.key === 'Escape') { document.removeEventListener('keydown', onKey); done(false); }
-      });
+      document.addEventListener('keydown', onKey);
       if (input && input.focus) input.focus();
     });
   }
@@ -165,6 +165,69 @@
       failed++;
     }
     return { moved: moved, failed: failed };
+  }
+
+  /* ---------- publish / unpublish (shared by dashboard + editor) ----------
+     Publish order (brief Addendum F3): validate -> move approved files to the
+     public bucket -> flip status. If any file move or the status change fails,
+     files are moved back and the design stays a draft.
+     Unpublish order: flip status first (hidden at once), then move files back.
+     Both resolve to { ok, messageKey } and never throw. */
+  async function fetchProductTree(productId) {
+    var rows = await window.LINDA_SB.rest('products',
+      'id=eq.' + encodeURIComponent(productId) + '&select=id,status,product_variants(id,variant_images(id,review_status))');
+    return (rows && rows[0]) || null;
+  }
+
+  function publishBlocker(product) {
+    var variants = (product && product.product_variants) || [];
+    if (!variants.length) return 'admin.publishBlockedNoColor';
+    var approved = 0;
+    variants.forEach(function (v) {
+      (v.variant_images || []).forEach(function (im) { if (im.review_status === 'approved') approved++; });
+    });
+    if (!approved) return 'admin.publishBlockedNoImage';
+    return null;
+  }
+
+  async function setProductStatus(productId, status) {
+    await window.LINDA_SB.rest('products?id=eq.' + encodeURIComponent(productId), {
+      method: 'PATCH',
+      body: JSON.stringify({ status: status }),
+      headers: { 'Prefer': 'return=minimal' }
+    });
+  }
+
+  async function publishProduct(productId) {
+    var product;
+    try { product = await fetchProductTree(productId); } catch (e) { return { ok: false, messageKey: 'admin.genericError' }; }
+    if (!product) return { ok: false, messageKey: 'admin.genericError' };
+    var blocker = publishBlocker(product);
+    if (blocker) return { ok: false, messageKey: blocker };
+    var sync = await syncBuckets(productId, true);
+    if (sync.failed) {
+      await syncBuckets(productId, false); /* undo partial moves; design stays draft */
+      return { ok: false, messageKey: 'admin.publishFilesFailed' };
+    }
+    try {
+      await setProductStatus(productId, 'published');
+    } catch (e) {
+      await syncBuckets(productId, false);
+      return { ok: false, messageKey: 'admin.genericError' };
+    }
+    return { ok: true, messageKey: 'admin.published' };
+  }
+
+  /* status: 'draft' (unpublish / restore) or 'archived' */
+  async function unpublishProduct(productId, status) {
+    try {
+      await setProductStatus(productId, status || 'draft');
+    } catch (e) {
+      return { ok: false, messageKey: 'admin.genericError' };
+    }
+    var sync = await syncBuckets(productId, false);
+    if (sync.failed) return { ok: true, warn: true, messageKey: 'admin.unpublishFilesWarn' };
+    return { ok: true, messageKey: null };
   }
 
   /* ---------- completeness model shared by dashboard + editor ----------
@@ -225,6 +288,9 @@
     lfTypeConfirm: lfTypeConfirm,
     completeness: completeness,
     syncBuckets: syncBuckets,
+    publishBlocker: publishBlocker,
+    publishProduct: publishProduct,
+    unpublishProduct: unpublishProduct,
     SLOT_ORDER: SLOT_ORDER,
     SLOT_KEY: SLOT_KEY,
     paintIdentity: paintIdentity,

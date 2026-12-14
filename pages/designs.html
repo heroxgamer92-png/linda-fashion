@@ -5,7 +5,7 @@
     <div class="container">
       <span class="eyebrow" data-i18n="designs.kicker">Gallery</span>
       <h1 data-i18n="designs.title">All Designs</h1>
-      <p data-i18n="designs.lead">The complete published catalog. Every design carries five consistent views once the owner uploads the original photographs.</p>
+      <p data-i18n="designs.lead">The factory's published designs, by season.</p>
     </div>
   </section>
 
@@ -18,7 +18,7 @@
         <button type="button" class="season-btn season-btn-summer" data-season="summer" aria-pressed="false"><span data-i18n="season.summer">Summer</span></button>
       </div>
 
-      <form class="catalog-toolbar" role="search" aria-label="Search designs" onsubmit="return false">
+      <form class="catalog-toolbar" role="search" aria-label="Search designs">
         <div class="toolbar-field search">
           <label for="designs-search" data-i18n="catalog.searchLabel">Search designs</label>
           <input id="designs-search" type="search" data-i18n-placeholder="catalog.searchPlaceholder" placeholder="Search by design code or name…" autocomplete="off">
@@ -60,8 +60,6 @@
         <div class="error-actions">
           <button type="button" class="btn btn-outline" id="designs-retry"><span data-i18n="designs.errorRetry">Try again</span></button>
           <a data-wa-hide class="btn btn-gold" href="https://wa.me/201012452636" target="_blank" rel="noopener"><span data-i18n="empty.cta">Contact via WhatsApp</span></a>
-        <p class="wa-absent" hidden data-i18n="wa.absentNote"></p>
-          <p class="wa-absent" hidden data-i18n="wa.absentNote"></p>
           <p class="wa-absent" hidden data-i18n="wa.absentNote"></p>
         </div>
       </div>
@@ -79,7 +77,7 @@
 
       <p id="designs-none" class="empty-state" hidden data-i18n="catalog.none">No designs match your filters.</p>
 
-      <div id="designs-empty" class="empty-state reveal">
+      <div id="designs-empty" class="empty-state reveal" hidden>
         <div class="ornament" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25 9h14l5.6 11.2-3.3 3.5 4.6 27a3.6 3.6 0 0 1-3.6 4H21.7a3.6 3.6 0 0 1-3.6-4l4.6-27-3.3-3.5L25 9z"/><path d="M26.5 9a5.5 5.5 0 0 0 11 0"/><path d="M32 26v25"/></svg></div>
         <h3 data-i18n="empty.designsTitle">Designs Coming Soon</h3>
         <p data-i18n="empty.designsText">The catalog is built by the factory. Designs appear here only after they are added, reviewed and published by the owner — never before.</p>
@@ -87,6 +85,7 @@
       </div>
 
       <div id="designs-grid" class="product-grid" hidden></div>
+      <noscript><p class="noscript-note"><span lang="ar" dir="rtl">لعرض التصاميم فعّل JavaScript، أو راسلنا على واتساب.</span> <span lang="en" dir="ltr">To see the designs, turn on JavaScript or message us on WhatsApp.</span> <a class="btn btn-gold" href="https://wa.me/201012452636" target="_blank" rel="noopener">WhatsApp · واتساب</a></p></noscript>
     </div>
   </section>
 

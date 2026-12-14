@@ -99,3 +99,97 @@ _One line per change. Phase, date, what changed, tag. Secrets are never recorded
 - Backup/rollback/recovery: release tag v0.1.0 created+pushed; media manifest staging/media-manifest.sha256 (41 images, SHA-256, verified OK); DB export routine documented in docs/ops-and-backup.md.
 - Owner handover: Arabic guide staging/owner-guide-ar.md (sign-in/MFA, add model, season, colours, upload+pending, preview, publish/unpublish, WhatsApp, blank-site/login recovery, rollback, who to ask).
 - Deploy NOT done (owner reversed deploy approval). Release candidate pending owner device/session steps.
+
+## 2026-12-12 — Migration to GitHub + Claude Code review
+- `41d389d` brief PDF added to `docs/`, snapshot refreshed, `tools/build_snapshot_db.py` added.
+- `68b0a9f` `CLAUDE.md`: project overview, full code review (findings §4), phase plan 8–14 (§5). No code changed.
+
+## 2026-12-13 — Phase 9: critical fixes (code only, no DB writes)
+- `e545cb8` Admin lock-out fixed: TOTP enrolment is mandatory at sign-in (QR + secret) when no factor exists;
+  failed factor lookup no longer continues at aal1; Settings can add a 2nd authenticator but never remove the last;
+  `listFactors()` reads `user.factors` from `GET /auth/v1/user` (supabase-js behaviour).
+- `117781a` WhatsApp keeps working when the DB is unreachable: snapshot carries allowlisted public settings;
+  fallback order live settings → snapshot settings → build-time number. Snapshot refreshed from the live DB
+  (product descriptions in the live DB differed from the hand-built snapshot).
+- `414ca3b` Sitemap product URLs use `?id=`; product page also accepts `?slug=`.
+- `83dfcd8` Late catalogue data rendered instead of dropped; settings + products in parallel, 8 s public timeout.
+- `2aaaf04` Hero particles resume after being paused.
+- `0ce0e97` Offline build keeps the previous `catalog-snapshot.json`.
+- `fbfa302` **Admin dashboard list never rendered** (ReferenceError since the first commit) — fixed.
+- `94516f6` **Every admin write was sent as a GET** (`rest()` argument order) — saves, uploads, approvals,
+  publish, delete and settings never reached the DB. Fixed in `rest()`.
+- `d5f315d` Publish: requires ≥1 colour + ≥1 approved photo; files move first, then status; rollback on failure;
+  delete blocked while published; public pages skip private-bucket paths (no `[object Object]`).
+- `1682c87` Password-reset redirect works under a sub-path host.
+- `06e4999` DB strings escaped before `innerHTML`; modal Escape listeners no longer leak.
+- `8d26c14` `default_language` and default inquiry messages from settings are used; WhatsApp button labels localised;
+  no floating WA button on update-password.
+- `7a6ee02` Scroll reveal: content visible without JS; no blanket 700 ms reveal; reduced motion respected.
+- Tests: Playwright with mocked auth/storage (MFA 4 scenarios + Settings guard, publish 6 scenarios, WA 4 scenarios,
+  slow/hanging DB, sub-path reset). Smoke run (12 pages × EN/AR × 390/1440 × live/DB-down = 96 loads): no page errors, no horizontal overflow,
+  no `[object Object]`, RTL correct in AR, no error state. Only flag: the hidden, src-less MFA QR `<img>` on
+  admin login counted as "broken" (not visible; gets its src at enrolment) — no fix needed.
+  **Not run:** real owner login, real admin writes, security tests S1/S3/S6/S7/S9/S11/S12.
+- Deferred: snapshot/sitemap auto-refresh after publishing (Phase 14 GitHub Action), absolute `og:image` (needs domain).
+
+## 2026-12-13 — Ponytail skills + audit follow-ups
+- `9afe49a` Ponytail skills `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt` (text only, MIT) in
+  `.claude/skills/`. Not added: Ponytail hooks/plugin and gain/help/task-to-pr; Graphify (installs an unverified
+  PyPI package each run, writes a repo map); OmniRoute (an AI gateway server, not a skill; routes data via third parties).
+- `b886501` Editor: published designs no longer autosave (a half-typed price could go live); Save button only.
+- `e47734e` Dashboard delete: row first (cascade), then Storage files.
+- `0ff41b6` Editor: warning before replacing a photo on a published design (slot hides until the new one is approved).
+- `8d04c2d` Content-Security-Policy `<meta>` on every page (scripts self + inline hashes; Supabase only);
+  inline `onerror`/`onsubmit` moved into `main.js`.
+- `1d33c40` Removed `assets/js/data/products.js` and `tools/build_snapshot_db.py` (dead, −342 lines).
+- Tests (Playwright, mocked Supabase writes): autosave draft vs published, Save button on published, delete order +
+  failed row delete keeps files, replace warning cancel/confirm, MFA 4 scenarios, 96-load smoke with CSP violation
+  capture (0 violations), image-error fallback and search Enter without the inline handlers.
+- Deferred to Phase 13: unit tests for price/bundle logic; `tools/verify.py` (needs Python Playwright, port 8080).
+
+## 2026-12-13/14 — Owner review fixes, inspiration report, polish & motion
+Urgent fixes from the owner's test of the GitHub Pages copy:
+- `4b89066` Admin login QR drew nothing (GoTrue's raw SVG data URI); re-encoded. Phones get an "add to authenticator" link.
+- `5338588` Editor season picker shared `.season-card` with Home → huge cards on both. Renamed `.season-option`.
+- `17cfc87` Editor number fields show Latin digits; Arabic/Persian digits typed in are converted.
+- `582583b` Home season cards: real photos, design count, empty seasons hidden, no decoration over text.
+- `9c27a7d` Collections group by season when no collection is named. `80a2d04` Featured Designs copy + layout.
+- `29cfcfb` Offer title uses the real bundle quantity; counts follow the page's digits. `1297a10` spacing.
+- `e0121ab` Admin `.panel` style; `c425177` dashboard no sideways overflow on phones (cards).
+- `31e567a` `docs/inspiration-report.md` (6 sites studied; approved by the owner 2026-12-14).
+Second owner review (screenshots):
+- `06710a4` Arabic headings never below line-height 1.45 (dots/descenders overlapped).
+- `e7b71ed` Fake hero slider dots removed (one hero image). `6e78be9` One WhatsApp entry: header chip removed.
+- `e7ee056` "Flexible minimum order" claim removed everywhere public (owner to confirm D7). The DB
+  `minimum_order_note_*` still holds it but no public page shows it.
+Polish (from the approved report):
+- `2d36ace` `90429f1` Internal-looking notes removed (brand palette, pending boxes, "five standard views", price note).
+- `e3f2691` Reveal 12px/600ms with 80ms stagger; gold divider lines draw out.
+- `3260cd9` `42b8ec0` Cards: pause button (WCAG 2.2.2), rotation only on screen, desktop hover zoom + back view
+  (loaded on first hover), gold line under the name. `0e3b110` RTL arrows mirrored.
+- `c32480e` Product gallery: n/N counter, swipe, arrow keys, decode-then-cross-fade 300ms, next view preloaded.
+- `cc0dfec` Phones: "Ask about this model" bar on the product page replaces the floating button.
+- `f8515de` Scroll cue localised. `61a604c` Designs: empty season filters hidden, larger cards.
+- Tests (Playwright, Supabase blocked → snapshot path): card 16/16, gallery 24/24, sticky bar 18/18, Arabic
+  line-height audit 0 tight headings (9 pages × 390/1000), 96-load smoke: no errors/overflow/CSP violations
+  (only the 8 known hidden-QR flags). **Not run:** live DB (host not allowed in this session), real phone, Lighthouse.
+
+## 2026-12-14 — Development plan v1.0: Phase 0 + Phase 4A
+Owner sent `docs/Linda_Fashion_Development_Plan_v1.0_2026-12-14.pdf` (`e898c29`) with decisions D-01…D-10
+(`docs/owner-decisions-2026-12-14.md`). Owner asked for Phase 0 and Phase 4A only.
+Phase 0 (`230a148`):
+- Test suite with Node's built-in runner (no packages for the site): `tests/unit` (prices, Arabic counts, bundle,
+  pending/private slots, inquiry text) and `tests/e2e` (catalogue scenarios with Supabase mocked as healthy /
+  failing / hanging / newer, smoke 10 routes × AR/EN × 5 widths, WhatsApp links). Node, not Python: it is what
+  this session and CI have. CI: `.github/workflows/ci.yml` (installs Playwright only inside CI).
+- Baseline `docs/baseline-2026-12/`: 16/24 pass, the 8 failures were the plan's C1–C4; lab LCP/CLS; 30 screenshots.
+- Tags `phase-9` (`80d9a0c`) and `pre-redesign-2026-12` (`230a148`) created locally; the session's proxy refuses
+  tag pushes → owner creates them on GitHub.
+Phase 4A:
+- `cf8f962` Snapshot and live DB in parallel, first valid answer shown, `data-catalog` state, failed only when both fail.
+- `c94275f` No 6 s error clock; in-place refresh when live data arrives; honest error on the design page.
+- `23cece9` Default HTML states honest (empty blocks hidden, name skeleton, noscript WhatsApp line); design page
+  CLS 0.636 → 0.014 (photo frame reserved).
+- `9036e60` Test for the design-page failure state.
+- Results: unit 7/7, browser 25/25 (Supabase mocked; live DB not reachable from this session). Lab: cards on a
+  hanging DB at ~5.7 s instead of ~13.7 s. LCP unchanged (photo weight — later phases).

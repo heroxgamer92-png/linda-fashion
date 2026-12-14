@@ -32,14 +32,14 @@
         <div class="season-choice" role="radiogroup" aria-labelledby="season-legend" id="season-group">
           <p class="field-label" id="season-legend"><span data-i18n="admin.season">Season</span> <span class="req" aria-hidden="true">*</span></p>
           <div class="season-options">
-            <label class="season-card season-winter-card">
+            <label class="season-option season-winter-card">
               <input type="radio" name="season" value="winter" required>
               <span class="season-icon" aria-hidden="true">
                 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 6l16 12M20 6 4 18M12 2l-2 2M12 2l2 2M12 22l-2-2M12 22l2-2M4 6l.5 2.4M4 6 1.6 6M20 6l-.5 2.4M20 6l2.4 0M4 18l.5-2.4M4 18l-2.4 0M20 18l-.5-2.4M20 18l2.4 0"/></svg>
               </span>
               <span class="season-name" data-i18n="admin.seasonWinter">Winter</span>
             </label>
-            <label class="season-card season-summer-card">
+            <label class="season-option season-summer-card">
               <input type="radio" name="season" value="summer" required>
               <span class="season-icon" aria-hidden="true">
                 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
@@ -57,7 +57,7 @@
           </div>
           <div class="field">
             <label for="f-sort"><span data-i18n="admin.sortOrder">Sort order</span></label>
-            <input id="f-sort" name="sort_order" type="number" min="0" max="9999" step="1" value="100">
+            <input id="f-sort" name="sort_order" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" dir="ltr" value="100">
           </div>
           <div class="field">
             <label for="f-name-en"><span data-i18n="admin.fieldNameEn">Name (English)</span> <span class="req" aria-hidden="true">*</span></label>
@@ -102,15 +102,15 @@
         <div class="form-grid">
           <div class="field">
             <label for="f-piece"><span data-i18n="admin.piecePrice">Wholesale price per piece (EGP)</span> <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-piece" name="price_piece_egp" type="number" min="0" step="1" inputmode="numeric" required>
+            <input id="f-piece" name="price_piece_egp" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" dir="ltr" required>
           </div>
           <div class="field">
             <label for="f-qty" data-i18n="admin.bundleQty">Bundle quantity</label>
-            <input id="f-qty" name="bundle_qty" type="number" min="2" step="1" inputmode="numeric" placeholder="4">
+            <input id="f-qty" name="bundle_qty" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" dir="ltr" placeholder="4">
           </div>
           <div class="field">
             <label for="f-bundle" data-i18n="admin.bundlePrice">Bundle total price (EGP)</label>
-            <input id="f-bundle" name="bundle_price_egp" type="number" min="0" step="1" inputmode="numeric" placeholder="4500">
+            <input id="f-bundle" name="bundle_price_egp" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" dir="ltr" placeholder="4500">
           </div>
           <div class="field bundle-readout" aria-live="polite">
             <dl class="bundle-figure">

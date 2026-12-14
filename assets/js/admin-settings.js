@@ -100,6 +100,8 @@
   var secretBox = document.getElementById('twofa-secret');
   var uriBox = document.getElementById('twofa-uri');
   var verifyForm = document.getElementById('twofa-verify-form');
+  var qrImg = document.getElementById('twofa-qr');
+  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
   var pendingFactor = null, pendingChallenge = null;
 
   function factorsOf(data) {
@@ -111,45 +113,55 @@
     return list.filter(function (f) { return (f.factor_type || f.type) === 'totp'; });
   }
 
+  /* Two-step verification is mandatory (is_admin() requires aal2). The owner may
+     add another authenticator (e.g. a new phone) and remove an old one, but the
+     LAST verified authenticator can never be removed — that would lock them out. */
+  var verifiedCount = 0;
+
   async function refreshTwofa() {
     try {
       var list = totpFactors(factorsOf(await window.LINDA_SB.listFactors()));
       var verified = list.filter(function (f) { return (f.status || 'unverified') === 'verified'; });
+      verifiedCount = verified.length;
+      var html = '<p class="' + (verified.length ? 'twofa-on' : 'twofa-off') + '"><span class="chip ' + (verified.length ? 'chip-published' : 'chip-empty') + '">' +
+        escapeHtml(t(verified.length ? 'admin.twoFactorOn' : 'admin.twoFactorOff')) + '</span></p>';
       if (verified.length) {
-        twofaStatus.innerHTML = '<p class="twofa-on"><span class="chip chip-published">' + escapeHtml(t('admin.twoFactorOn')) + '</span></p>';
-        toggleBtn.textContent = t('admin.twoFactorRemove');
-        toggleBtn.setAttribute('data-mode', 'remove');
-        toggleBtn.setAttribute('data-factor', verified[0].id);
-      } else {
-        twofaStatus.innerHTML = '<p class="twofa-off"><span class="chip chip-empty">' + escapeHtml(t('admin.twoFactorOff')) + '</span></p>';
-        toggleBtn.textContent = t('admin.twoFactorEnable');
-        toggleBtn.removeAttribute('data-mode');
-        toggleBtn.removeAttribute('data-factor');
+        html += '<ul class="twofa-list">' + verified.map(function (f) {
+          var canRemove = verified.length > 1;
+          return '<li><span>' + escapeHtml(f.friendly_name || 'Authenticator') + '</span> ' +
+            (canRemove
+              ? '<button type="button" class="btn btn-outline btn-sm" data-remove-factor="' + escapeHtml(f.id) + '">' + escapeHtml(t('admin.twoFactorRemove')) + '</button>'
+              : '<span class="field-hint">' + escapeHtml(t('admin.twoFactorLastNote')) + '</span>') +
+            '</li>';
+        }).join('') + '</ul>';
       }
+      twofaStatus.innerHTML = html;
+      toggleBtn.textContent = t(verified.length ? 'admin.twoFactorAddAnother' : 'admin.twoFactorEnable');
+      $$('[data-remove-factor]', twofaStatus).forEach(function (btn) {
+        btn.addEventListener('click', function () { removeFactor(btn.getAttribute('data-remove-factor')); });
+      });
     } catch (e) {
       twofaStatus.innerHTML = '<p class="field-hint">' + escapeHtml((e && e.message) || t('admin.genericError')) + '</p>';
     }
   }
 
+  async function removeFactor(factorId) {
+    if (verifiedCount <= 1) { window.lfToast(t('admin.twoFactorLastNote')); return; }
+    var ok = await window.LF_ADMIN.lfConfirm({
+      title: t('admin.twoFactorRemove'),
+      bodyHTML: '<p>' + escapeHtml(t('admin.twoFactorRemoveBody')) + '</p>',
+      confirmLabel: t('admin.twoFactorRemove'),
+      danger: true
+    });
+    if (!ok) return;
+    try {
+      await window.LINDA_SB.unenrollFactor(factorId);
+      window.lfToast(t('admin.twoFactorRemoved'));
+      await refreshTwofa();
+    } catch (e) { window.lfToast((e && e.message) || t('admin.genericError')); }
+  }
+
   toggleBtn.addEventListener('click', async function () {
-    var mode = toggleBtn.getAttribute('data-mode');
-    if (mode === 'remove') {
-      var factorId = toggleBtn.getAttribute('data-factor');
-      var ok = await window.LF_ADMIN.lfConfirm({
-        title: t('admin.twoFactorRemove'),
-        bodyHTML: '<p>' + escapeHtml(t('admin.twoFactorSub')) + '</p>',
-        confirmLabel: t('admin.twoFactorRemove'),
-        danger: true
-      });
-      if (!ok) return;
-      try {
-        await window.LINDA_SB.unenrollFactor(factorId);
-        window.lfToast(t('admin.twoFactorOff'));
-        await refreshTwofa();
-      } catch (e) { window.lfToast((e && e.message) || t('admin.genericError')); }
-      return;
-    }
-    /* begin enrollment */
     toggleBtn.disabled = true;
     try {
       var enroll = await window.LINDA_SB.enrollTOTP();
@@ -157,6 +169,9 @@
       var totp = enroll && enroll.totp ? enroll.totp : {};
       secretBox.textContent = totp.secret || '—';
       uriBox.textContent = totp.uri || totp.otpauth_url || '';
+      if (qrImg) {
+        if (totp.qr_code) { qrImg.src = totp.qr_code; qrImg.hidden = false; } else { qrImg.hidden = true; }
+      }
       enrollBox.hidden = false;
     } catch (e) {
       window.lfToast((e && e.message) || t('admin.genericError'));
@@ -226,5 +241,6 @@
       showMsg(t('admin.dashboardError'), 'error');
     });
     refreshTwofa();
+    document.addEventListener('lf:langchange', refreshTwofa);
   });
 })();

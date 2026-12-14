@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zMOljNIzkqd7ec6Z1Wv91d3/eKbwnjXqnXtIbK+TLHU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://kwadbcyzpcmpkisophkg.supabase.co; connect-src 'self' https://kwadbcyzpcmpkisophkg.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#2E1A3F">
 <meta property="og:type" content="website">
@@ -20,6 +21,8 @@
 <script>
 /* Set language & direction before first paint to avoid a flash of the wrong locale. */
 (function () {
+  /* no attribute = no JavaScript: CSS then hides loading skeletons */
+  document.documentElement.setAttribute('data-catalog', 'loading');
   try {
     var lang = localStorage.getItem('lf-lang') || 'en';
     var dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -33,7 +36,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
-<link rel="stylesheet" href="assets/css/style.css?v=8344cc875b">
+<link rel="stylesheet" href="assets/css/style.css?v=9efff2cf0e">
 <body class="page-about">
 <header class="site-header" id="top">
   <div class="skip-links"><a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a></div>
@@ -64,9 +67,6 @@
         <span class="lang-sep" aria-hidden="true">|</span>
         <button type="button" class="lang-btn" data-lang-btn="ar" lang="ar">عربي</button>
       </div>
-      <a data-wa-hide class="wa-chip" href="https://wa.me/201012452636" target="_blank" rel="noopener" aria-label="WhatsApp">
-        <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.9-.23.272-.53.43-.832.43a.89.89 0 0 1-.633-.311c-.453-.468-1.9-1.949-2.9-3.033-.567-.615-1.06-1.578-.6-2.53.263-.545 1.017-1.177 1.39-1.645.219-.274.28-.67.168-1.035-.373-1.266-1.037-2.596-2.087-3.274a1.18 1.18 0 0 0-.98-.173 1.95 1.95 0 0 0-.926.586c-.68.797-1.05 1.927-.868 3.02.135.82.556 1.975 2.49 4.153 1.486 1.675 3.337 3.087 5.6 4.147a7.2 7.2 0 0 0 2.63.805c1.196.109 2.408-.452 3.19-1.42a2.13 2.13 0 0 0 .266-1.294c-.302-.605-.92-1.512-1.137-1.898-.263-.464-.75-.437-1.132-.437M16.02 3C9.4 3 4 8.4 4 15.02c0 2.393.716 4.642 1.97 6.54L4.2 27.1a1 1 0 0 0 1.22 1.24l5.75-1.7a11.94 11.94 0 0 0 4.85 1.03C22.14 27.67 28 22.27 28 15.65S22.64 3 16.02 3m0 21.9c-1.6 0-3.14-.4-4.5-1.17l-.32-.19-3.32.98.99-3.24-.21-.34a10.13 10.13 0 0 1-1.6-5.38c0-5.59 4.55-10.14 10.16-10.14S26.2 10.02 26.2 15.6 21.63 24.9 16.02 24.9"/></svg>
-      </a>
     </div>
 
   </div>
@@ -88,7 +88,7 @@
         <span class="eyebrow" data-i18n="about.kicker">About Us</span>
         <h2 style="font-size:clamp(1.6rem,3.4vw,2.4rem);margin:.7rem 0 1rem">LINDA FASHION <span style="color:var(--gold-deep)">— GULF ABAYAS</span></h2>
         <p style="margin-bottom:1rem" data-i18n="about.story1">LINDA FASHION — GULF ABAYAS is an Egyptian manufacturer specializing in modest Gulf-style abayas. The house works with wholesale traders and shop owners.</p>
-        <p style="color:var(--gray)" data-i18n="about.story2">Every design is photographed from five standard views and published only after review. Prices are shown only once entered by the factory — and never as zero. The minimum order quantity is flexible and varies by design.</p>
+        <p style="color:var(--gray)" data-i18n="about.story2">Every design is shown in each of its colours with clear photographs, so you can choose before you ask. Prices are listed as set by the factory.</p>
         <p class="info-collection" style="margin-top:1.4rem;font-size:.72rem;letter-spacing:.06em" data-i18n="about.categoryLine">Category: Modest Gulf abayas · Audience: Wholesale traders · Languages: Arabic &amp; English · Currency: EGP</p>
       </div>
       <figure class="reveal" style="border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-md);border:1px solid var(--line-gold)">
@@ -109,24 +109,6 @@
         <article class="card info-card reveal"><span class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a2 2 0 0 1 2 2c0 .7-.35 1.2-.9 1.55M12 3a2 2 0 0 0-2 2c0 .7.35 1.2.9 1.55M10.5 6.6 7 8.2C5.4 9 4.6 10.9 5 12.6l.4 1.7c.25 1 .9 1.7 1.9 1.7h9.4c1 0 1.65-.7 1.9-1.7l.4-1.7c.4-1.7-.4-3.6-2-4.4l-3.5-1.6"/><path d="M12 16v2.5M8 22h8M12 18.5c-2 0-3.5.7-3.5 2M12 18.5c2 0 3.5.7 3.5 2"/></svg></span><h3 data-i18n="about.value2">Modern Designs</h3><p data-i18n="about.value2Sub">Contemporary Gulf silhouettes with timeless character.</p></article>
         <article class="card info-card reveal"><span class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 5 5h14l2 4.5"/><path d="M4 9.5v9A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-9"/><path d="M9 20v-5h6v5"/></svg></span><h3 data-i18n="about.value3">Wholesale Only</h3><p data-i18n="about.value3Sub">One house serving wholesale traders.</p></article>
         <article class="card info-card reveal"><span class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.6 13.6 0 0 1 0 18M12 3a13.6 13.6 0 0 0 0 18"/></svg></span><h3 data-i18n="about.value4">Arabic &amp; English</h3><p data-i18n="about.value4Sub">The full experience in both languages.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pending information + brand palette -->
-  <section class="section">
-    <div class="container-narrow">
-      <div class="muted-box reveal">
-        <strong data-i18n="about.pendingTitle">Information Pending Publication</strong><br>
-        <span data-i18n="about.pendingText">The factory address, founding story, certifications, export markets and production capacity are intentionally not published yet. They will appear here once the owner confirms them — nothing on this page is invented.</span>
-      </div>
-
-      <h2 class="reveal" style="text-align:center;font-size:1.5rem;margin:0 0 .2rem" data-i18n="about.paletteTitle">The Brand Palette</h2>
-      <div class="palette reveal">
-        <div class="swatch"><div class="swatch-color" style="background:#F8F7F4"></div><div class="swatch-body"><strong data-i18n="swatch.ivory">Ivory White</strong><code>#F8F7F4</code></div></div>
-        <div class="swatch"><div class="swatch-color" style="background:#D4AF7C"></div><div class="swatch-body"><strong data-i18n="swatch.gold">Champagne Gold</strong><code>#D4AF7C</code></div></div>
-        <div class="swatch"><div class="swatch-color" style="background:#2E1A3F"></div><div class="swatch-body"><strong data-i18n="swatch.plum" style="color:var(--plum)">Deep Lavender</strong><code>#2E1A3F</code></div></div>
-        <div class="swatch"><div class="swatch-color" style="background:#6B6B6B"></div><div class="swatch-body"><strong data-i18n="swatch.gray">Soft Gray</strong><code>#6B6B6B</code></div></div>
       </div>
     </div>
   </section>
@@ -167,7 +149,7 @@
         <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.9-.23.272-.53.43-.832.43a.89.89 0 0 1-.633-.311c-.453-.468-1.9-1.949-2.9-3.033-.567-.615-1.06-1.578-.6-2.53.263-.545 1.017-1.177 1.39-1.645.219-.274.28-.67.168-1.035-.373-1.266-1.037-2.596-2.087-3.274a1.18 1.18 0 0 0-.98-.173 1.95 1.95 0 0 0-.926.586c-.68.797-1.05 1.927-.868 3.02.135.82.556 1.975 2.49 4.153 1.486 1.675 3.337 3.087 5.6 4.147a7.2 7.2 0 0 0 2.63.805c1.196.109 2.408-.452 3.19-1.42a2.13 2.13 0 0 0 .266-1.294c-.302-.605-.92-1.512-1.137-1.898-.263-.464-.75-.437-1.132-.437M16.02 3C9.4 3 4 8.4 4 15.02c0 2.393.716 4.642 1.97 6.54L4.2 27.1a1 1 0 0 0 1.22 1.24l5.75-1.7a11.94 11.94 0 0 0 4.85 1.03C22.14 27.67 28 22.27 28 15.65S22.64 3 16.02 3m0 21.9c-1.6 0-3.14-.4-4.5-1.17l-.32-.19-3.32.98.99-3.24-.21-.34a10.13 10.13 0 0 1-1.6-5.38c0-5.59 4.55-10.14 10.16-10.14S26.2 10.02 26.2 15.6 21.63 24.9 16.02 24.9"/></svg>
         <span><strong dir="ltr">+20 101 245 2636</strong><small data-i18n="footer.waNote">Wholesale inquiries</small></span>
       </a>
-      <p class="footer-note" data-i18n="footer.note">Inquiries are answered via WhatsApp. Factory address and email will be published once confirmed by the owner.</p>
+      <p class="footer-note" data-i18n="footer.note">Wholesale inquiries are answered on WhatsApp.</p>
     </div>
   </div>
 
@@ -179,14 +161,14 @@
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/201012452636" target="_blank" rel="noopener" aria-label="WhatsApp">
+<a class="wa-float" href="https://wa.me/201012452636" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-i18n-aria="common.chatWhatsApp">
   <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.9-.23.272-.53.43-.832.43a.89.89 0 0 1-.633-.311c-.453-.468-1.9-1.949-2.9-3.033-.567-.615-1.06-1.578-.6-2.53.263-.545 1.017-1.177 1.39-1.645.219-.274.28-.67.168-1.035-.373-1.266-1.037-2.596-2.087-3.274a1.18 1.18 0 0 0-.98-.173 1.95 1.95 0 0 0-.926.586c-.68.797-1.05 1.927-.868 3.02.135.82.556 1.975 2.49 4.153 1.486 1.675 3.337 3.087 5.6 4.147a7.2 7.2 0 0 0 2.63.805c1.196.109 2.408-.452 3.19-1.42a2.13 2.13 0 0 0 .266-1.294c-.302-.605-.92-1.512-1.137-1.898-.263-.464-.75-.437-1.132-.437M16.02 3C9.4 3 4 8.4 4 15.02c0 2.393.716 4.642 1.97 6.54L4.2 27.1a1 1 0 0 0 1.22 1.24l5.75-1.7a11.94 11.94 0 0 0 4.85 1.03C22.14 27.67 28 22.27 28 15.65S22.64 3 16.02 3m0 21.9c-1.6 0-3.14-.4-4.5-1.17l-.32-.19-3.32.98.99-3.24-.21-.34a10.13 10.13 0 0 1-1.6-5.38c0-5.59 4.55-10.14 10.16-10.14S26.2 10.02 26.2 15.6 21.63 24.9 16.02 24.9"/></svg>
 </a>
 
-<script src="assets/js/i18n.js?v=0e7483f7cb"></script>
-<script src="assets/js/catalog.js?v=a1ac68ca46"></script>
-<script src="assets/js/supabase-client.js?v=b746520662"></script>
-<script src="assets/js/catalog-store.js?v=d8f1fbd96f"></script>
-<script src="assets/js/main.js?v=1f7b018923"></script>
+<script src="assets/js/i18n.js?v=844e6af470"></script>
+<script src="assets/js/catalog.js?v=773e7a0b9c"></script>
+<script src="assets/js/supabase-client.js?v=98c3611143"></script>
+<script src="assets/js/catalog-store.js?v=6fdd4ddcd6"></script>
+<script src="assets/js/main.js?v=1c76ca169a"></script>
 </body>
 </html>

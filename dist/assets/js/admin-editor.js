@@ -62,7 +62,7 @@
   function setDirty(v) {
     state.dirty = v;
     var note = $('#autosave-note');
-    if (note && state.uuid) note.hidden = !v;
+    if (note && state.uuid) note.hidden = !v || state.status === 'published';
   }
 
   /* ---------------- colors UI ---------------- */
@@ -232,10 +232,21 @@
       imageDisplayUrl(row).then(function (url) { if (url) imgEl.src = url; else imgEl.alt = 'Unavailable'; });
     }
     var fileInput = tile.querySelector('input.slot-file');
-    fileInput.addEventListener('change', function () {
+    fileInput.addEventListener('change', async function () {
       var file = fileInput.files && fileInput.files[0];
-      if (file) handleUpload(color, slot, file, tile);
       fileInput.value = '';
+      if (!file) return;
+      /* replacing a live photo hides the slot until the new one is approved: ask first */
+      if (row && row.review_status === 'approved' && state.status === 'published') {
+        var ok = await window.LF_ADMIN.lfConfirm({
+          title: t('admin.replaceConfirmTitle'),
+          bodyHTML: '<p>' + escapeHtml(t('admin.replaceLiveBody')) + '</p>',
+          confirmLabel: t('admin.replace'),
+          danger: true
+        });
+        if (!ok) return;
+      }
+      handleUpload(color, slot, file, tile);
     });
     var altInput = tile.querySelector('.slot-alt');
     if (altInput) {
@@ -452,15 +463,21 @@
         (pending ? ' <em>(+' + pending + ' ' + escapeHtml(t('admin.slotPending')) + ')</em>' : '') + '</span></li>';
       if (approved < 3) issues.push((c.color_name_en || c.color_slug) + ' — ' + approved + '/5');
     });
-    checklistEl.innerHTML = html || '<li class="checklist-empty">' + escapeHtml(t('admin.emptyState')) + '</li>';
+    checklistEl.innerHTML = html || '<li class="checklist-empty">' + escapeHtml(t('admin.checklistEmpty')) + '</li>';
     approvedSummary.textContent = t('admin.photosApproved').replace('{approved}', String(totalApproved)).replace('{total}', String(total));
     return issues;
   }
 
   /* ---------------- save / bundle math ---------------- */
+  /* Text fields (not type=number, which phones draw in the device language, e.g. "١٠٠"):
+     accept Arabic-Indic / Persian digits and thousands separators, store plain integers. */
   function intOrNull(v) {
-    var s = String(v == null ? '' : v).trim();
+    var s = String(v == null ? '' : v).trim()
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[,\u066C\s]/g, '');
     if (!s) return null;
+    if (!/^-?\d+(\.\d+)?$/.test(s)) return null;
     var n = Math.round(Number(s));
     return isFinite(n) ? n : null;
   }
@@ -543,7 +560,8 @@
 
   var autosaveTimer = null;
   function scheduleAutosave() {
-    if (!state.uuid) return;
+    /* published designs are live: save only on the Save button, never mid-typing */
+    if (!state.uuid || state.status === 'published') return;
     window.clearTimeout(autosaveTimer);
     autosaveTimer = window.setTimeout(function () { save({ quiet: true }); }, 1500);
   }
@@ -702,14 +720,16 @@
         focus: 'confirm'
       });
       if (!okU) return;
-      await window.LINDA_SB.rest('products?id=eq.' + encodeURIComponent(state.uuid), {
-        method: 'PATCH', body: JSON.stringify({ status: 'draft' }), headers: { 'Prefer': 'return=minimal' }
-      });
-      await window.LF_ADMIN.syncBuckets(state.uuid, false);
+      var resU = await window.LF_ADMIN.unpublishProduct(state.uuid, 'draft');
+      if (!resU.ok) { window.lfToast(t(resU.messageKey)); return; }
       state.status = 'draft';
       refreshButtons();
-      window.lfToast(t('admin.unpublished'));
+      window.lfToast(t(resU.warn ? resU.messageKey : 'admin.unpublished'));
       return;
+    }
+    if (!state.colors.length) { showMsg(t('admin.publishBlockedNoColor'), 'error'); return; }
+    if (!collectRows().some(function (r) { return r.review_status === 'approved'; })) {
+      showMsg(t('admin.publishBlockedNoImage'), 'error'); return;
     }
     var issues = renderChecklist();
     var body = '<p>' + escapeHtml(t('admin.publishConfirmBody')) + '</p>';
@@ -724,17 +744,12 @@
       focus: 'confirm'
     });
     if (!okP) return;
-    try {
-      await window.LINDA_SB.rest('products?id=eq.' + encodeURIComponent(state.uuid), {
-        method: 'PATCH', body: JSON.stringify({ status: 'published' }), headers: { 'Prefer': 'return=minimal' }
-      });
-      await window.LF_ADMIN.syncBuckets(state.uuid, true);
-      state.status = 'published';
-      refreshButtons();
-      window.lfToast(t('admin.published'));
-    } catch (e) {
-      window.lfToast((e && e.message) || t('admin.genericError'));
-    }
+    var resP = await window.LF_ADMIN.publishProduct(state.uuid);
+    if (!resP.ok) { showMsg(t(resP.messageKey), 'error'); window.lfToast(t(resP.messageKey)); return; }
+    state.status = 'published';
+    refreshButtons();
+    try { await reloadImages(); renderPhotos(); } catch (e) { /* storage paths changed; a reload also fixes the view */ }
+    window.lfToast(t('admin.published'));
   }
 
   /* ---------------- wire up ---------------- */

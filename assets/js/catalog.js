@@ -67,6 +67,36 @@
       return (lang === 'ar' ? p.descAr || p.descEn : p.descEn || p.descAr) || '';
     },
 
+    /** A plain count in the same digits as the prices of the current language (4 / ٤). */
+    formatNum: function (n) {
+      var lang = (window.LF_I18N && window.LF_I18N.getLang()) || 'en';
+      try { return new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-EG').format(n); } catch (e) { return String(n); }
+    },
+
+    /** "3 designs" / "٣ تصاميم" — Arabic number agreement, digits as in prices. */
+    designCount: function (n) {
+      var lang = (window.LF_I18N && window.LF_I18N.getLang()) || 'en';
+      if (lang !== 'ar') return n + (n === 1 ? ' design' : ' designs');
+      if (n === 1) return 'تصميم واحد';
+      if (n === 2) return 'تصميمان';
+      var d = new Intl.NumberFormat('ar-EG').format(n);
+      return d + (n % 100 >= 3 && n % 100 <= 10 ? ' تصاميم' : ' تصميمًا');
+    },
+
+    /** Up to `max` cover photos across designs (first colour of each design first). */
+    coverImages: function (list, max) {
+      var rounds = [], out = [];
+      (list || []).forEach(function (p) {
+        (p.colors || []).forEach(function (c, i) {
+          var imgs = (p.imagesByColor || {})[c.id] || {};
+          var src = imgs.modelFront || imgs.mannequinFront || imgs.isolated || imgs.modelBack;
+          if (typeof src === 'string' && src) (rounds[i] = rounds[i] || []).push(src);
+        });
+      });
+      rounds.forEach(function (r) { r.forEach(function (s) { if (out.length < max) out.push(s); }); });
+      return out;
+    },
+
     /** Season of a record — 'winter' | 'summer' | '' when absent. */
     seasonOf: function (p) {
       var s = (p && p.season) || '';
@@ -99,6 +129,8 @@
           ? 'مرحبًا LINDA FASHION، أود الاستفسار عن التصميم "' + n + '" بكود ' + p.designCode + '.'
           : 'Hello LINDA FASHION, I would like to inquire about "' + n + '" — design code ' + p.designCode + '.';
       }
+      var fromSettings = (window.LF_SETTINGS || {})['default_inquiry_message_' + lang];
+      if (fromSettings && String(fromSettings).trim()) return String(fromSettings).trim();
       return lang === 'ar'
         ? 'مرحبًا LINDA FASHION، أود الاستفسار عن تصاميمكم.'
         : 'Hello LINDA FASHION, I would like to inquire about your designs.';

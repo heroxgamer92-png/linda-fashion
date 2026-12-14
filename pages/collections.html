@@ -5,24 +5,20 @@
     <div class="container">
       <span class="eyebrow" data-i18n="collections.kicker">Collections</span>
       <h1 data-i18n="collections.title">The Collections</h1>
-      <p data-i18n="collections.lead">Every collection is curated by the factory and appears here once its designs are published. Nothing is shown before publication.</p>
+      <p data-i18n="collections.lead">Browse the factory's designs by season.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div id="collections-empty" class="empty-state reveal">
+      <div id="collections-empty" class="empty-state reveal" hidden>
         <div class="ornament" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25 9h14l5.6 11.2-3.3 3.5 4.6 27a3.6 3.6 0 0 1-3.6 4H21.7a3.6 3.6 0 0 1-3.6-4l4.6-27-3.3-3.5L25 9z"/><path d="M26.5 9a5.5 5.5 0 0 0 11 0"/><path d="M32 26v25"/></svg></div>
         <h3 data-i18n="empty.collectionsTitle">Collections Added by the Factory</h3>
         <p data-i18n="empty.collectionsText">No collections have been published yet. When the factory adds and publishes its collections, they will appear here automatically.</p>
         <a class="btn btn-gold" href="{{ROOT}}designs.html"><span data-i18n="collections.browse">Browse all designs</span></a>
       </div>
       <div id="collections-grid" class="collection-grid" hidden></div>
-
-      <div class="muted-box reveal" style="margin-top:2.5rem;max-width:52rem;margin-inline:auto">
-        <strong data-i18n="collections.howTitle">How collections appear</strong><br>
-        <span data-i18n="collections.howText">The factory adds designs from the private admin dashboard, assigns each design to a collection, and publishes it. Until then, this page stays intentionally empty — no placeholders pretending to be real garments.</span>
-      </div>
+      <noscript><p class="noscript-note"><span lang="ar" dir="rtl">لعرض التصاميم فعّل JavaScript، أو راسلنا على واتساب.</span> <span lang="en" dir="ltr">To see the designs, turn on JavaScript or message us on WhatsApp.</span> <a class="btn btn-gold" href="https://wa.me/201012452636" target="_blank" rel="noopener">WhatsApp · واتساب</a></p></noscript>
     </div>
   </section>
 
