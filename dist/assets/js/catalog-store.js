@@ -162,9 +162,6 @@
         return base + sep + 'text=' + encodeURIComponent(message || '');
       };
     }
-    if (window.LF_I18N && window.LF_I18N.setDefaultLang && (kv.default_language === 'ar' || kv.default_language === 'en')) {
-      window.LF_I18N.setDefaultLang(kv.default_language);
-    }
     try {
       if (document.body) document.body.setAttribute('data-wa', base ? 'on' : 'off');
     } catch (e) { /* body not ready — CSS default shows nothing until set */ }

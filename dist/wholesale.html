@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zMOljNIzkqd7ec6Z1Wv91d3/eKbwnjXqnXtIbK+TLHU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://kwadbcyzpcmpkisophkg.supabase.co; connect-src 'self' https://kwadbcyzpcmpkisophkg.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aEboMHWi1npOyICJ8womAV5H6eeDK0AB+1ncYiCNG84='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://kwadbcyzpcmpkisophkg.supabase.co; connect-src 'self' https://kwadbcyzpcmpkisophkg.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#2E1A3F">
 <meta property="og:type" content="website">
@@ -24,11 +24,11 @@
   /* no attribute = no JavaScript: CSS then hides loading skeletons */
   document.documentElement.setAttribute('data-catalog', 'loading');
   try {
-    var lang = localStorage.getItem('lf-lang') || 'en';
+    var lang = localStorage.getItem('lf-lang') === 'en' ? 'en' : 'ar';
     var dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.setAttribute('lang', lang);
     document.documentElement.setAttribute('dir', dir);
-  } catch (e) { /* private mode — default to EN/LTR */ }
+  } catch (e) { /* private mode — stays Arabic (the html default) */ }
 })();
 </script>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Alexandria.woff2" crossorigin>
@@ -39,7 +39,7 @@
 <link rel="stylesheet" href="assets/css/style.css?v=9efff2cf0e">
 <body class="page-wholesale">
 <header class="site-header" id="top">
-  <div class="skip-links"><a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a></div>
+  <div class="skip-links"><a class="skip-link" href="#main" data-i18n="a11y.skip">انتقل إلى المحتوى</a></div>
   <div class="container header-inner">
 
     <a class="brand" href="index.html" aria-label="LINDA FASHION — GULF ABAYAS">
@@ -49,16 +49,16 @@
 
     <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="site-nav">
       <span></span><span></span><span></span>
-      <span class="sr-only" data-i18n="a11y.menu">Menu</span>
+      <span class="sr-only" data-i18n="a11y.menu">القائمة</span>
     </button>
 
     <nav class="site-nav" id="site-nav" aria-label="Primary">
-      <a href="index.html"       data-i18n="nav.home"        >Home</a>
-      <a href="collections.html" data-i18n="nav.collections" >Collections</a>
-      <a href="designs.html"     data-i18n="nav.designs"     >All Designs</a>
-      <a href="wholesale.html"   data-i18n="nav.wholesale"   class="active" aria-current="page">Wholesale</a>
-      <a href="about.html"       data-i18n="nav.about"       >About Us</a>
-      <a href="contact.html"     data-i18n="nav.contact"     >Contact</a>
+      <a href="index.html"       data-i18n="nav.home"        >الرئيسية</a>
+      <a href="collections.html" data-i18n="nav.collections" >المجموعات</a>
+      <a href="designs.html"     data-i18n="nav.designs"     >جميع التصاميم</a>
+      <a href="wholesale.html"   data-i18n="nav.wholesale"   class="active" aria-current="page">الجملة</a>
+      <a href="about.html"       data-i18n="nav.about"       >من نحن</a>
+      <a href="contact.html"     data-i18n="nav.contact"     >تواصل معنا</a>
     </nav>
 
     <div class="header-actions">
@@ -76,9 +76,9 @@
   <section class="page-hero">
     <div class="page-hero-media" aria-hidden="true"><img src="assets/img/arches.jpg" alt="" loading="lazy"></div>
     <div class="container">
-      <span class="eyebrow" data-i18n="wholesale.kicker">Wholesale</span>
-      <h1 data-i18n="wholesale.title">Made for the Trade</h1>
-      <p data-i18n="wholesale.lead">LINDA FASHION is an Egyptian manufacturer specializing in modest Gulf-style abayas. We serve wholesale traders — every inquiry is handled personally on WhatsApp.</p>
+      <span class="eyebrow" data-i18n="wholesale.kicker">الجملة</span>
+      <h1 data-i18n="wholesale.title">صُنع لأهل التجارة</h1>
+      <p data-i18n="wholesale.lead">LINDA FASHION مصنع مصري متخصص في العبايات الخليجية المحتشمة. نخدم تجار الجملة — وكل استفسار يُدار شخصيًا عبر واتساب.</p>
     </div>
   </section>
 
@@ -88,8 +88,8 @@
       <div class="card reveal" style="display:flex;gap:1.2rem;align-items:flex-start;border-color:var(--line-gold)">
         <span class="feature-icon" aria-hidden="true" style="width:56px;height:56px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M4 12h9M4 17h6"/><path d="m15.5 16.5 3 3 5-6"/></svg></span>
         <span>
-          <h2 style="font-size:1.35rem;margin-bottom:.35rem" data-i18n="wholesale.moqTitle">Quantities &amp; Terms</h2>
-          <p style="color:var(--gray);font-size:.92rem" data-i18n="wholesale.moqText">Ask us about the design you want — we confirm quantity, availability and terms for that specific design on WhatsApp.</p>
+          <h2 style="font-size:1.35rem;margin-bottom:.35rem" data-i18n="wholesale.moqTitle">الكميات والشروط</h2>
+          <p style="color:var(--gray);font-size:.92rem" data-i18n="wholesale.moqText">اسألنا عن التصميم المطلوب — نؤكد الكمية والتوفر والشروط لهذا التصميم تحديدًا عبر واتساب.</p>
         </span>
       </div>
     </div>
@@ -99,19 +99,19 @@
   <section class="section" style="padding-top:1rem">
     <div class="container">
       <div class="section-head reveal" style="margin-bottom:2rem">
-        <h2 style="font-size:clamp(1.6rem,3.4vw,2.4rem)" data-i18n="wholesale.audienceTitle">Who We Serve</h2>
+        <h2 style="font-size:clamp(1.6rem,3.4vw,2.4rem)" data-i18n="wholesale.audienceTitle">من نخدم</h2>
         <div class="gold-divider" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg></div>
       </div>
       <div class="info-grid">
         <article class="card info-card reveal">
           <span class="feature-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M4 12h9M4 17h6"/><path d="m15.5 16.5 3 3 5-6"/></svg></span>
-          <h3 data-i18n="audience.traders">Wholesale Traders</h3>
-          <p data-i18n="audience.tradersSub">Bulk quantities for your business — ask about the current catalog.</p>
+          <h3 data-i18n="audience.traders">تجار الجملة</h3>
+          <p data-i18n="audience.tradersSub">كميات كبيرة لنشاطك — اسأل عن المجموعة الحالية.</p>
         </article>
         <article class="card info-card reveal">
           <span class="feature-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 5 5h14l2 4.5"/><path d="M4 9.5v9A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-9"/><path d="M9 20v-5h6v5"/></svg></span>
-          <h3 data-i18n="audience.shops">Shop Owners</h3>
-          <p data-i18n="audience.shopsSub">Stock our designs in your shop — ask about assortments and minimums.</p>
+          <h3 data-i18n="audience.shops">أصحاب المحلات</h3>
+          <p data-i18n="audience.shopsSub">اعرض تصاميمنا في محلك — اسأل عن التشكيلات والحد الأدنى.</p>
         </article>
         </div>
     </div>
@@ -121,15 +121,15 @@
   <section class="section" style="background:var(--ivory-2);padding-top:3rem">
     <div class="container">
       <div class="section-head reveal" style="margin-bottom:2.2rem">
-        <h2 style="font-size:clamp(1.6rem,3.4vw,2.4rem)" data-i18n="wholesale.stepsTitle">How an Inquiry Works</h2>
+        <h2 style="font-size:clamp(1.6rem,3.4vw,2.4rem)" data-i18n="wholesale.stepsTitle">كيف يتم الاستفسار؟</h2>
         <div class="gold-divider" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg></div>
       </div>
       <ol class="steps" style="list-style:none">
-        <li class="step reveal"><h3 data-i18n="step1">Browse the designs</h3><p data-i18n="step1Sub">Explore the gallery and note the design code you like.</p></li>
-        <li class="step reveal"><h3 data-i18n="step2">Send your inquiry</h3><p data-i18n="step2Sub">Tap the WhatsApp button — your message opens pre-filled with the design code when available.</p></li>
-        <li class="step reveal"><h3 data-i18n="step3">Confirm together</h3><p data-i18n="step3Sub">We confirm availability, minimum quantity and terms together on WhatsApp. Nothing is ordered or paid online.</p></li>
+        <li class="step reveal"><h3 data-i18n="step1">تصفح التصاميم</h3><p data-i18n="step1Sub">استكشف المعرض وسجّل كود التصميم الذي أعجبك.</p></li>
+        <li class="step reveal"><h3 data-i18n="step2">أرسل استفسارك</h3><p data-i18n="step2Sub">اضغط زر واتساب — تفتح رسالتك جاهزة وبها كود التصميم إن وُجد.</p></li>
+        <li class="step reveal"><h3 data-i18n="step3">نتفق معًا</h3><p data-i18n="step3Sub">نؤكد التوفر والحد الأدنى والشروط معًا عبر واتساب. لا يتم طلب أو دفع أي شيء عبر الموقع.</p></li>
       </ol>
-      <p class="spec-note reveal" style="max-width:46rem;margin:2rem auto 0;text-align:center"><strong data-i18n="wholesale.notTitle">What This Website Is Not</strong><br><span data-i18n="wholesale.notText">This is not an online store. There is no cart, no checkout and no online payment — every inquiry is handled personally on WhatsApp.</span></p>
+      <p class="spec-note reveal" style="max-width:46rem;margin:2rem auto 0;text-align:center"><strong data-i18n="wholesale.notTitle">ما الذي ليس هذا الموقع؟</strong><br><span data-i18n="wholesale.notText">هذا ليس متجرًا إلكترونيًا. لا توجد سلة تسوق ولا إتمام شراء ولا دفع إلكتروني — كل استفسار يُدار شخصيًا عبر واتساب.</span></p>
     </div>
   </section>
 
@@ -138,48 +138,48 @@
     <div class="container">
       <div class="inquiry-shell">
         <div>
-          <span class="eyebrow" data-i18n="wholesale.kicker">Wholesale</span>
-          <h2 style="font-size:clamp(1.6rem,3.4vw,2.3rem);margin:.7rem 0 .6rem" data-i18n="wholesale.formTitle">Wholesale Inquiry</h2>
-          <p class="info-collection" style="margin-bottom:1.4rem"><span data-i18n="wholesale.lead">LINDA FASHION is an Egyptian manufacturer specializing in modest Gulf-style abayas. We serve wholesale traders — every inquiry is handled personally on WhatsApp.</span></p>
+          <span class="eyebrow" data-i18n="wholesale.kicker">الجملة</span>
+          <h2 style="font-size:clamp(1.6rem,3.4vw,2.3rem);margin:.7rem 0 .6rem" data-i18n="wholesale.formTitle">استفسار جملة</h2>
+          <p class="info-collection" style="margin-bottom:1.4rem"><span data-i18n="wholesale.lead">LINDA FASHION مصنع مصري متخصص في العبايات الخليجية المحتشمة. نخدم تجار الجملة — وكل استفسار يُدار شخصيًا عبر واتساب.</span></p>
           <a data-wa-hide class="contact-card" href="https://wa.me/201012452636" target="_blank" rel="noopener">
             <span class="contact-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 32 32"><path fill="currentColor" d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.9-.23.272-.53.43-.832.43a.89.89 0 0 1-.633-.311c-.453-.468-1.9-1.949-2.9-3.033-.567-.615-1.06-1.578-.6-2.53.263-.545 1.017-1.177 1.39-1.645.219-.274.28-.67.168-1.035-.373-1.266-1.037-2.596-2.087-3.274a1.18 1.18 0 0 0-.98-.173 1.95 1.95 0 0 0-.926.586c-.68.797-1.05 1.927-.868 3.02.135.82.556 1.975 2.49 4.153 1.486 1.675 3.337 3.087 5.6 4.147a7.2 7.2 0 0 0 2.63.805c1.196.109 2.408-.452 3.19-1.42a2.13 2.13 0 0 0 .266-1.294c-.302-.605-.92-1.512-1.137-1.898-.263-.464-.75-.437-1.132-.437M16.02 3C9.4 3 4 8.4 4 15.02c0 2.393.716 4.642 1.97 6.54L4.2 27.1a1 1 0 0 0 1.22 1.24l5.75-1.7a11.94 11.94 0 0 0 4.85 1.03C22.14 27.67 28 22.27 28 15.65S22.64 3 16.02 3m0 21.9c-1.6 0-3.14-.4-4.5-1.17l-.32-.19-3.32.98.99-3.24-.21-.34a10.13 10.13 0 0 1-1.6-5.38c0-5.59 4.55-10.14 10.16-10.14S26.2 10.02 26.2 15.6 21.63 24.9 16.02 24.9"/></svg></span>
-            <span><strong>+20 101 245 2636</strong><small data-i18n="contact.whatsappSub">Wholesale inquiries</small></span>
+            <span><strong>+20 101 245 2636</strong><small data-i18n="contact.whatsappSub">استفسارات الجملة</small></span>
           </a>
-          <p class="wa-absent" hidden data-i18n="wa.absentNote"></p>
+          <p class="wa-absent" hidden data-i18n="wa.absentNote">الاستفسار عبر واتساب. يجري تجهيز خط واتساب الخاص بالمصنع — يرجى العودة قريبًا.</p>
         </div>
 
         <form class="card" data-wa-form novalidate>
-          <p class="form-note" data-i18n="form.note">This form does not place an order and stores nothing. It opens WhatsApp with your message ready to send.</p>
+          <p class="form-note" data-i18n="form.note">هذه الاستمارة لا تنفذ طلبًا ولا تخزّن أي بيانات. تفتح واتساب برسالتك جاهزة للإرسال.</p>
           <div class="form-row">
             <div class="field">
-              <label for="ws-name" data-i18n="form.name">Your name</label>
-              <input id="ws-name" name="name" type="text" required data-i18n-placeholder="form.namePh" placeholder="Full name" autocomplete="name">
+              <label for="ws-name" data-i18n="form.name">الاسم</label>
+              <input id="ws-name" name="name" type="text" required data-i18n-placeholder="form.namePh" placeholder="الاسم كاملًا" autocomplete="name">
             </div>
             <div class="field">
-              <label for="ws-city" data-i18n="form.city">City</label>
-              <input id="ws-city" name="city" type="text" data-i18n-placeholder="form.cityPh" placeholder="e.g. Cairo" autocomplete="address-level2">
+              <label for="ws-city" data-i18n="form.city">المدينة</label>
+              <input id="ws-city" name="city" type="text" data-i18n-placeholder="form.cityPh" placeholder="مثال: القاهرة" autocomplete="address-level2">
             </div>
           </div>
           <div class="form-row">
             <div class="field">
-              <label for="ws-business" data-i18n="form.business">Buyer type</label>
+              <label for="ws-business" data-i18n="form.business">نوع التعامل</label>
               <select id="ws-business" name="business">
-                <option value="wholesale" data-i18n="form.businessWholesale">Wholesale trader</option>
-                <option value="shop" data-i18n="form.businessShop">Shop owner</option>
+                <option value="wholesale" data-i18n="form.businessWholesale">تاجر جملة</option>
+                <option value="shop" data-i18n="form.businessShop">صاحب محل</option>
               </select>
             </div>
             <div class="field">
-              <label for="ws-code" data-i18n="form.designCode">Design code (optional)</label>
-              <input id="ws-code" name="designCode" type="text" data-i18n-placeholder="form.designCodePh" placeholder="e.g. code of the design you like" autocomplete="off">
+              <label for="ws-code" data-i18n="form.designCode">كود التصميم (اختياري)</label>
+              <input id="ws-code" name="designCode" type="text" data-i18n-placeholder="form.designCodePh" placeholder="مثال: كود التصميم الذي أعجبك" autocomplete="off">
             </div>
           </div>
           <div class="field">
-            <label for="ws-message" data-i18n="form.message">Your inquiry</label>
-            <textarea id="ws-message" name="message" data-i18n-placeholder="form.messagePh" placeholder="Which designs, which quantities, any questions…"></textarea>
+            <label for="ws-message" data-i18n="form.message">رسالتك</label>
+            <textarea id="ws-message" name="message" data-i18n-placeholder="form.messagePh" placeholder="ما التصاميم والكميات والأسئلة…"></textarea>
           </div>
           <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center">
             <svg width="19" height="19" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.9-.23.272-.53.43-.832.43a.89.89 0 0 1-.633-.311c-.453-.468-1.9-1.949-2.9-3.033-.567-.615-1.06-1.578-.6-2.53.263-.545 1.017-1.177 1.39-1.645.219-.274.28-.67.168-1.035-.373-1.266-1.037-2.596-2.087-3.274a1.18 1.18 0 0 0-.98-.173 1.95 1.95 0 0 0-.926.586c-.68.797-1.05 1.927-.868 3.02.135.82.556 1.975 2.49 4.153 1.486 1.675 3.337 3.087 5.6 4.147a7.2 7.2 0 0 0 2.63.805c1.196.109 2.408-.452 3.19-1.42a2.13 2.13 0 0 0 .266-1.294c-.302-.605-.92-1.512-1.137-1.898-.263-.464-.75-.437-1.132-.437M16.02 3C9.4 3 4 8.4 4 15.02c0 2.393.716 4.642 1.97 6.54L4.2 27.1a1 1 0 0 0 1.22 1.24l5.75-1.7a11.94 11.94 0 0 0 4.85 1.03C22.14 27.67 28 22.27 28 15.65S22.64 3 16.02 3m0 21.9c-1.6 0-3.14-.4-4.5-1.17l-.32-.19-3.32.98.99-3.24-.21-.34a10.13 10.13 0 0 1-1.6-5.38c0-5.59 4.55-10.14 10.16-10.14S26.2 10.02 26.2 15.6 21.63 24.9 16.02 24.9"/></svg>
-            <span data-i18n="form.submit">Send via WhatsApp</span>
+            <span data-i18n="form.submit">أرسل عبر واتساب</span>
           </button>
         </form>
       </div>
@@ -198,49 +198,49 @@
         <img class="footer-logo" src="assets/img/logo-horizontal-dark.png" alt="LINDA FASHION — Gulf Abayas" width="559" height="152">
       </a>
       <p class="footer-slogan">
-        <span data-i18n="footer.slogan2">More Than Fashion, It's a Lifestyle.</span>
+        <span data-i18n="footer.slogan2">أكثر من أزياء، إنه أسلوب حياة.</span>
       </p>
-      <p class="footer-fact" data-i18n="footer.fact">Egyptian manufacturer of modest Gulf-style abayas.</p>
+      <p class="footer-fact" data-i18n="footer.fact">مصنع مصري للعبايات الخليجية المحتشمة.</p>
     </div>
 
     <nav class="footer-col" aria-label="Explore">
-      <h2 class="footer-title" data-i18n="footer.explore">Explore</h2>
+      <h2 class="footer-title" data-i18n="footer.explore">استكشف</h2>
       <ul>
-        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
-        <li><a href="collections.html" data-i18n="nav.collections">Collections</a></li>
-        <li><a href="designs.html" data-i18n="nav.designs">All Designs</a></li>
-        <li><a href="wholesale.html" data-i18n="nav.wholesale">Wholesale</a></li>
-        <li><a href="about.html" data-i18n="nav.about">About Us</a></li>
-        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        <li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li>
+        <li><a href="collections.html" data-i18n="nav.collections">المجموعات</a></li>
+        <li><a href="designs.html" data-i18n="nav.designs">جميع التصاميم</a></li>
+        <li><a href="wholesale.html" data-i18n="nav.wholesale">الجملة</a></li>
+        <li><a href="about.html" data-i18n="nav.about">من نحن</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">تواصل معنا</a></li>
       </ul>
     </nav>
 
     <div class="footer-col">
-      <h2 class="footer-title" data-i18n="footer.contactTitle">Contact</h2>
+      <h2 class="footer-title" data-i18n="footer.contactTitle">تواصل معنا</h2>
       <a data-wa-hide class="footer-wa" href="https://wa.me/201012452636" target="_blank" rel="noopener">
         <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.9-.23.272-.53.43-.832.43a.89.89 0 0 1-.633-.311c-.453-.468-1.9-1.949-2.9-3.033-.567-.615-1.06-1.578-.6-2.53.263-.545 1.017-1.177 1.39-1.645.219-.274.28-.67.168-1.035-.373-1.266-1.037-2.596-2.087-3.274a1.18 1.18 0 0 0-.98-.173 1.95 1.95 0 0 0-.926.586c-.68.797-1.05 1.927-.868 3.02.135.82.556 1.975 2.49 4.153 1.486 1.675 3.337 3.087 5.6 4.147a7.2 7.2 0 0 0 2.63.805c1.196.109 2.408-.452 3.19-1.42a2.13 2.13 0 0 0 .266-1.294c-.302-.605-.92-1.512-1.137-1.898-.263-.464-.75-.437-1.132-.437M16.02 3C9.4 3 4 8.4 4 15.02c0 2.393.716 4.642 1.97 6.54L4.2 27.1a1 1 0 0 0 1.22 1.24l5.75-1.7a11.94 11.94 0 0 0 4.85 1.03C22.14 27.67 28 22.27 28 15.65S22.64 3 16.02 3m0 21.9c-1.6 0-3.14-.4-4.5-1.17l-.32-.19-3.32.98.99-3.24-.21-.34a10.13 10.13 0 0 1-1.6-5.38c0-5.59 4.55-10.14 10.16-10.14S26.2 10.02 26.2 15.6 21.63 24.9 16.02 24.9"/></svg>
-        <span><strong dir="ltr">+20 101 245 2636</strong><small data-i18n="footer.waNote">Wholesale inquiries</small></span>
+        <span><strong dir="ltr">+20 101 245 2636</strong><small data-i18n="footer.waNote">استفسارات الجملة</small></span>
       </a>
-      <p class="footer-note" data-i18n="footer.note">Wholesale inquiries are answered on WhatsApp.</p>
+      <p class="footer-note" data-i18n="footer.note">نرد على استفسارات الجملة عبر واتساب.</p>
     </div>
   </div>
 
   <div class="footer-bottom">
     <div class="container footer-bottom-inner">
-      <p>© <span class="js-year">2026</span> LINDA FASHION — GULF ABAYAS. <span data-i18n="footer.rights">All rights reserved.</span></p>
-      <p class="footer-mini"><span data-i18n="footer.currency">Prices in EGP</span><span aria-hidden="true"> · </span><span data-i18n="footer.langs">Arabic &amp; English</span><span aria-hidden="true"> · </span><a href="admin/index.html" data-i18n="footer.admin">Factory Admin</a></p>
+      <p>© <span class="js-year">2026</span> LINDA FASHION — GULF ABAYAS. <span data-i18n="footer.rights">جميع الحقوق محفوظة.</span></p>
+      <p class="footer-mini"><span data-i18n="footer.currency">الأسعار بالجنيه المصري</span><span aria-hidden="true"> · </span><span data-i18n="footer.langs">العربية والإنجليزية</span><span aria-hidden="true"> · </span><a href="admin/index.html" data-i18n="footer.admin">إدارة المصنع</a></p>
     </div>
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/201012452636" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-i18n-aria="common.chatWhatsApp">
+<a class="wa-float" href="https://wa.me/201012452636" target="_blank" rel="noopener" aria-label="تحدث عبر واتساب" data-i18n-aria="common.chatWhatsApp">
   <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.9-.23.272-.53.43-.832.43a.89.89 0 0 1-.633-.311c-.453-.468-1.9-1.949-2.9-3.033-.567-.615-1.06-1.578-.6-2.53.263-.545 1.017-1.177 1.39-1.645.219-.274.28-.67.168-1.035-.373-1.266-1.037-2.596-2.087-3.274a1.18 1.18 0 0 0-.98-.173 1.95 1.95 0 0 0-.926.586c-.68.797-1.05 1.927-.868 3.02.135.82.556 1.975 2.49 4.153 1.486 1.675 3.337 3.087 5.6 4.147a7.2 7.2 0 0 0 2.63.805c1.196.109 2.408-.452 3.19-1.42a2.13 2.13 0 0 0 .266-1.294c-.302-.605-.92-1.512-1.137-1.898-.263-.464-.75-.437-1.132-.437M16.02 3C9.4 3 4 8.4 4 15.02c0 2.393.716 4.642 1.97 6.54L4.2 27.1a1 1 0 0 0 1.22 1.24l5.75-1.7a11.94 11.94 0 0 0 4.85 1.03C22.14 27.67 28 22.27 28 15.65S22.64 3 16.02 3m0 21.9c-1.6 0-3.14-.4-4.5-1.17l-.32-.19-3.32.98.99-3.24-.21-.34a10.13 10.13 0 0 1-1.6-5.38c0-5.59 4.55-10.14 10.16-10.14S26.2 10.02 26.2 15.6 21.63 24.9 16.02 24.9"/></svg>
 </a>
 
-<script src="assets/js/i18n.js?v=844e6af470"></script>
-<script src="assets/js/catalog.js?v=773e7a0b9c"></script>
+<script src="assets/js/i18n.js?v=6f73c0bb57"></script>
+<script src="assets/js/catalog.js?v=75272e17d8"></script>
 <script src="assets/js/supabase-client.js?v=98c3611143"></script>
-<script src="assets/js/catalog-store.js?v=6fdd4ddcd6"></script>
+<script src="assets/js/catalog-store.js?v=4bd80f4a32"></script>
 <script src="assets/js/main.js?v=1c76ca169a"></script>
 </body>
 </html>

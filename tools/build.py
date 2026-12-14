@@ -79,6 +79,52 @@ def csp_meta(html: str) -> str:
 def read(p: pathlib.Path) -> str:
     return p.read_text(encoding="utf-8")
 
+
+# ─────────────────────────────────────────────────────────────
+# Arabic is the default language (owner decision D-09). The page
+# sources are written in English and i18n.js swaps the text at
+# DOMContentLoaded — on a slow phone that showed English for
+# seconds. So the build writes the Arabic text into the HTML;
+# i18n.js still switches to English for visitors who chose it.
+# ─────────────────────────────────────────────────────────────
+def load_ar_dict() -> dict:
+    src = read(ROOT / "assets/js/i18n.js")
+    block = src[src.index("\n    ar: {"):]
+    block = block[:block.index("\n  };")]
+    out = {}
+    for m in re.finditer(r"^\s*'([^']+)':\s*'((?:[^'\\]|\\.)*)',?\s*$", block, re.M):
+        out[m.group(1)] = re.sub(r"\\(.)", lambda e: {"n": "\n"}.get(e.group(1), e.group(1)), m.group(2))
+    return out
+
+
+def bake_arabic(html: str, ar: dict) -> str:
+    esc = lambda v: v.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    attr = lambda v: esc(v).replace('"', "&quot;")
+
+    def text(m):  # data-i18n elements hold plain text only (i18n.js sets textContent)
+        key = m.group(3)
+        return m.group(1) + esc(ar[key]) + m.group(5) if key in ar else m.group(0)
+    html = re.sub(r'(<(\w+)\b[^>]*?\sdata-i18n="([^"]+)"[^>]*>)([^<]*)(</\2>)', text, html)
+
+    def rich(m):
+        key = m.group(3)
+        return m.group(1) + ar[key] + m.group(5) if key in ar else m.group(0)
+    html = re.sub(r'(<(\w+)\b[^>]*?\sdata-i18n-html="([^"]+)"[^>]*>)(.*?)(</\2>)', rich, html, flags=re.S)
+
+    def tag_attr(name, data):
+        def fix(m):
+            t = m.group(0)
+            key = re.search(r'\s%s="([^"]+)"' % data, t).group(1)
+            if key not in ar:
+                return t
+            if re.search(r'\s%s="[^"]*"' % name, t):
+                return re.sub(r'(\s%s=")[^"]*(")' % name, lambda x: x.group(1) + attr(ar[key]) + x.group(2), t, count=1)
+            return t[:-1].rstrip("/") + ' %s="%s">' % (name, attr(ar[key]))
+        return fix
+    html = re.sub(r'<\w+\b[^>]*\sdata-i18n-placeholder="[^"]+"[^>]*>', tag_attr("placeholder", "data-i18n-placeholder"), html)
+    html = re.sub(r'<\w+\b[^>]*\sdata-i18n-aria="[^"]+"[^>]*>', tag_attr("aria-label", "data-i18n-aria"), html)
+    return html
+
 def main() -> int:
     # Keep the last good catalogue snapshot: dist/ is wiped below, and the
     # export at the end can fail offline (or while the database is paused).
@@ -136,6 +182,7 @@ def main() -> int:
         return block
 
     shutil.copy(ROOT / "robots.txt", DIST / "robots.txt")
+    ar_dict = load_ar_dict()
 
     for src_name, (out_rel, title, desc, nav_key, admin_key) in PAGES_META.items():
         content = read(PAGES / src_name)
@@ -190,6 +237,7 @@ def main() -> int:
         body = body.replace('{{WA_FLOAT}}', '' if no_float else WA_FLOAT.format(wa_link=WA_LINK))
         # Single-source the WhatsApp destination everywhere it appears verbatim
         body = body.replace('201012452636', WHATSAPP_NUMBER)
+        body = bake_arabic(body, ar_dict)
         body = body.replace("{{CSP}}", csp_meta(body))
         out_path.write_text(body, encoding="utf-8")
         print("built", out_path.relative_to(DIST))

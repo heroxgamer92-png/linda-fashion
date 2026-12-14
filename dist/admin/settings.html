@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zMOljNIzkqd7ec6Z1Wv91d3/eKbwnjXqnXtIbK+TLHU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://kwadbcyzpcmpkisophkg.supabase.co; connect-src 'self' https://kwadbcyzpcmpkisophkg.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aEboMHWi1npOyICJ8womAV5H6eeDK0AB+1ncYiCNG84='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://kwadbcyzpcmpkisophkg.supabase.co; connect-src 'self' https://kwadbcyzpcmpkisophkg.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#2E1A3F">
 <meta property="og:type" content="website">
@@ -24,11 +24,11 @@
   /* no attribute = no JavaScript: CSS then hides loading skeletons */
   document.documentElement.setAttribute('data-catalog', 'loading');
   try {
-    var lang = localStorage.getItem('lf-lang') || 'en';
+    var lang = localStorage.getItem('lf-lang') === 'en' ? 'en' : 'ar';
     var dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.setAttribute('lang', lang);
     document.documentElement.setAttribute('dir', dir);
-  } catch (e) { /* private mode — default to EN/LTR */ }
+  } catch (e) { /* private mode — stays Arabic (the html default) */ }
 })();
 </script>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Alexandria.woff2" crossorigin>
@@ -39,7 +39,7 @@
 <link rel="stylesheet" href="../assets/css/style.css?v=9efff2cf0e">
 <body class="page-admin-settings admin">
 <header class="site-header" id="top">
-  <div class="skip-links"><a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a></div>
+  <div class="skip-links"><a class="skip-link" href="#main" data-i18n="a11y.skip">انتقل إلى المحتوى</a></div>
   <div class="container header-inner">
 
     <a class="brand" href="../index.html" aria-label="LINDA FASHION — GULF ABAYAS">
@@ -49,16 +49,16 @@
 
     <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="site-nav">
       <span></span><span></span><span></span>
-      <span class="sr-only" data-i18n="a11y.menu">Menu</span>
+      <span class="sr-only" data-i18n="a11y.menu">القائمة</span>
     </button>
 
     <nav class="site-nav" id="site-nav" aria-label="Primary">
-      <a href="../index.html"       data-i18n="nav.home"        >Home</a>
-      <a href="../collections.html" data-i18n="nav.collections" >Collections</a>
-      <a href="../designs.html"     data-i18n="nav.designs"     >All Designs</a>
-      <a href="../wholesale.html"   data-i18n="nav.wholesale"   >Wholesale</a>
-      <a href="../about.html"       data-i18n="nav.about"       >About Us</a>
-      <a href="../contact.html"     data-i18n="nav.contact"     >Contact</a>
+      <a href="../index.html"       data-i18n="nav.home"        >الرئيسية</a>
+      <a href="../collections.html" data-i18n="nav.collections" >المجموعات</a>
+      <a href="../designs.html"     data-i18n="nav.designs"     >جميع التصاميم</a>
+      <a href="../wholesale.html"   data-i18n="nav.wholesale"   >الجملة</a>
+      <a href="../about.html"       data-i18n="nav.about"       >من نحن</a>
+      <a href="../contact.html"     data-i18n="nav.contact"     >تواصل معنا</a>
     </nav>
 
     <div class="header-actions">
@@ -73,24 +73,24 @@
 </header>
 <div class="admin-shell">
   <aside class="admin-side" aria-label="Admin navigation">
-  <p class="side-title" data-i18n="admin.sideTitle">Factory Admin</p>
+  <p class="side-title" data-i18n="admin.sideTitle">إدارة المصنع</p>
   <a href="../admin/dashboard.html" data-admin-link="dashboard" class="">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><path d="M4 13h16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4z"/><path d="M12 13v3"/></svg>
-    <span data-i18n="admin.dashboard">Dashboard</span>
+    <span data-i18n="admin.dashboard">لوحة التحكم</span>
   </a>
   <a href="../admin/product-editor.html" data-admin-link="designs" class="">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-    <span data-i18n="admin.newDesign">New Design</span>
+    <span data-i18n="admin.newDesign">تصميم جديد</span>
   </a>
   <a href="../admin/settings.html" data-admin-link="settings" class="active">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3H9.8l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4.4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.07-.4.1-.8.1-1.2z"/></svg>
-    <span data-i18n="admin.settings">Settings</span>
+    <span data-i18n="admin.settings">الإعدادات</span>
   </a>
   <div class="side-foot">
     <p class="side-email" data-admin-email></p>
     <button type="button" class="btn btn-ghost-light side-signout" data-admin-signout>
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
-      <span data-i18n="admin.signOut">Sign Out</span>
+      <span data-i18n="admin.signOut">تسجيل الخروج</span>
     </button>
   </div>
 </aside>
@@ -98,8 +98,8 @@
   <section class="admin-main" aria-labelledby="settings-title">
     <header class="admin-head">
       <div>
-        <h1 id="settings-title" data-i18n="admin.settingsTitle">Settings</h1>
-        <p class="admin-sub" data-i18n="admin.settingsSub">These values power the WhatsApp button across the whole site. No secrets are stored here.</p>
+        <h1 id="settings-title" data-i18n="admin.settingsTitle">الإعدادات</h1>
+        <p class="admin-sub" data-i18n="admin.settingsSub">هذه القيم تغذي زر واتساب في الموقع كله. لا تُخزن أسرار هنا.</p>
       </div>
     </header>
 
@@ -107,57 +107,50 @@
 
     <!-- WhatsApp & public config -->
     <form id="settings-form" class="panel settings-panel" novalidate>
-      <h2 class="settings-section" data-i18n="admin.waLinkField">WhatsApp link or number</h2>
+      <h2 class="settings-section" data-i18n="admin.waLinkField">رابط أو رقم واتساب</h2>
       <div class="field">
-        <label for="s-wa" data-i18n="admin.waLinkField">WhatsApp link or number</label>
+        <label for="s-wa" data-i18n="admin.waLinkField">رابط أو رقم واتساب</label>
         <input id="s-wa" name="wa" type="text" inputmode="text" autocomplete="off" placeholder="201012452636 or https://wa.me/201012452636">
-        <p class="field-hint" data-i18n="admin.waHint">Either a full link (https://wa.me/2010…) or just the number in international format. Leave empty to hide every WhatsApp button and show a neutral note instead.</p>
-        <p class="field-hint field-hint-warn" id="wa-empty-note" data-i18n="admin.settingsEmptyHidden" hidden>Every WhatsApp button is hidden while this is empty.</p>
+        <p class="field-hint" data-i18n="admin.waHint">رابط كامل (https://wa.me/2010…) أو الرقم بصيغته الدولية فقط. اتركه فارغًا لإخفاء كل أزرار واتساب وعرض ملاحظة محايدة بدلًا منها.</p>
+        <p class="field-hint field-hint-warn" id="wa-empty-note" data-i18n="admin.settingsEmptyHidden" hidden>عندما يكون هذا الحقل فارغًا تُخفى كل أزرار واتساب في الموقع.</p>
       </div>
       <div class="field">
-        <label for="s-msg-en" data-i18n="admin.msgEn">Default inquiry message (English)</label>
+        <label for="s-msg-en" data-i18n="admin.msgEn">رسالة الاستفسار الافتراضية (بالإنجليزية)</label>
         <textarea id="s-msg-en" name="msg_en" rows="2" maxlength="300"></textarea>
       </div>
       <div class="field">
-        <label for="s-msg-ar" data-i18n="admin.msgAr">Default inquiry message (Arabic)</label>
+        <label for="s-msg-ar" data-i18n="admin.msgAr">رسالة الاستفسار الافتراضية (بالعربية)</label>
         <textarea id="s-msg-ar" name="msg_ar" rows="2" maxlength="300" dir="rtl"></textarea>
       </div>
       <div class="form-grid">
         <div class="field">
-          <label for="s-lang" data-i18n="admin.defaultLang">Default language</label>
-          <select id="s-lang" name="default_language">
-            <option value="en" data-i18n="admin.langEn">English</option>
-            <option value="ar" data-i18n="admin.langAr">العربية (Arabic)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="s-domain" data-i18n="admin.domainField">Website domain (optional)</label>
+          <label for="s-domain" data-i18n="admin.domainField">نطاق الموقع (اختياري)</label>
           <input id="s-domain" name="domain" type="text" inputmode="url" autocomplete="off" placeholder="linda-fashion.com">
         </div>
         <div class="field field-wide">
-          <label for="s-email" data-i18n="admin.contactEmailField">Public contact email (optional)</label>
+          <label for="s-email" data-i18n="admin.contactEmailField">البريد العام للتواصل (اختياري)</label>
           <input id="s-email" name="contact_email" type="email" autocomplete="off" placeholder="info@…">
         </div>
       </div>
       <div class="settings-actions">
-        <button type="submit" class="btn btn-plum" id="settings-save"><span data-i18n="admin.save">Save</span></button>
+        <button type="submit" class="btn btn-plum" id="settings-save"><span data-i18n="admin.save">حفظ</span></button>
       </div>
     </form>
 
     <!-- Two-step verification -->
     <section class="panel settings-panel" aria-labelledby="twofa-title">
-      <h2 class="settings-section" id="twofa-title" data-i18n="admin.twoFactor">Two-step verification</h2>
-      <p class="field-hint" data-i18n="admin.twoFactorSub">Required for the admin area. After your password you are asked for the 6-digit code from your authenticator app. You can add a second phone, but the last authenticator cannot be removed.</p>
+      <h2 class="settings-section" id="twofa-title" data-i18n="admin.twoFactor">التحقق بخطوتين</h2>
+      <p class="field-hint" data-i18n="admin.twoFactorSub">مطلوب لدخول لوحة التحكم. بعد كلمة المرور تُطلب الشفرة ذات الـ ٦ أرقام من تطبيق المصادقة. يمكنك إضافة هاتف ثانٍ، لكن لا يمكن حذف آخر تطبيق مصادقة.</p>
       <div id="twofa-status" class="twofa-status" aria-live="polite"></div>
       <div id="twofa-enroll-box" hidden>
         <div class="mfa-qr-wrap"><img id="twofa-qr" class="mfa-qr" alt="QR code for your authenticator app" width="200" height="200" hidden></div>
-        <p class="field-hint" data-i18n="admin.twoFactorSecret">If you cannot scan, type this secret into your authenticator app:</p>
+        <p class="field-hint" data-i18n="admin.twoFactorSecret">إن تعذر المسح، اكتب هذا السر في تطبيق المصادقة:</p>
         <code class="secret-box" id="twofa-secret"></code>
         <p class="field-hint secret-uri" id="twofa-uri"></p>
         <form id="twofa-verify-form" class="twofa-verify" novalidate>
-          <label for="twofa-code" data-i18n="admin.twoFactorCode">Enter the 6-digit code</label>
+          <label for="twofa-code" data-i18n="admin.twoFactorCode">أدخل الشفرة ذات الـ ٦ أرقام</label>
           <input id="twofa-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000" required>
-          <button type="submit" class="btn btn-plum" id="twofa-verify-btn"><span data-i18n="admin.twoFactorVerify">Verify &amp; turn on</span></button>
+          <button type="submit" class="btn btn-plum" id="twofa-verify-btn"><span data-i18n="admin.twoFactorVerify">تحقق وفعّل</span></button>
         </form>
       </div>
       <div class="settings-actions">
@@ -167,21 +160,21 @@
 
     <!-- Password -->
     <section class="panel settings-panel" aria-labelledby="pw-title">
-      <h2 class="settings-section" id="pw-title" data-i18n="admin.newPassword">New password</h2>
+      <h2 class="settings-section" id="pw-title" data-i18n="admin.newPassword">كلمة مرور جديدة</h2>
       <form id="password-form" novalidate>
         <div class="form-grid">
           <div class="field">
-            <label for="p-new" data-i18n="admin.newPassword">New password</label>
+            <label for="p-new" data-i18n="admin.newPassword">كلمة مرور جديدة</label>
             <input id="p-new" type="password" autocomplete="new-password" minlength="8" required>
           </div>
           <div class="field">
-            <label for="p-confirm" data-i18n="admin.confirmPassword">Confirm new password</label>
+            <label for="p-confirm" data-i18n="admin.confirmPassword">تأكيد كلمة المرور الجديدة</label>
             <input id="p-confirm" type="password" autocomplete="new-password" minlength="8" required>
           </div>
         </div>
         <p class="form-msg" id="password-msg" hidden role="alert"></p>
         <div class="settings-actions">
-          <button type="submit" class="btn btn-outline" id="password-save"><span data-i18n="admin.save">Save</span></button>
+          <button type="submit" class="btn btn-outline" id="password-save"><span data-i18n="admin.save">حفظ</span></button>
         </div>
       </form>
     </section>
@@ -198,47 +191,47 @@
         <img class="footer-logo" src="../assets/img/logo-horizontal-dark.png" alt="LINDA FASHION — Gulf Abayas" width="559" height="152">
       </a>
       <p class="footer-slogan">
-        <span data-i18n="footer.slogan2">More Than Fashion, It's a Lifestyle.</span>
+        <span data-i18n="footer.slogan2">أكثر من أزياء، إنه أسلوب حياة.</span>
       </p>
-      <p class="footer-fact" data-i18n="footer.fact">Egyptian manufacturer of modest Gulf-style abayas.</p>
+      <p class="footer-fact" data-i18n="footer.fact">مصنع مصري للعبايات الخليجية المحتشمة.</p>
     </div>
 
     <nav class="footer-col" aria-label="Explore">
-      <h2 class="footer-title" data-i18n="footer.explore">Explore</h2>
+      <h2 class="footer-title" data-i18n="footer.explore">استكشف</h2>
       <ul>
-        <li><a href="../index.html" data-i18n="nav.home">Home</a></li>
-        <li><a href="../collections.html" data-i18n="nav.collections">Collections</a></li>
-        <li><a href="../designs.html" data-i18n="nav.designs">All Designs</a></li>
-        <li><a href="../wholesale.html" data-i18n="nav.wholesale">Wholesale</a></li>
-        <li><a href="../about.html" data-i18n="nav.about">About Us</a></li>
-        <li><a href="../contact.html" data-i18n="nav.contact">Contact</a></li>
+        <li><a href="../index.html" data-i18n="nav.home">الرئيسية</a></li>
+        <li><a href="../collections.html" data-i18n="nav.collections">المجموعات</a></li>
+        <li><a href="../designs.html" data-i18n="nav.designs">جميع التصاميم</a></li>
+        <li><a href="../wholesale.html" data-i18n="nav.wholesale">الجملة</a></li>
+        <li><a href="../about.html" data-i18n="nav.about">من نحن</a></li>
+        <li><a href="../contact.html" data-i18n="nav.contact">تواصل معنا</a></li>
       </ul>
     </nav>
 
     <div class="footer-col">
-      <h2 class="footer-title" data-i18n="footer.contactTitle">Contact</h2>
+      <h2 class="footer-title" data-i18n="footer.contactTitle">تواصل معنا</h2>
       <a data-wa-hide class="footer-wa" href="https://wa.me/201012452636" target="_blank" rel="noopener">
         <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.9-.23.272-.53.43-.832.43a.89.89 0 0 1-.633-.311c-.453-.468-1.9-1.949-2.9-3.033-.567-.615-1.06-1.578-.6-2.53.263-.545 1.017-1.177 1.39-1.645.219-.274.28-.67.168-1.035-.373-1.266-1.037-2.596-2.087-3.274a1.18 1.18 0 0 0-.98-.173 1.95 1.95 0 0 0-.926.586c-.68.797-1.05 1.927-.868 3.02.135.82.556 1.975 2.49 4.153 1.486 1.675 3.337 3.087 5.6 4.147a7.2 7.2 0 0 0 2.63.805c1.196.109 2.408-.452 3.19-1.42a2.13 2.13 0 0 0 .266-1.294c-.302-.605-.92-1.512-1.137-1.898-.263-.464-.75-.437-1.132-.437M16.02 3C9.4 3 4 8.4 4 15.02c0 2.393.716 4.642 1.97 6.54L4.2 27.1a1 1 0 0 0 1.22 1.24l5.75-1.7a11.94 11.94 0 0 0 4.85 1.03C22.14 27.67 28 22.27 28 15.65S22.64 3 16.02 3m0 21.9c-1.6 0-3.14-.4-4.5-1.17l-.32-.19-3.32.98.99-3.24-.21-.34a10.13 10.13 0 0 1-1.6-5.38c0-5.59 4.55-10.14 10.16-10.14S26.2 10.02 26.2 15.6 21.63 24.9 16.02 24.9"/></svg>
-        <span><strong dir="ltr">+20 101 245 2636</strong><small data-i18n="footer.waNote">Wholesale inquiries</small></span>
+        <span><strong dir="ltr">+20 101 245 2636</strong><small data-i18n="footer.waNote">استفسارات الجملة</small></span>
       </a>
-      <p class="footer-note" data-i18n="footer.note">Wholesale inquiries are answered on WhatsApp.</p>
+      <p class="footer-note" data-i18n="footer.note">نرد على استفسارات الجملة عبر واتساب.</p>
     </div>
   </div>
 
   <div class="footer-bottom">
     <div class="container footer-bottom-inner">
-      <p>© <span class="js-year">2026</span> LINDA FASHION — GULF ABAYAS. <span data-i18n="footer.rights">All rights reserved.</span></p>
-      <p class="footer-mini"><span data-i18n="footer.currency">Prices in EGP</span><span aria-hidden="true"> · </span><span data-i18n="footer.langs">Arabic &amp; English</span><span aria-hidden="true"> · </span><a href="../admin/index.html" data-i18n="footer.admin">Factory Admin</a></p>
+      <p>© <span class="js-year">2026</span> LINDA FASHION — GULF ABAYAS. <span data-i18n="footer.rights">جميع الحقوق محفوظة.</span></p>
+      <p class="footer-mini"><span data-i18n="footer.currency">الأسعار بالجنيه المصري</span><span aria-hidden="true"> · </span><span data-i18n="footer.langs">العربية والإنجليزية</span><span aria-hidden="true"> · </span><a href="../admin/index.html" data-i18n="footer.admin">إدارة المصنع</a></p>
     </div>
   </div>
 </footer>
 
 
-<script src="../assets/js/i18n.js?v=844e6af470"></script>
-<script src="../assets/js/catalog.js?v=773e7a0b9c"></script>
+<script src="../assets/js/i18n.js?v=6f73c0bb57"></script>
+<script src="../assets/js/catalog.js?v=75272e17d8"></script>
 <script src="../assets/js/supabase-client.js?v=98c3611143"></script>
 <script src="../assets/js/admin-common.js?v=9d59d59f2b"></script>
-<script src="../assets/js/admin-settings.js?v=83f17acf9d"></script>
+<script src="../assets/js/admin-settings.js?v=0583e050aa"></script>
 <script src="../assets/js/main.js?v=1c76ca169a"></script>
 </body>
 </html>
