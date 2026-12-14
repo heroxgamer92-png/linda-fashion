@@ -249,6 +249,9 @@
     return (lang === 'ar' ? (c.nameAr || c.nameEn) : (c.nameEn || c.nameAr)) || '';
   }
   var carouselScopes = [];
+  /* Renderers that run again when live data replaces the snapshot ('lf:catalog-refresh') */
+  var refreshers = [];
+  function onRefresh(fn) { refreshers.push(fn); }
 
   /* WhatsApp visibility — driven by editable settings (hidden when empty) */
   function applyWaVisibility() {
@@ -515,7 +518,10 @@
       applySeason(seasonCtaBtn.getAttribute('data-target') || 'all');
     });
 
+    var homeSection = config.featuredOnly ? grid.closest('section') : null;
     function showError() {
+      /* Home has no error block: hide the featured section rather than show an empty one */
+      if (homeSection) homeSection.hidden = true;
       if (skeletonEl) skeletonEl.hidden = true;
       if (errorEl) errorEl.hidden = false;
       if (seasonEmptyEl) seasonEmptyEl.hidden = true;
@@ -568,6 +574,7 @@
         : list.length;
       var seasonOnlyEmpty = config.seasonBar && currentSeason !== 'all' && withoutSeason > 0 && list.length === 0;
 
+      if (homeSection) homeSection.hidden = false;
       grid.innerHTML = list.map(productCardHTML).join('');
       initCardGalleries(grid);
       if (countEl) countEl.textContent = seasonOnlyEmpty ? '' : (window.lfT('catalog.count') + ': ' + list.length);
@@ -612,6 +619,7 @@
       el.addEventListener('change', render);
     });
     document.addEventListener('lf:langchange', render);
+    onRefresh(function (changed) { if (changed) render(); });
     /* Sync buttons with the season from the URL before first paint. */
     if (config.seasonBar) {
       seasonButtons.forEach(function (btn) {
@@ -663,13 +671,15 @@
           '<span class="collection-count">' + escapeAttr(window.LF.designCount(g.list.length)) + '</span></span></a>';
       }).join('');
       var hasAny = items.length > 0;
-      if (emptyEl) emptyEl.hidden = hasAny;
+      /* "No collections" only when the catalogue really loaded and is empty — never when it failed */
+      if (emptyEl) emptyEl.hidden = hasAny || window.LINDA_CATALOG_OK !== true;
       grid.hidden = !hasAny;
       /* On Home the season cards already show the seasons: keep this teaser for named collections only */
       var teaser = grid.closest('[data-home-collections]');
       if (teaser) teaser.hidden = hasAny && !named;
     }
     document.addEventListener('lf:langchange', render);
+    onRefresh(function (changed) { if (changed) render(); });
     render();
   }
 
@@ -677,9 +687,9 @@
   function initSeasonCards() {
     var grid = $('.season-grid');
     if (!grid) return;
-    var items = window.LF.published();
     var cards = $$('.season-card[data-season]', grid);
     function render() {
+      var items = window.LF.published();
       var shown = 0;
       cards.forEach(function (card) {
         var list = items.filter(function (p) { return window.LF.seasonOf(p) === card.getAttribute('data-season'); });
@@ -690,7 +700,9 @@
         if (count) { count.hidden = !list.length; count.textContent = list.length ? window.LF.designCount(list.length) : ''; }
         var media = card.querySelector('.season-media');
         var srcs = window.LF.coverImages(list, 3);
-        if (media && !media.childElementCount && srcs.length) {
+        var key = srcs.join('|');
+        if (media && media.getAttribute('data-srcs') !== key) {
+          media.setAttribute('data-srcs', key);
           media.innerHTML = srcs.map(function (s) {
             return '<img src="' + escapeAttr(s) + '" alt="" loading="lazy" decoding="async">';
           }).join('');
@@ -700,6 +712,7 @@
       grid.classList.toggle('is-single', shown === 1);
     }
     document.addEventListener('lf:langchange', render);
+    onRefresh(function (changed) { if (changed) render(); });
     render();
   }
 
@@ -710,7 +723,10 @@
     var params = new URLSearchParams(window.location.search);
     var id = params.get('id') || params.get('slug'); /* ?slug= kept for links from older sitemaps */
     var LF = window.LF, t = window.lfT;
-    var product = (window.LINDA_CATALOG || []).find(function (p) { return (p.id === id || p.uuid === id) && (p.status === 'published' || window.LF_PREVIEW); });
+    function findProduct() {
+      return (window.LINDA_CATALOG || []).find(function (p) { return (p.id === id || p.uuid === id) && (p.status === 'published' || window.LF_PREVIEW); });
+    }
+    var product = findProduct();
     var notFound = $('#product-notfound');
     var tpl = $('#product-template');
 
@@ -921,14 +937,42 @@
       });
     }
 
-    if (id && !product && notFound) {
-      notFound.hidden = false;
-      if (tpl) tpl.hidden = true;
-      root.hidden = true;
-      return;
+    var errorBox = $('#product-error');
+    var retry = $('#product-retry');
+    if (retry) retry.addEventListener('click', function () { window.location.reload(); });
+    /* "not found" only when the catalogue really loaded; when it failed, say so honestly */
+    function showNotFound(on) {
+      if (!notFound) return;
+      var failed = on && window.LINDA_CATALOG_OK !== true && !!errorBox;
+      notFound.hidden = !on || failed;
+      if (errorBox) errorBox.hidden = !failed;
+      if (tpl) tpl.hidden = on;
+      root.hidden = on;
     }
+    /* Live data replaced the snapshot: refill only if this design changed
+       (or appeared / was unpublished). WhatsApp settings may have changed too. */
+    onRefresh(function (changed) {
+      if (changed) {
+        var next = findProduct();
+        if (next && (!product || JSON.stringify(next) !== JSON.stringify(product))) {
+          product = next;
+          colors = product.colors || [];
+          if (!colors.some(function (c) { return c.id === state.color; })) state.color = colors[0] ? colors[0].id : 'original';
+          showNotFound(false);
+          fill();
+          applyTabVisibility();
+          showSlot(state.slot);
+        } else if (!next && product && id) {
+          product = null;
+          showNotFound(true);
+        }
+      }
+      if (product) refreshInquiry();
+    });
 
-    if (product) {
+    if (id && !product && notFound) { showNotFound(true); return; }
+
+    function fill() {
       $('#pd-name').textContent = LF.name(product);
       $('#pd-code').textContent = product.designCode || t('product.dash');
       var codeDd = $('#pd-code-dd'); if (codeDd) codeDd.textContent = product.designCode || t('product.dash');
@@ -946,7 +990,7 @@
       // no price at all: the price rows stay hidden (no explanatory note on the public page)
       var availEl = $('#pd-availability'); if (availEl) availEl.textContent = product.available ? t('catalog.available') : t('catalog.unavailable');
       var desc = $('#pd-desc'); if (desc) desc.textContent = LF.desc(product);
-      var wFlag = $('#pd-wholesale-only'); if (wFlag && product.wholesaleOnly) wFlag.hidden = false;
+      var wFlag = $('#pd-wholesale-only'); if (wFlag) wFlag.hidden = !product.wholesaleOnly;
       var block = $('#pd-colors-block');
       if (block && colors.length) {
         block.hidden = false;
@@ -956,6 +1000,7 @@
       }
       var offer = product.offer;
       var offerBox = $('#pd-offer');
+      if (offerBox) offerBox.hidden = !offer;
       if (offerBox && offer) {
         offerBox.hidden = false;
         var setText = function (sel, val) { var el = $(sel); if (el) el.textContent = val; };
@@ -966,7 +1011,12 @@
       }
       var banner = $('#template-banner'); if (banner) banner.hidden = true;
       refreshInquiry();
+    }
+    if (product) {
+      fill();
     } else {
+      /* no ?id at all: the bare template, labelled as such */
+      var tplBanner = $('#template-banner'); if (tplBanner && !id) tplBanner.hidden = false;
       var inquiryBtnTpl = $('#pd-inquiry');
       if (inquiryBtnTpl) {
         var href = window.LF.waLink ? window.LF.waLink(window.LF.inquiryMessage(null)) : null;
@@ -1038,14 +1088,17 @@
   }
   document.addEventListener('lf:catalog', bootDataPages);
   if (window.LF_CATALOG_READY) bootDataPages();
-  /* Never leave the skeleton spinning forever — but do NOT boot with an empty
-     catalogue: show the calm error state, and still render normally when the
-     store settles later (live data or the snapshot can take up to ~8 s). */
-  window.setTimeout(function () {
-    if (dataBooted) return;
-    var sk = $('#designs-skeleton'); if (sk) sk.hidden = true;
-    var er = $('#designs-error'); if (er) er.hidden = false;
-  }, 6000);
+  /* The store decides when the catalogue has failed (both the snapshot and the
+     live database). No separate clock here: it used to show the error while
+     data was still on its way. Later live data re-renders in place. */
+  document.addEventListener('lf:catalog-refresh', function (e) {
+    var changed = !!(e.detail && e.detail.changed);
+    if (!dataBooted) return;
+    applyWaVisibility();
+    refreshers.forEach(function (fn) {
+      try { fn(changed); } catch (err) { if (window.console) console.error('Refresh failed:', err); }
+    });
+  });
   /* Hard stop: if the store never reports (script blocked), boot with what exists. */
   window.setTimeout(function () {
     if (!dataBooted) {
