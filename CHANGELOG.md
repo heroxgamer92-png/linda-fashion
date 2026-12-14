@@ -173,3 +173,23 @@ Polish (from the approved report):
 - Tests (Playwright, Supabase blocked → snapshot path): card 16/16, gallery 24/24, sticky bar 18/18, Arabic
   line-height audit 0 tight headings (9 pages × 390/1000), 96-load smoke: no errors/overflow/CSP violations
   (only the 8 known hidden-QR flags). **Not run:** live DB (host not allowed in this session), real phone, Lighthouse.
+
+## 2026-12-14 — Development plan v1.0: Phase 0 + Phase 4A
+Owner sent `docs/Linda_Fashion_Development_Plan_v1.0_2026-12-14.pdf` (`e898c29`) with decisions D-01…D-10
+(`docs/owner-decisions-2026-12-14.md`). Owner asked for Phase 0 and Phase 4A only.
+Phase 0 (`230a148`):
+- Test suite with Node's built-in runner (no packages for the site): `tests/unit` (prices, Arabic counts, bundle,
+  pending/private slots, inquiry text) and `tests/e2e` (catalogue scenarios with Supabase mocked as healthy /
+  failing / hanging / newer, smoke 10 routes × AR/EN × 5 widths, WhatsApp links). Node, not Python: it is what
+  this session and CI have. CI: `.github/workflows/ci.yml` (installs Playwright only inside CI).
+- Baseline `docs/baseline-2026-12/`: 16/24 pass, the 8 failures were the plan's C1–C4; lab LCP/CLS; 30 screenshots.
+- Tags `phase-9` (`80d9a0c`) and `pre-redesign-2026-12` (`230a148`) created locally; the session's proxy refuses
+  tag pushes → owner creates them on GitHub.
+Phase 4A:
+- `cf8f962` Snapshot and live DB in parallel, first valid answer shown, `data-catalog` state, failed only when both fail.
+- `c94275f` No 6 s error clock; in-place refresh when live data arrives; honest error on the design page.
+- `23cece9` Default HTML states honest (empty blocks hidden, name skeleton, noscript WhatsApp line); design page
+  CLS 0.636 → 0.014 (photo frame reserved).
+- `9036e60` Test for the design-page failure state.
+- Results: unit 7/7, browser 25/25 (Supabase mocked; live DB not reachable from this session). Lab: cards on a
+  hanging DB at ~5.7 s instead of ~13.7 s. LCP unchanged (photo weight — later phases).

@@ -3,6 +3,13 @@
 _Agent-maintained continuity file. Update before ending every turn. Read this first after any context loss or new session._
 
 ## Last updated
+- 2026-12-14 (later) — Owner's **Development Plan v1.0** adopted (`docs/Linda_Fashion_Development_Plan_v1.0_2026-12-14.pdf`,
+  decisions in `docs/owner-decisions-2026-12-14.md`). **Phase 0 and Phase 4A done**; owner said: stop after 4A, no
+  further phase without approval. Tests: `tests/` (see `tests/README.md`), CI in `.github/workflows/ci.yml`,
+  baseline + after-4A numbers in `docs/baseline-2026-12/`. PR branch → `main` opened for D-01 (not merged).
+  Waiting on the owner: tags on GitHub, CSV export of the 5 tables, photo masters location + manifest check,
+  Pages source / Supabase status / Site URL. D-02 and D-06 need live DB edits (backup + approval first).
+  D-09 (Arabic default, Western digits) not implemented yet — Phase 1.
 - 2026-12-14 — Owner review fixes + approved inspiration report (`docs/inspiration-report.md`) + polish/motion
   done (25 commits since `4b89066`, see CHANGELOG). Still **no live DB write**. Open for the owner: confirm the
   minimum-order wording (D7) and clear `minimum_order_note_*` in the admin if it is wrong; test on a real phone.

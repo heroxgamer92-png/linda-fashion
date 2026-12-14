@@ -46,3 +46,19 @@ Targets from the plan: LCP ≤ 2.5 s, CLS ≤ 0.1, first view ≤ 600 KB — non
 
 ## Screenshots
 `screenshots/` — home, designs, design 2002 × AR/EN × 360/390/430/768/1440 (DB unreachable, snapshot path, JPEG).
+
+## After Phase 4A (same day, same lab profile) — `after-4a-*.json/txt`
+Browser tests: **25/25 pass** (the 24 above + "design page, both sources fail → honest error, never 'not found'").
+
+| Page | DB | LCP ms | CLS | Cards visible ms | Transfer KB |
+|---|---|---|---|---|---|
+| Home | abort | 4600 | 0.082 | 5659 | 937 |
+| Home | hang | 4604 | 0.082 | 5684 (was 13711) | 2052 |
+| Designs | abort | 5432 | 0 | 5637 | 1014 |
+| Designs | hang | 5444 | 0 | 5653 (was 13646) | 2954 |
+| Design 2002 | abort | 7532 | 0.014 (was 0.636) | – | 1202 |
+| Design 2002 | hang | 7616 | 0.014 (was 0.636) | – | 1202 |
+
+A hanging database no longer delays anything. Transfer is higher on the "hang" rows only because the photos now
+finish loading inside the 10 s window (before, they never started). LCP is unchanged: it is set by photo and font
+weight, which Phases 2–4 address (responsive images). Targets still not met: LCP ≤ 2.5 s, first view ≤ 600 KB.
