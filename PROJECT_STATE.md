@@ -3,6 +3,10 @@
 _Agent-maintained continuity file. Update before ending every turn. Read this first after any context loss or new session._
 
 ## Last updated
+- 2026-12-14 (Phase 2) — Admin preview fix + official WhatsApp icon in PR #2. Phase 2 visual system done:
+  tokens + components + `dist/styleguide.html` (notes `docs/phase2/visual-system.md`). Live pages changed only
+  by the global fixes (Arabic tracking 0, focus ring, 44 px buttons). **Stopped for owner review of the style guide.**
+  Open owner questions: plum primary buttons (Phase 2), DB descriptions / minimum note (D-06, unanswered).
 - 2026-12-14 (Phase 1) — PR #1 merged; GitHub Pages now serves `main` (owner). D-09 implemented (Arabic default,
   Western digits, Arabic baked into HTML). Phase 1 documents in `docs/phase1/` — **waiting for owner approval
   before Phase 2.** Next owner question: design descriptions / minimum note in the DB (D-06), see ux-architecture §7.
