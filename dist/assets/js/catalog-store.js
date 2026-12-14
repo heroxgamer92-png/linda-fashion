@@ -14,7 +14,7 @@
 
   var ROOT = window.LF_ROOT || '';
   var READY = false;
-  var PUBLIC_TIMEOUT_MS = 8000; /* public pages: give up on the live DB and use the snapshot */
+  var LIVE_TIMEOUT_MS = 4500; /* public pages: the snapshot is already on screen; stop waiting for the live DB */
   window.LF_CATALOG_READY = false;
 
   /* site-relative asset path -> absolute for the current page depth */
@@ -172,89 +172,124 @@
   }
 
   /* Static snapshot (tools/export_snapshot.py): published catalogue + public
-     settings. Fetched at most once, only when the live database fails. */
+     settings. Fetched once per page, in parallel with the live database. */
   var snapshotPromise = null;
   function loadSnapshot() {
     if (!snapshotPromise) {
       snapshotPromise = fetch(ROOT + 'catalog-snapshot.json', { cache: 'no-cache' })
         .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { return j && Array.isArray(j.products) ? j : null; })
         .catch(function () { return null; });
     }
     return snapshotPromise;
   }
+  function snapshotSettingRows(snap) {
+    if (!snap || !snap.settings || typeof snap.settings !== 'object') return null;
+    return Object.keys(snap.settings).map(function (k) { return { key: k, value: snap.settings[k] }; });
+  }
+  function buildSettingRows() {
+    var n = ((window.LF && window.LF.WHATSAPP_NUMBER) || '').replace(/\D+/g, '');
+    return n ? [{ key: 'whatsapp_number', value: n }] : [];
+  }
 
-  /* WhatsApp must keep working when the database is unreachable — that is
-     exactly when the showroom runs from the snapshot. Order of sources:
-       1. live site_settings (an EMPTY number there means the owner chose to hide WhatsApp)
-       2. settings saved in the snapshot
-       3. the build-time number in catalog.js (window.LF.WHATSAPP_NUMBER)
-     Only source 1 or 2 can switch WhatsApp off. */
+  /* Owner preview only (always live). WhatsApp must keep working when the
+     database is unreachable: live settings → snapshot settings → build-time number. */
   async function fetchSettings() {
     try {
-      var rows = await window.LINDA_SB.rest('site_settings', 'select=key,value&order=key.asc', { timeout: PUBLIC_TIMEOUT_MS });
-      return applySettings(rows);
+      return applySettings(await window.LINDA_SB.rest('site_settings', 'select=key,value&order=key.asc', { timeout: LIVE_TIMEOUT_MS }));
     } catch (e) {
       if (window.console) console.warn('Settings fetch failed — using snapshot/build-time WhatsApp:', e);
     }
-    var snap = await loadSnapshot();
-    if (snap && snap.settings && typeof snap.settings === 'object') {
-      return applySettings(Object.keys(snap.settings).map(function (k) { return { key: k, value: snap.settings[k] }; }));
-    }
-    var buildNumber = ((window.LF && window.LF.WHATSAPP_NUMBER) || '').replace(/\D+/g, '');
-    return applySettings(buildNumber ? [{ key: 'whatsapp_number', value: buildNumber }] : []);
+    return applySettings(snapshotSettingRows(await loadSnapshot()) || buildSettingRows());
   }
 
+  function setState(s) {
+    try { document.documentElement.setAttribute('data-catalog', s); } catch (e) { /* no DOM */ }
+  }
+  function emit(name, detail) {
+    var ev;
+    try { ev = new CustomEvent(name, { detail: detail || {} }); } catch (e) {
+      ev = document.createEvent('CustomEvent');
+      ev.initCustomEvent(name, true, true, detail || {});
+    }
+    document.dispatchEvent(ev);
+  }
   function fireCatalog() {
     READY = true;
     window.LF_CATALOG_READY = true;
-    try { document.dispatchEvent(new CustomEvent('lf:catalog')); } catch (e) {
-      var ev = document.createEvent('Event');
-      ev.initEvent('lf:catalog', true, true);
-      document.dispatchEvent(ev);
-    }
+    emit('lf:catalog');
   }
 
-  /* Public pages: published products only; pending/drafts never resolved */
+  /* Public pages — snapshot-first (plan CS-02):
+     the snapshot and the live database are asked at the same time; the first
+     valid answer is shown. Live data that arrives later replaces the snapshot
+     quietly ('lf:catalog-refresh', detail.changed). The snapshot never
+     overwrites live data. "failed" only when BOTH sources fail.
+     Live settings always win (an empty number there hides WhatsApp). */
   async function loadPublic() {
-    /* settings and catalogue load in parallel; a slow or paused database
-       falls back to the snapshot after PUBLIC_TIMEOUT_MS instead of 15 s each */
-    var settingsDone = fetchSettings();
-    try {
-      var rows = await window.LINDA_SB.rest('products',
-        'select=*,product_variants(*,variant_images(*))&status=eq.published&order=sort_order.asc',
-        { timeout: PUBLIC_TIMEOUT_MS });
-      window.LINDA_CATALOG = shapeCatalog(rows, { includePending: false });
+    setState('loading');
+    var shown = null; /* null | 'snapshot' | 'live' */
+    var shownKey = '';
+    var liveSettings = false;
+
+    function publish(models, source) {
+      window.LINDA_CATALOG = models;
       window.LINDA_CATALOG_OK = true;
-    } catch (e) {
-      if (window.console) console.error('Catalog fetch failed — trying static snapshot:', e);
-      /* Pause-resilience fallback (Phase 6): if the database is unavailable,
-         fall back to the static published-catalogue snapshot so the showroom
-         never blanks. Snapshot contains ONLY published products + approved
-         images (generated by tools/export_snapshot.py). */
-      try {
-        var snap = await loadSnapshot();
-        if (snap) {
-          var snapRows = snap.products || [];
-          window.LINDA_CATALOG = shapeCatalog(snapRows, { includePending: false });
-          window.LINDA_CATALOG_OK = true;
-          window.LINDA_CATALOG_SNAPSHOT = true;
-          if (window.console) console.warn('Showing static catalogue snapshot (DB unavailable).');
-        } else {
-          window.LINDA_CATALOG = [];
-          window.LINDA_CATALOG_OK = false;
-        }
-      } catch (e2) {
-        if (window.console) console.error('Snapshot fallback failed:', e2);
-        window.LINDA_CATALOG = [];
-        window.LINDA_CATALOG_OK = false;
-      }
+      window.LINDA_CATALOG_SNAPSHOT = source === 'snapshot';
+      shown = source;
+      shownKey = JSON.stringify(models);
+      setState(source);
+      fireCatalog();
     }
-    await settingsDone;
+
+    var settingsP = window.LINDA_SB.rest('site_settings', 'select=key,value&order=key.asc', { timeout: LIVE_TIMEOUT_MS })
+      .then(function (rows) {
+        liveSettings = true;
+        applySettings(rows);
+        if (shown) emit('lf:catalog-refresh', { changed: false, source: shown });
+      })
+      .catch(function (e) { if (window.console) console.warn('Live settings unavailable:', e); });
+
+    var liveP = window.LINDA_SB.rest('products',
+      'select=*,product_variants(*,variant_images(*))&status=eq.published&order=sort_order.asc',
+      { timeout: LIVE_TIMEOUT_MS })
+      .then(function (rows) { return shapeCatalog(rows, { includePending: false }); })
+      .catch(function (e) { if (window.console) console.warn('Live catalogue unavailable:', e); return null; });
+
+    var snapP = loadSnapshot().then(function (snap) {
+      if (snap && !shown) {
+        if (!liveSettings) applySettings(snapshotSettingRows(snap) || buildSettingRows());
+        publish(shapeCatalog(snap.products, { includePending: false }), 'snapshot');
+      }
+      return snap;
+    });
+
+    var live = await liveP;
+    if (live) {
+      await settingsP; /* settle WhatsApp before the first live render (bounded by the timeout) */
+      if (!liveSettings && !shown) applySettings(snapshotSettingRows(await snapP) || buildSettingRows());
+      if (!shown) { publish(live, 'live'); return; }
+      var changed = JSON.stringify(live) !== shownKey;
+      window.LINDA_CATALOG = live;
+      window.LINDA_CATALOG_SNAPSHOT = false;
+      shown = 'live';
+      shownKey = JSON.stringify(live);
+      setState('live');
+      emit('lf:catalog-refresh', { changed: changed, source: 'live' });
+      return;
+    }
+    var snap = await snapP;
+    if (shown) return; /* snapshot is on screen; live failed — nothing more to do */
+    await settingsP;
+    if (!liveSettings) applySettings(snapshotSettingRows(snap) || buildSettingRows());
+    window.LINDA_CATALOG = [];
+    window.LINDA_CATALOG_OK = false;
+    setState('failed');
     fireCatalog();
   }
 
   /* Owner preview: requires admin session; drafts + pending images included.
-     Accepts a slug (preferred) or a product uuid. */
+     Accepts a slug (preferred) or a product uuid. Live only — never the snapshot. */
   async function loadPreview(slug) {
     await fetchSettings();
     var q = String(slug || '');
