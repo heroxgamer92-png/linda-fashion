@@ -38,6 +38,7 @@ PAGES_META = {
     "admin-dashboard.html": ("admin/dashboard.html", "Admin Dashboard | LINDA FASHION", "Restricted factory dashboard.", "", "dashboard"),
     "admin-product-editor.html": ("admin/product-editor.html", "Design Editor — Factory Admin | LINDA FASHION", "Restricted factory design editor.", "", "designs"),
     "admin-settings.html":  ("admin/settings.html",  "Settings — Factory Admin | LINDA FASHION", "Restricted factory settings.", "", "settings"),
+    "styleguide.html":      ("styleguide.html",       "Style guide | LINDA FASHION", "Internal style guide (not indexed).", "", ""),
     "update-password.html": ("update-password.html", "Set New Password | LINDA FASHION", "Set a new password for the factory admin account.", "", ""),
 }
 
@@ -232,7 +233,7 @@ def main() -> int:
                      .replace("{{TITLE}}", title)
                      .replace("{{DESC}}", desc)
                      .replace("{{ROOT}}", root_prefix)
-                     .replace("{{ROBOTS}}", '<meta name="robots" content="noindex,nofollow">' if is_admin else '<meta name="robots" content="index,follow">')
+                     .replace("{{ROBOTS}}", '<meta name="robots" content="noindex,nofollow">' if (is_admin or out_rel == "styleguide.html") else '<meta name="robots" content="index,follow">')
                      .replace("{{CANONICAL}}", canonical_tag)
                      .replace("{{ORG_JSONLD}}", org_jsonld))
         content = content.replace("{{ROOT}}", root_prefix)
