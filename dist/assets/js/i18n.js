@@ -105,7 +105,7 @@
 
       'designs.kicker': 'Gallery',
       'designs.title': 'All Designs',
-      'designs.lead': 'The published catalog, organized by season — photographed and approved by the factory before appearing here.',
+      'designs.lead': 'The factory\'s published designs, by season.',
 
       'product.breadcrumbDesigns': 'All Designs',
       'product.breadcrumbCurrent': 'Design Details',
@@ -555,7 +555,7 @@
 
       'designs.kicker': 'المعرض',
       'designs.title': 'جميع التصاميم',
-      'designs.lead': 'الكتالوج المنشور مُنظَّم حسب الموسم — كل تصميم يُصوَّر ويُعتمد من المصنع قبل ظهوره هنا.',
+      'designs.lead': 'تصاميم المصنع المنشورة، حسب الموسم.',
 
       'product.breadcrumbDesigns': 'جميع التصاميم',
       'product.breadcrumbCurrent': 'تفاصيل التصميم',

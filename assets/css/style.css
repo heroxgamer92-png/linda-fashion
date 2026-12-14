@@ -368,7 +368,7 @@ html[lang="ar"] .slot-label { letter-spacing: .02em; }
 }
 .catalog-count { font-size: .78rem; color: var(--gray); margin-inline-start: auto; padding-inline: .5rem; }
 
-.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.4rem; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: clamp(1.2rem, 2.5vw, 2rem); }
 /* Home: a few featured designs sit centred at a generous size instead of hugging the left edge */
 #featured-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); justify-content: center; gap: clamp(1.2rem, 2.5vw, 2rem); }
 .product-card {

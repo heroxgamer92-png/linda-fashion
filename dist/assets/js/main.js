@@ -529,6 +529,13 @@
       if (!window.LF || !Array.isArray(window.LINDA_CATALOG) || window.LINDA_CATALOG_OK !== true) throw new Error('catalog data failed to load');
       var items = window.LF.published();
       if (config.featuredOnly) items = items.filter(function (p) { return p.featured; }).slice(0, 4);
+      /* a season with no published designs gets no filter button (unless a link asked for it) */
+      seasonButtons.forEach(function (btn) {
+        var s = btn.getAttribute('data-season');
+        if (s === 'all') return;
+        btn.hidden = items.length > 0 && !btn.classList.contains('is-active') &&
+          !items.some(function (p) { return window.LF.seasonOf(p) === s; });
+      });
       // Populate the collection filter from real data only
       if (collection) {
         var seen = {}, current = collection.value;
