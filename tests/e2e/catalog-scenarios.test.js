@@ -99,3 +99,16 @@ test('no JavaScript: nothing claims the catalogue is empty; WhatsApp is reachabl
     assert.ok(wa > 0, route + ': no visible WhatsApp link without JS');
   }
 });
+
+test('design page: database AND snapshot fail — honest error with Try again, never "not found"', async () => {
+  const o = await openPage('product.html?id=model-2002', { db: 'abort', snapshot: '404' });
+  await o.page.waitForFunction(() => document.documentElement.getAttribute('data-catalog') === 'failed', null, { timeout: 15000 });
+  const r = await o.page.evaluate(() => ({
+    notFound: !document.getElementById('product-notfound').hidden,
+    error: !document.getElementById('product-error').hidden,
+    retry: !!document.getElementById('product-retry')
+  }));
+  await o.close();
+  assert.deepEqual(r, { notFound: false, error: true, retry: true });
+});
+
