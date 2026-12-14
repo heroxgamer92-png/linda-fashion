@@ -721,7 +721,8 @@
     var root = $('#product-root');
     if (!root) return;
     var params = new URLSearchParams(window.location.search);
-    var id = params.get('id') || params.get('slug'); /* ?slug= kept for links from older sitemaps */
+    /* ?slug= kept for links from older sitemaps; the owner preview links with ?preview=<slug> */
+    var id = params.get('id') || params.get('slug') || (window.LF_PREVIEW ? params.get('preview') : null);
     var LF = window.LF, t = window.lfT;
     function findProduct() {
       return (window.LINDA_CATALOG || []).find(function (p) { return (p.id === id || p.uuid === id) && (p.status === 'published' || window.LF_PREVIEW); });
@@ -898,7 +899,10 @@
       refreshInquiry();
       if (push) {
         try {
-          var url = window.location.pathname + '?id=' + encodeURIComponent(product.id) + '&color=' + encodeURIComponent(colorId);
+          var q = new URLSearchParams(window.location.search); /* keeps lf_preview/preview in the owner preview */
+          if (!window.LF_PREVIEW) { q.delete('slug'); q.set('id', product.id); }
+          q.set('color', colorId);
+          var url = window.location.pathname + '?' + q.toString();
           window.history.replaceState(null, '', url);
         } catch (e) { /* file:// or sandboxed preview — ignore */ }
       }
