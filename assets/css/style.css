@@ -1261,3 +1261,110 @@ fieldset.panel > legend + * { clear:both; }
   .admin-head { align-items:stretch; flex-direction:column; }
 }
 
+
+/* ==========================================================================
+   PHASE 2 — VISUAL SYSTEM COMPONENTS (mobile-first; see /styleguide.html)
+   ========================================================================== */
+
+/* Type scale */
+.t-display { font-size: var(--fs-display); line-height: 1.05; font-weight: 500; }
+.t-h1 { font-size: var(--fs-h1); line-height: var(--lh-head); }
+.t-h2 { font-size: var(--fs-h2); line-height: var(--lh-head); }
+.t-h3 { font-size: var(--fs-h3); line-height: 1.35; font-family: var(--font-body); font-weight: 500; }
+.t-body { font-size: var(--fs-body); line-height: var(--lh-en); }
+.t-small { font-size: var(--fs-small); }
+.t-micro { font-size: var(--fs-micro); }
+html[lang="en"] .t-display { font-family: var(--font-en-head); }
+html[lang="ar"] .t-display { font-family: var(--font-ar); font-weight: 600; line-height: var(--lh-head-ar); }
+html[lang="ar"] :is(.t-h1, .t-h2) { line-height: var(--lh-head-ar); }
+html[lang="ar"] .t-body { font-size: var(--fs-body-ar); line-height: var(--lh-ar); }
+/* Cormorant only at 28px and above; smaller section titles use Alexandria */
+html[lang="en"] .t-h2.is-small { font-family: var(--font-body); font-weight: 600; }
+
+/* Kicker + title (the ✦ ornament appears once per page, not in every section) */
+.kicker { display: block; font-size: var(--fs-micro); font-weight: 600; color: var(--gold-ink); text-transform: uppercase; letter-spacing: var(--track-kicker); margin-bottom: .5rem; }
+html[lang="ar"] .kicker { text-transform: none; font-size: var(--fs-small); }
+.section-header { max-width: 40rem; margin-bottom: 2rem; }
+.section-header.center { margin-inline: auto; text-align: center; }
+.section-header p { color: var(--gray); margin-top: .5rem; }
+.section-v2 { padding-block: var(--space-section); }
+
+/* Buttons — proposed hierarchy (owner approval: primary actions in solid plum, gold as detail) */
+.btn-primary { background: var(--plum); color: var(--ivory); }
+.btn-primary:hover, .btn-primary.is-hover { background: var(--plum-2); }
+.btn-secondary { background: transparent; color: var(--plum); border-color: var(--plum); }
+.btn-secondary:hover, .btn-secondary.is-hover { background: rgba(46, 26, 63, .06); }
+.btn:active, .btn.is-active { transform: translateY(1px); box-shadow: none; }
+.btn.is-loading { position: relative; color: transparent !important; pointer-events: none; }
+.btn.is-loading::after {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid currentColor; border-color: var(--ivory) var(--ivory) transparent transparent;
+  animation: btn-spin .8s linear infinite;
+}
+.btn-secondary.is-loading::after { border-color: var(--plum) var(--plum) transparent transparent; }
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .btn.is-loading::after { animation-duration: 2.4s; } }
+.btn-text {
+  display: inline-flex; align-items: center; min-height: var(--tap); padding: 0; background: none; border: 0;
+  color: var(--plum); font-weight: 600; text-decoration: none;
+  background-image: linear-gradient(var(--gold), var(--gold)); background-size: 0 1px; background-repeat: no-repeat;
+  background-position: 100% calc(100% - .55rem); transition: background-size var(--dur-base) var(--ease);
+}
+html[dir="rtl"] .btn-text { background-position: 0 calc(100% - .55rem); }
+.btn-text:hover, .btn-text.is-hover { background-size: 100% 1px; background-position-x: 0; }
+html[dir="rtl"] .btn-text:hover, html[dir="rtl"] .btn-text.is-hover { background-position-x: 100%; }
+
+/* Label chip — at most one per card */
+.label-chip { display: inline-flex; align-items: center; font-size: var(--fs-micro); font-weight: 600; color: var(--plum); background: var(--ivory); border: 1px solid var(--line); border-radius: var(--r-pill); padding: .1rem .6rem; }
+
+/* Named swatch: never colour alone; selected = gold ring + bold name */
+.swatch { display: inline-flex; align-items: center; gap: .45rem; min-height: var(--tap); padding: 0 .4rem; background: none; border: 0; border-radius: var(--r-sm); color: var(--ink); font-size: var(--fs-small); cursor: pointer; }
+.swatch-dot { width: var(--swatch); height: var(--swatch); border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15); position: relative; }
+.swatch.is-selected .swatch-dot { box-shadow: 0 0 0 2px var(--ivory), 0 0 0 4px var(--gold-deep); }
+.swatch.is-selected { font-weight: 700; color: var(--plum); }
+.swatch[aria-disabled="true"] { color: var(--gray); cursor: default; }
+.swatch[aria-disabled="true"] .swatch-dot { opacity: .45; }
+.swatch[aria-disabled="true"] .swatch-dot::after { content: ""; position: absolute; inset: 45% -2px auto; height: 2px; background: var(--gray); transform: rotate(-45deg); }
+.swatch-row { display: flex; flex-wrap: wrap; gap: .1rem .4rem; }
+
+/* Design card — the photo carries nothing but an optional season word */
+.dcard { display: flex; flex-direction: column; gap: .75rem; text-decoration: none; color: inherit; border-radius: var(--r-md); }
+.dcard-photo { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r-md); overflow: hidden; background: var(--ivory-2); }
+.dcard-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease); }
+.dcard:hover .dcard-photo img, .dcard.is-hover .dcard-photo img { transform: scale(1.03); }
+.dcard-season { position: absolute; inset-block-start: .75rem; inset-inline-start: .75rem; font-size: var(--fs-micro); color: var(--plum); background: rgba(248, 247, 244, .88); border-radius: var(--r-pill); padding: .05rem .6rem; }
+.dcard-name { font-size: var(--fs-h3); font-weight: 500; color: var(--plum); line-height: 1.35; }
+.dcard-meta { display: flex; flex-wrap: wrap; gap: .25rem .75rem; font-size: var(--fs-small); color: var(--gray); }
+.dcard-price { color: var(--ink); font-weight: 600; unicode-bidi: isolate; }
+.dcard.is-loading .dcard-photo { background: linear-gradient(100deg, var(--ivory-2) 20%, var(--cream) 40%, var(--ivory-2) 60%); background-size: 200% 100%; animation: shimmer 1.4s ease-in-out infinite; }
+.dcard-missing { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1rem; color: var(--gray); font-size: var(--fs-small); }
+@media (prefers-reduced-motion: reduce) { .dcard-photo img { transition: none; } .dcard.is-loading .dcard-photo { animation: none; } }
+
+/* Gallery parts: photo thumbnails instead of text tabs; honest pending tile */
+.thumbs { display: flex; gap: .5rem; overflow-x: auto; padding: .25rem; scrollbar-width: none; }
+.thumb { flex: none; width: 64px; aspect-ratio: 4 / 5; border-radius: var(--r-sm); overflow: hidden; border: 1px solid var(--line); padding: 0; background: var(--ivory-2); cursor: pointer; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb[aria-selected="true"] { border-color: var(--gold-deep); box-shadow: 0 0 0 1px var(--gold-deep); }
+.slot-pending { display: grid; place-items: center; gap: .4rem; aspect-ratio: 4 / 5; border-radius: var(--r-md); background: var(--ivory-2); border: 1px dashed var(--line-gold); color: var(--gray); text-align: center; padding: 1.5rem; font-size: var(--fs-small); }
+.slot-pending strong { color: var(--plum); font-weight: 600; font-size: var(--fs-body); }
+.gal-arrow-v2 { width: var(--tap); height: var(--tap); border-radius: 50%; border: 0; background: rgba(248, 247, 244, .92); color: var(--plum); display: grid; place-items: center; box-shadow: var(--shadow-sm); }
+html[dir="rtl"] .gal-arrow-v2 svg { transform: scaleX(-1); }
+@media (min-width: 1024px) { .thumbs { flex-direction: column; overflow: visible; } .thumb { width: 72px; } }
+
+/* Form states: labels above, 44px fields, inline errors read by screen readers */
+.field-v2 { display: grid; gap: .35rem; margin-bottom: 1rem; }
+.field-v2 label { font-size: var(--fs-small); font-weight: 600; color: var(--plum); }
+.field-v2 :is(input, select, textarea) { min-height: var(--tap); width: 100%; font: inherit; color: var(--ink); background: var(--cream); border: 1px solid var(--line); border-radius: var(--r-sm); padding: .55rem .75rem; }
+.field-v2 :is(input, select, textarea):focus-visible { border-color: var(--plum); }
+.field-v2.is-invalid :is(input, select, textarea) { border-color: var(--bad-ink); background: var(--bad-bg); }
+.field-v2 .field-error { margin: 0; }
+.form-success { padding: .75rem 1rem; border-radius: var(--r-sm); background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-line); font-size: var(--fs-small); }
+.wa-note { display: flex; align-items: center; gap: .4rem; font-size: var(--fs-small); color: var(--gray); }
+
+/* Bottom sheet (phone filters): Apply, Reset and a count; focus trapped; Escape closes */
+.sheet-backdrop { position: fixed; inset: 0; background: rgba(36, 17, 41, .45); z-index: 900; }
+.sheet { position: fixed; inset-inline: 0; bottom: 0; z-index: 901; background: var(--cream); border-radius: var(--r-lg) var(--r-lg) 0 0; padding: .5rem 1.25rem calc(1rem + env(safe-area-inset-bottom)); max-height: 85vh; overflow: auto; box-shadow: var(--shadow-lg); }
+.sheet-grip { width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin: .25rem auto .75rem; }
+.sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1rem; }
+@media (min-width: 768px) { .sheet { inset-inline: auto; inset-inline-end: 0; top: 0; bottom: 0; width: 400px; max-height: none; border-radius: 0; } }
+
