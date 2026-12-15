@@ -83,10 +83,10 @@
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       revealEls.forEach(function (el) {
-        /* siblings that appear together arrive one after another (80 ms apart, at most 4 steps) */
+        /* siblings that appear together arrive one after another (120 ms apart, at most 4 steps) */
         var sibs = el.parentNode ? Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains('reveal'); }) : [];
         var i = sibs.indexOf(el);
-        if (i > 0) el.style.setProperty('--rv-delay', (Math.min(i, 4) * 80) + 'ms');
+        if (i > 0) el.style.setProperty('--rv-delay', (Math.min(i, 4) * 120) + 'ms');
         io.observe(el);
       });
       document.documentElement.classList.add('lf-motion-ready'); /* only now may content start hidden */

@@ -115,3 +115,10 @@ test('season switch cross-fades the designs grid in 300 ms', async () => {
   await o.close();
   assert.deepEqual(r, { mid: { fading: true, cards: 2 }, end: { fading: false, cards: 1 }, dur: '0.15s' });
 });
+
+test('steps arrive 120 ms apart', async () => {
+  const o = await openPage('index.html', { lang: 'en', db: 'healthy' });
+  const r = await o.page.evaluate(() => Array.from(document.querySelectorAll('.steps .step')).map((e) => e.style.getPropertyValue('--rv-delay') || '0'));
+  await o.close();
+  assert.deepEqual(r, ['0', '120ms', '240ms']);
+});
