@@ -181,6 +181,9 @@ html[dir="rtl"] .brand img { transform-origin: right center; }
 .brand { display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0; }
 .brand-logo { display: block; height: 40px; width: auto; }
 .brand-mark { display: none; height: 44px; width: auto; }
+/* Phones: the wordmark beside the mark (the full horizontal logo is too wide next to the language switch) */
+.brand-name { display: none; margin-inline-start: .45rem; font-family: var(--font-en-head); font-weight: 600;
+  font-size: 1.12rem; letter-spacing: .08em; color: var(--plum); white-space: nowrap; line-height: 1; direction: ltr; }
 
 .site-nav { display: flex; align-items: center; gap: clamp(.4rem, 1.6vw, 1.5rem); margin-inline-start: auto; }
 .site-nav a {
@@ -703,6 +706,7 @@ html.lf-motion-ready .reveal.gold-divider:not(.in)::after { transform: scaleX(0)
   .hamburger { display: block; }
   .brand-logo { display: none; }
   .brand-mark { display: block; height: 40px; }
+  .brand-name { display: block; }
   .site-nav {
     position: fixed; top: var(--header-h); inset-inline: 0; z-index: 101;
     flex-direction: column; align-items: stretch; gap: 0;
@@ -753,6 +757,8 @@ html.lf-motion-ready .reveal.gold-divider:not(.in)::after { transform: scaleX(0)
   .container, .container-narrow { width: calc(100% - 1.4rem); }
   .info-grid { grid-template-columns: 1fr; }
   .brand-mark { height: 36px; }
+  .brand-name { font-size: .9rem; letter-spacing: .04em; margin-inline-start: .35rem; }
+  .header-inner { gap: .75rem; }
   .header-actions { gap: .35rem; }
   .feature-strip .container { grid-template-columns: 1fr 1fr; }
   .feature-item span { display: none; }
@@ -1397,6 +1403,42 @@ html[dir="rtl"] .gal-arrow-v2 svg { transform: scaleX(-1); }
 html[lang="ar"] .hx-title { line-height: 1.45; }
 .hx-line { color: var(--lf-ink); font-size: var(--fs-body); max-width: 34rem; margin: 0; }
 .hx-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-top: 1.1rem; }
+/* Phones and tablets (owner request 2026-12-15): the photo fills the screen; title and actions sit on a dark
+   plum gradient over it, with a soft entrance. Desktop keeps the photo beside the copy. */
+@media (max-width: 1023.98px) {
+  .hx { position: relative; isolation: isolate; display: block; min-height: calc(100svh - var(--header-h));
+    background: var(--plum-deep); overflow: hidden; }
+  .hx-media { position: absolute; inset: 0; z-index: -1; }
+  .hx-media img { height: 100%; object-position: 50% 15%; }
+  .hx-media::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(36,17,41,.35) 0%, rgba(36,17,41,0) 22%, rgba(36,17,41,0) 38%,
+      rgba(36,17,41,.62) 58%, rgba(33,18,43,.92) 78%, rgba(33,18,43,.97) 100%); }
+  .hx-caption { top: .9rem; bottom: auto; z-index: 1; background: rgba(36,17,41,.55); color: var(--ivory);
+    border: 1px solid rgba(232,213,178,.45); backdrop-filter: blur(4px); }
+  .hx-caption:hover { background: rgba(36,17,41,.75); }
+  .hx-copy { position: relative; min-height: calc(100svh - var(--header-h)); display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 2rem var(--gutter) calc(5.25rem + env(safe-area-inset-bottom)); color: var(--ivory); }
+  .hx-copy .kicker { color: var(--champagne-2); }
+  .hx-title { color: var(--champagne); font-family: var(--font-en-head); font-style: italic; font-weight: 500;
+    font-size: clamp(2.6rem, 11vw, 4rem); line-height: 1.05; text-shadow: 0 2px 24px rgba(20,8,26,.55); }
+  html[lang="ar"] .hx-title { font-family: var(--font-ar); font-style: normal; font-weight: 700;
+    font-size: clamp(2.2rem, 9.5vw, 3.4rem); line-height: 1.45; }
+  .hx-line { color: rgba(248,247,244,.96); text-shadow: 0 1px 12px rgba(20,8,26,.6); }
+  .hx .btn-primary { background: var(--ivory); color: var(--plum); box-shadow: var(--shadow-sm); }
+  .hx .btn-primary:hover { background: var(--champagne); }
+  .hx .btn-text { color: var(--ivory); }
+}
+/* Soft entrance: the photo settles, the copy rises in turn (transform/opacity only) */
+@keyframes hxSettle { from { transform: scale(1.06); } to { transform: none; } }
+@keyframes hxRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hx-media img { animation: hxSettle 1.8s cubic-bezier(.2,.7,.2,1) both; }
+.hx-copy > * { animation: hxRise .8s cubic-bezier(.2,.7,.2,1) both; }
+.hx-copy > :nth-child(1) { animation-delay: .15s; }
+.hx-copy > :nth-child(2) { animation-delay: .3s; }
+.hx-copy > :nth-child(3) { animation-delay: .45s; }
+.hx-copy > :nth-child(4) { animation-delay: .6s; }
+.hx-caption { animation: hxRise .8s .75s cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .hx-media img, .hx-copy > *, .hx-caption { animation: none; } }
 @media (min-width: 1024px) {
   .hx { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); align-items: center; min-height: min(calc(100svh - var(--header-h)), 760px); }
   .hx-media { order: 2; height: 100%; }
@@ -1497,3 +1539,10 @@ html[lang="ar"] .about-facts dt { text-transform: none; font-size: var(--fs-smal
 .contact-form { background: var(--cream); border: 1px solid var(--line); border-radius: var(--r-md); padding: clamp(1rem, 3vw, 1.75rem); }
 .contact-form h2 { color: var(--plum); margin: 0 0 .3rem; }
 .inq-calm a { color: var(--plum); font-weight: 600; }
+
+/* Phones: mark + wordmark + language switch + menu must fit in one row */
+@media (max-width: 400px) {
+  .brand-mark { height: 30px; }
+  .brand-name { font-size: .84rem; letter-spacing: .03em; }
+}
+@media (max-width: 340px) { .brand-name { display: none; } }

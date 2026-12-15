@@ -46,3 +46,21 @@ test('the hero action follows the season that has designs', async () => {
   await o.close();
   assert.deepEqual(r, ['View the Summer edit', true]);
 });
+
+test('phone hero: the photo fills the screen and the title and action sit on it; entrance is off with reduced motion', async () => {
+  for (const reducedMotion of [false, true]) {
+    const o = await openPage('index.html', { lang: 'ar', db: 'abort', viewport: { width: 390, height: 844 }, reducedMotion });
+    await o.page.waitForTimeout(1500);
+    const r = await o.page.evaluate(() => {
+      const R = (s) => document.querySelector(s).getBoundingClientRect();
+      const img = R('.hx-media img'), hdr = R('.site-header'), t = R('#hx-title'), c = R('#hero-cta');
+      const inside = (x) => x.top >= img.top && x.bottom <= img.bottom && x.left >= img.left && x.right <= img.right;
+      const anim = getComputedStyle(document.querySelector('.hx-title')).animationName;
+      return { full: Math.abs(img.top - hdr.bottom) < 2 && img.bottom >= innerHeight - 2 && img.width >= innerWidth - 1,
+        onPhoto: inside(t) && inside(c), titleOpaque: getComputedStyle(document.querySelector('.hx-title')).opacity === '1', anim };
+    });
+    await o.close();
+    assert.equal(r.full, true, 'photo fills the screen'); assert.equal(r.onPhoto, true); assert.equal(r.titleOpaque, true);
+    assert.equal(r.anim, reducedMotion ? 'none' : 'hxRise');
+  }
+});
