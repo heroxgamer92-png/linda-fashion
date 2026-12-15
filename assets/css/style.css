@@ -237,10 +237,11 @@ html[lang="ar"] .hero-note { text-transform: none; font-size: .72rem; }
 }
 .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 .btn:active { transform: translateY(0); }
-.btn-gold { background: var(--gold-grad); color: var(--on-gold); box-shadow: var(--shadow-sm); }
-.btn-gold:hover { background: linear-gradient(160deg, #F3E2B4, #D4AF7C 45%, #8F6A33); }
-.btn-outline { background: transparent; border-color: var(--line-gold); color: var(--plum); }
-.btn-outline:hover { border-color: var(--gold); background: rgba(212,175,124,.12); }
+.btn-outline { background: transparent; border-color: var(--plum); color: var(--plum); }
+.btn-outline:hover { background: rgba(46, 26, 63, .06); }
+/* Primary on dark sections (hero, plum bands): ivory, so it never disappears into plum */
+.btn-light { background: var(--ivory); color: var(--plum); box-shadow: var(--shadow-sm); }
+.btn-light:hover { background: var(--champagne); }
 .btn-plum { background: var(--plum); color: var(--ivory); }
 .btn-plum:hover { background: var(--plum-2); }
 .btn-on-dark { background: transparent; border-color: rgba(248,247,244,.4); color: var(--ivory); }
@@ -441,7 +442,7 @@ html[lang="ar"] .slot-label { letter-spacing: .02em; }
   .pd-sticky {
     display: flex; position: fixed; z-index: 90; inset-inline: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom, 0px));
     align-items: center; justify-content: center; gap: .6rem; min-height: 52px; border-radius: var(--r-pill);
-    background: linear-gradient(135deg, var(--gold-light), var(--gold) 55%, var(--gold-deep)); color: var(--plum-deep);
+    background: var(--plum); color: var(--ivory);
     font-weight: 700; font-size: .95rem; text-decoration: none; box-shadow: 0 10px 26px rgba(46,26,63,.28);
     opacity: 0; transform: translateY(140%); pointer-events: none; transition: opacity .35s var(--ease), transform .35s var(--ease);
   }
@@ -1289,7 +1290,7 @@ html[lang="ar"] .kicker { text-transform: none; font-size: var(--fs-small); }
 .section-header p { color: var(--gray); margin-top: .5rem; }
 .section-v2 { padding-block: var(--space-section); }
 
-/* Buttons — proposed hierarchy (owner approval: primary actions in solid plum, gold as detail) */
+/* Buttons — hierarchy approved by the owner 2026-12-15: primary solid plum, secondary plum outline, gold as detail only */
 .btn-primary { background: var(--plum); color: var(--ivory); }
 .btn-primary:hover, .btn-primary.is-hover { background: var(--plum-2); }
 .btn-secondary { background: transparent; color: var(--plum); border-color: var(--plum); }
