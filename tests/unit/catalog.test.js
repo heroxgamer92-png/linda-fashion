@@ -83,3 +83,14 @@ test('inquiry message names the design code in both languages; falls back to the
   assert.equal(w.LF.inquiryMessage(null), 'Hi from settings');
   assert.ok(w.LF.waLink('a b').endsWith('?text=a%20b'));
 });
+
+test('D-07 bundle line: plain, per-piece value only when whole, nothing for an invalid bundle', () => {
+  const en = load('en').LF, ar = load('ar').LF;
+  assert.match(en.bundleLine({ qty: 4, priceEGP: 4200 }), /^4 pieces · EGP\s?4,200 \(EGP\s?1,050 each\)$/);
+  assert.match(en.bundleLine({ qty: 4, priceEGP: 4500 }), /^4 pieces · EGP\s?4,500 \(EGP\s?1,125 each\)$/);
+  assert.match(en.bundleLine({ qty: 3, priceEGP: 1000 }), /^3 pieces · EGP\s?1,000$/);
+  const a = ar.bundleLine({ qty: 4, priceEGP: 4200 });
+  assert.ok(a.startsWith('4 قطع · ') && /4,200/.test(a) && /1,050/.test(a) && /للقطعة/.test(a), a);
+  for (const o of [null, {}, { qty: 1, priceEGP: 900 }, { qty: 4, priceEGP: 0 }, { qty: 2.5, priceEGP: 100 }]) assert.equal(en.bundleLine(o), null, JSON.stringify(o));
+  assert.doesNotMatch(en.bundleLine({ qty: 4, priceEGP: 4200, valueEGP: 4800 }), /4,800|instead|save/i, 'no strike-through price or saving');
+});

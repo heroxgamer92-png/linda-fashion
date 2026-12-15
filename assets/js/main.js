@@ -325,45 +325,39 @@
     if (!slides) {
       slides = '<figure class="card-slide is-active card-slide-missing">' + missingPhotoHTML() + '</figure>';
     }
-    var dots = entries.length > 1
-      ? '<div class="card-dots" role="group" aria-label="' + t('card.galleryDots') + '">' +
-          entries.map(function (e, i) {
-            var c = (p.colors || []).filter(function (cc) { return cc.id === e.colorId; })[0] || {};
-            return '<button type="button" class="card-dot' + (i === 0 ? ' is-active' : '') + '" data-index="' + i + '" aria-label="' + escapeAttr(colorName(c)) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '"></button>';
-          }).join('') +
-        '</div>'
-      : '';
+    /* CS-07: nothing on the photo. Below it: 24 px named swatches (44 px targets), the colour name, a visible pause. */
     var swatches = (p.colors || []).map(function (c, i) {
-      return '<button type="button" class="card-swatch' + (i === 0 ? ' is-active' : '') + '" data-color="' + escapeAttr(c.id) + '" style="background:' + swatchCss(c) + '" aria-label="' + escapeAttr(colorName(c)) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '"></button>';
+      return '<button type="button" class="card-swatch' + (i === 0 ? ' is-active' : '') + '" data-color="' + escapeAttr(c.id) + '" data-name="' + escapeAttr(colorName(c)) + '" aria-label="' + escapeAttr(colorName(c)) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '"><span class="card-swatch-dot" style="background:' + swatchCss(c) + '"></span></button>';
     }).join('');
-    var wholesaleBadge = p.wholesaleOnly ? '<span class="badge badge-wholesale card-badge">' + t('product.wholesaleOnly') + '</span>' : '';
-    var season = window.LF.seasonOf(p);
-    var seasonTag = season ? '<span class="season-tag season-tag-' + season + '">' + escapeAttr(window.LF.seasonName(p)) + '</span>' : '';
+    var firstColour = (p.colors || [])[0];
+    var seasonTxt = window.LF.seasonOf(p) ? escapeAttr(window.LF.seasonName(p)) : '';
     var retail = LF.formatPrice(p.retailPriceEGP);
     var wholesale = LF.formatPrice(p.wholesalePriceEGP);
     var priceBlock = wholesale
       ? '<span class="price">' + wholesale + '<small>' + t('product.perPiece') + '</small></span>'
       : (retail ? '<span class="price">' + retail + '<small>' + t('price.retail') + '</small></span>' : '');
-    var offerChip = (p.offer && p.offer.qty && p.offer.priceEGP)
-      ? '<span class="offer-chip" title="' + escapeAttr(t('product.offerLine').replace('{qty}', LF.formatNum(p.offer.qty)).replace('{offer}', LF.formatPrice(p.offer.priceEGP) || p.offer.priceEGP).replace('{full}', LF.formatPrice(p.offer.valueEGP) || p.offer.valueEGP)) + '">' + LF.formatNum(p.offer.qty) + ' × ' + (LF.formatPrice(p.offer.priceEGP) || p.offer.priceEGP) + '</span>'
-      : '';
-    var arrows = entries.length > 1
-      ? '<button class="card-arrow prev" type="button" aria-label="' + t('card.prevImage') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>' +
-        '<button class="card-arrow next" type="button" aria-label="' + t('card.nextImage') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>'
-      : '';
-    return '<article class="product-card">' +
-        '<div class="card-gallery">' +
-          '<div class="card-slides">' + slides + '</div>' +
-          wholesaleBadge + seasonTag + arrows + dots +
+    var bundle = LF.bundleLine ? LF.bundleLine(p.offer) : null;
+    var href = 'product.html?id=' + encodeURIComponent(p.id);
+    var controls = (p.colors || []).length
+      ? '<div class="card-controls">' +
+          '<div class="card-swatches" role="group" aria-label="' + t('product.colors') + '">' + swatches + '</div>' +
+          '<span class="card-colour-name" aria-hidden="true">' + escapeAttr(firstColour ? colorName(firstColour) : '') + '</span>' +
           (entries.length > 1 ? '<button type="button" class="card-pause" aria-pressed="false" aria-label="' + t('card.pause') + '">' +
             '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>' +
             '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg></button>' : '') +
-          '<div class="card-swatches" role="group" aria-label="' + t('product.colors') + '">' + swatches + '</div>' +
+        '</div>'
+      : '';
+    return '<article class="product-card">' +
+        '<div class="card-gallery">' +
+          '<a class="card-photo" href="' + href + '" tabindex="-1" aria-hidden="true"><div class="card-slides">' + slides + '</div></a>' +
         '</div>' +
-        '<a class="product-card-body" href="product.html?id=' + encodeURIComponent(p.id) + '" aria-label="' + escapeAttr(name) + '">' +
-          '<span class="design-code">' + escapeAttr(p.designCode || '—') + '</span>' +
+        controls +
+        '<a class="product-card-body" href="' + href + '" aria-label="' + escapeAttr(name) + '">' +
+          '<span class="card-meta"><span class="design-code">' + escapeAttr(p.designCode || '—') + '</span>' +
+            (seasonTxt ? '<span class="card-season">' + seasonTxt + '</span>' : '') + '</span>' +
           '<h3>' + escapeAttr(name) + '</h3>' +
-          '<span class="card-foot">' + priceBlock + offerChip + '</span>' +
+          '<span class="card-foot">' + priceBlock + '</span>' +
+          (bundle ? '<span class="card-bundle">' + escapeAttr(bundle) + '</span>' : '') +
         '</a>' +
       '</article>';
   }
@@ -381,7 +375,6 @@
       var slides = $$('.card-slide', card);
       if (!slides.length) return;
       var swatches = $$('.card-swatch', card);
-      var dotEls = $$('.card-dot', card);
       var idx = 0, interacted = false, timer = null, onScreen = false, paused = false;
       var pauseBtn = $('.card-pause', card);
       var auto = !(reduce && reduce.matches) && slides.length > 1;
@@ -397,10 +390,8 @@
           sw.classList.toggle('is-active', on);
           sw.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
-        dotEls.forEach(function (d, j) {
-          d.classList.toggle('is-active', j === idx);
-          d.setAttribute('aria-pressed', j === idx ? 'true' : 'false');
-        });
+        var nameEl = $('.card-colour-name', card), activeSw = swatches.filter(function (sw) { return sw.getAttribute('data-color') === cid; })[0];
+        if (nameEl && activeSw) nameEl.textContent = activeSw.getAttribute('data-name') || '';
       }
       function stop() { if (timer) { window.clearInterval(timer); timer = null; } }
       function start() {
@@ -409,14 +400,6 @@
         timer = window.setInterval(function () { idx = (idx + 1) % slides.length; setActive(idx); }, 3500);
       }
       function userShow(i) { interacted = true; stop(); setActive(i); }
-      $$('.card-arrow.prev', card).forEach(function (b) { b.addEventListener('click', function () { userShow(idx - 1); }); });
-      $$('.card-arrow.next', card).forEach(function (b) { b.addEventListener('click', function () { userShow(idx + 1); }); });
-      dotEls.forEach(function (d) {
-        d.addEventListener('click', function () {
-          var target = parseInt(d.getAttribute('data-index'), 10);
-          if (!isNaN(target)) userShow(target);
-        });
-      });
       swatches.forEach(function (sw) {
         sw.addEventListener('click', function () {
           var target = -1;
