@@ -106,3 +106,22 @@ test('tabbing through the header does not move the page', async () => {
   await o.close();
   assert.ok(ys.every((y) => Math.abs(y - 700) < 3), 'scroll positions ' + ys);
 });
+
+for (const w of [360, 390, 430]) {
+  test(`phone header at ${w} px shows LINDA FASHION beside the mark, in one row, no sideways scroll`, async () => {
+    for (const lang of ['ar', 'en']) {
+      const o = await openPage('index.html', { lang, db: 'abort', viewport: { width: w, height: 800 } });
+      const r = await o.page.evaluate(() => {
+        const n = document.querySelector('.brand-name').getBoundingClientRect();
+        const a = document.querySelector('.header-actions').getBoundingClientRect();
+        const h = document.querySelector('.hamburger').getBoundingClientRect();
+        const apart = (x, y) => x.right <= y.left || y.right <= x.left;
+        return { text: document.querySelector('.brand-name').textContent, shown: n.width > 0,
+          clear: apart(n, a) && apart(n, h), oneRow: Math.abs(n.top + n.height / 2 - (a.top + a.height / 2)) < 12,
+          sideways: document.documentElement.scrollWidth > innerWidth };
+      });
+      await o.close();
+      assert.deepEqual(r, { text: 'LINDA FASHION', shown: true, clear: true, oneRow: true, sideways: false }, lang);
+    }
+  });
+}

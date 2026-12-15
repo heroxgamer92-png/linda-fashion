@@ -181,6 +181,9 @@ html[dir="rtl"] .brand img { transform-origin: right center; }
 .brand { display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0; }
 .brand-logo { display: block; height: 40px; width: auto; }
 .brand-mark { display: none; height: 44px; width: auto; }
+/* Phones: the wordmark beside the mark (the full horizontal logo is too wide next to the language switch) */
+.brand-name { display: none; margin-inline-start: .45rem; font-family: var(--font-en-head); font-weight: 600;
+  font-size: 1.12rem; letter-spacing: .08em; color: var(--plum); white-space: nowrap; line-height: 1; direction: ltr; }
 
 .site-nav { display: flex; align-items: center; gap: clamp(.4rem, 1.6vw, 1.5rem); margin-inline-start: auto; }
 .site-nav a {
@@ -703,6 +706,7 @@ html.lf-motion-ready .reveal.gold-divider:not(.in)::after { transform: scaleX(0)
   .hamburger { display: block; }
   .brand-logo { display: none; }
   .brand-mark { display: block; height: 40px; }
+  .brand-name { display: block; }
   .site-nav {
     position: fixed; top: var(--header-h); inset-inline: 0; z-index: 101;
     flex-direction: column; align-items: stretch; gap: 0;
@@ -753,6 +757,8 @@ html.lf-motion-ready .reveal.gold-divider:not(.in)::after { transform: scaleX(0)
   .container, .container-narrow { width: calc(100% - 1.4rem); }
   .info-grid { grid-template-columns: 1fr; }
   .brand-mark { height: 36px; }
+  .brand-name { font-size: .9rem; letter-spacing: .04em; margin-inline-start: .35rem; }
+  .header-inner { gap: .75rem; }
   .header-actions { gap: .35rem; }
   .feature-strip .container { grid-template-columns: 1fr 1fr; }
   .feature-item span { display: none; }
@@ -1497,3 +1503,10 @@ html[lang="ar"] .about-facts dt { text-transform: none; font-size: var(--fs-smal
 .contact-form { background: var(--cream); border: 1px solid var(--line); border-radius: var(--r-md); padding: clamp(1rem, 3vw, 1.75rem); }
 .contact-form h2 { color: var(--plum); margin: 0 0 .3rem; }
 .inq-calm a { color: var(--plum); font-weight: 600; }
+
+/* Phones: mark + wordmark + language switch + menu must fit in one row */
+@media (max-width: 400px) {
+  .brand-mark { height: 30px; }
+  .brand-name { font-size: .84rem; letter-spacing: .03em; }
+}
+@media (max-width: 340px) { .brand-name { display: none; } }
