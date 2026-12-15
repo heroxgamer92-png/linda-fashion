@@ -83,10 +83,10 @@
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       revealEls.forEach(function (el) {
-        /* siblings that appear together arrive one after another (80 ms apart, at most 4 steps) */
+        /* siblings that appear together arrive one after another (120 ms apart, at most 4 steps) */
         var sibs = el.parentNode ? Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains('reveal'); }) : [];
         var i = sibs.indexOf(el);
-        if (i > 0) el.style.setProperty('--rv-delay', (Math.min(i, 4) * 80) + 'ms');
+        if (i > 0) el.style.setProperty('--rv-delay', (Math.min(i, 4) * 120) + 'ms');
         io.observe(el);
       });
       document.documentElement.classList.add('lf-motion-ready'); /* only now may content start hidden */
@@ -103,77 +103,6 @@
   } else {
     revealEls.forEach(function (el) { el.classList.add('in'); });
   }
-
-  /* ---------- Phase 7: hero gold particles (E2) ----------
-     12-24 tiny drifting gold dots. Paused off-screen / hidden tab.
-     Skipped for reduced-motion and save-data. aria-hidden + pointer-events:none. */
-  (function initHeroParticles() {
-    var hero = document.querySelector('.hero');
-    if (!hero) return;
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var saveData = (navigator.connection && navigator.connection.saveData);
-    if (reduce || saveData) return;
-    var wrap = document.createElement('div');
-    wrap.className = 'hero-particles';
-    wrap.setAttribute('aria-hidden', 'true');
-    var count = window.matchMedia && window.matchMedia('(max-width: 768px)').matches ? 4 : 10;
-    for (var i = 0; i < count; i++) {
-      var dot = document.createElement('span');
-      var size = 2 + (i % 3) * 2; // 2-6px — fine flecks, not heavy dots
-      dot.style.width = size + 'px';
-      dot.style.height = size + 'px';
-      dot.style.left = (Math.random() * 100).toFixed(2) + '%';
-      dot.style.top = (45 + Math.random() * 55).toFixed(2) + '%';
-      var dur = (9 + Math.random() * 5).toFixed(1); // slow, 9-14s
-      dot.style.animationDuration = dur + 's';
-      dot.style.setProperty('--lf-dot-dur', dur + 's');
-      dot.style.animationDelay = (Math.random() * 8).toFixed(1) + 's';
-      wrap.appendChild(dot);
-    }
-    hero.appendChild(wrap);
-    /* Paused when the hero is off-screen OR the tab is hidden; runs only when both are fine. */
-    var heroVisible = true;
-    var sync = function () { wrap.classList.toggle('is-paused', !heroVisible || document.hidden); };
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        es.forEach(function (e) { heroVisible = e.isIntersecting; });
-        sync();
-      }, { threshold: 0 }).observe(hero);
-    }
-    document.addEventListener('visibilitychange', sync);
-  })();
-
-  /* ---------- Phase 7: gentle hero parallax (E2) ----------
-     0.9x scroll drift, capped at 24px, one passive rAF. Disabled under
-     768px, for coarse pointers, and for reduced-motion. */
-  (function initHeroParallax() {
-    var media = document.querySelector('.hero-media');
-    if (!media || !media.querySelector('img')) return;
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-    var narrow = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
-    if (reduce || coarse || narrow) return;
-    var img = media.querySelector('img');
-    media.classList.add('is-parallax');
-    var ticking = false;
-    var update = function () {
-      ticking = false;
-      var rect = media.getBoundingClientRect();
-      var vh = window.innerHeight || 1;
-      // progress 0 (top) .. 1 (scrolled past)
-      var progress = Math.min(1, Math.max(0, -rect.top / vh));
-      var y = (progress * 24) * 0.9; // 0.9x, capped 24px
-      img.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
-    };
-    var onScroll = function () {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(update);
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    update();
-  })();
 
   /* ---------- Footer year ---------- */
   $$('.js-year').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
@@ -373,8 +302,9 @@
       '</article>';
   }
 
-  /* Card gallery: auto-rotates every 3.5s with elegant crossfade.
-     Pauses on hover / focus / touch / reduced-motion / hidden tab. */
+  /* Card colour rotation: one colour every 4.5 s (plan section 10: at least 4 s), cross-fading.
+     Stops on hover / focus / touch / pause button / reduced motion / off screen / hidden tab. */
+  var ROTATE_MS = 4500;
   function initCardGalleries(scope) {
     var root = scope || document;
     if (carouselScopes.indexOf(root) === -1) carouselScopes.push(root);
@@ -408,7 +338,7 @@
       function start() {
         stop();
         if (!auto || interacted || paused || !onScreen || document.hidden) return;
-        timer = window.setInterval(function () { idx = (idx + 1) % slides.length; setActive(idx); }, 3500);
+        timer = window.setInterval(function () { idx = (idx + 1) % slides.length; setActive(idx); }, ROTATE_MS);
       }
       function userShow(i) { interacted = true; stop(); setActive(i); }
       swatches.forEach(function (sw) {
@@ -522,7 +452,20 @@
       });
       if (catalogLayout) catalogLayout.setAttribute('data-season-current', currentSeason);
       writeSeasonToURL(currentSeason);
-      render();
+      crossFade(render);
+    }
+    /* Season switch: the grid fades out and back in, 150 + 150 ms (plan section 10).
+       Immediate under reduced motion or when the grid is not on screen. */
+    var fadeTimer = null;
+    function crossFade(fn) {
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (still || grid.hidden || !grid.getClientRects().length) { fn(); return; }
+      window.clearTimeout(fadeTimer);
+      grid.classList.add('is-fading');
+      fadeTimer = window.setTimeout(function () {
+        fn();
+        grid.classList.remove('is-fading');
+      }, 150);
     }
     seasonButtons.forEach(function (btn) {
       btn.addEventListener('click', function () { applySeason(btn.getAttribute('data-season')); });
@@ -819,6 +762,34 @@
     document.addEventListener('lf:langchange', render);
     onRefresh(function (changed) { if (changed) render(); });
     render();
+    initChapterParallax(host);
+  }
+
+  /* Season-chapter photos drift up to 16 px against the scroll (plan section 10).
+     Only on wide screens with a fine pointer and motion allowed; one passive rAF. */
+  function initChapterParallax(host) {
+    var mq = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
+    if (mq('(prefers-reduced-motion: reduce)') || mq('(pointer: coarse)') || !mq('(min-width: 768px)')) return;
+    if (navigator.connection && navigator.connection.saveData) return;
+    host.classList.add('is-parallax');
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var vh = window.innerHeight || 1;
+      $$('.chapter-media img', host).forEach(function (img) {
+        var r = img.parentNode.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        /* -1 when the figure enters at the bottom, +1 when it leaves at the top */
+        var t = Math.max(-1, Math.min(1, (vh / 2 - (r.top + r.height / 2)) / (vh / 2 + r.height / 2)));
+        img.style.transform = 'translate3d(0,' + (t * 8).toFixed(2) + 'px,0) scale(1.05)';
+      });
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    document.addEventListener('lf:langchange', function () { window.requestAnimationFrame(update); });
+    onRefresh(function () { window.requestAnimationFrame(update); });
+    update();
   }
 
   /* ==========================================================================

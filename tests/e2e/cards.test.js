@@ -62,3 +62,18 @@ test('card keyboard order: swatches, pause, then the design link (photo link is 
   assert.equal(order[order.length - 2], 'card-pause');
   assert.ok(order.slice(0, -2).every((c) => c === 'card-swatch'), order.join(','));
 });
+
+test('card rotation: the next colour comes after 4.5 s, not sooner', async () => {
+  const o = await openPage('designs.html', { lang: 'en', db: 'abort', viewport: { width: 1280, height: 900 } });
+  await o.page.waitForSelector('#designs-grid .product-card .card-slide.is-active');
+  await o.page.mouse.move(2, 890);
+  const active = () => o.page.evaluate(() => document.querySelector('#designs-grid .product-card .card-slide.is-active').getAttribute('data-color'));
+  const first = await active();
+  await o.page.waitForTimeout(3800); /* the timer started a moment before the first read */
+  const at4 = await active();
+  await o.page.waitForTimeout(1100);
+  const at49 = await active();
+  await o.close();
+  assert.equal(at4, first, 'still the first colour at 3.8 s');
+  assert.notEqual(at49, first, 'moved on by 4.9 s');
+});
