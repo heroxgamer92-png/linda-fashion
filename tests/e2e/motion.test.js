@@ -62,3 +62,26 @@ test('season-chapter photo parallax: off on phones and with reduced motion', asy
   assert.deepEqual(await chapterShift({ viewport: { width: 390, height: 844 } }), [null, null, null]);
   assert.deepEqual(await chapterShift({ viewport: { width: 1440, height: 900 }, reducedMotion: true }), [null, null, null]);
 });
+
+test('card hover answers in 200 ms; photo zoom is at most 1.03', async () => {
+  const o = await openPage('index.html', { lang: 'en', db: 'healthy', viewport: { width: 1440, height: 900 } });
+  await o.page.waitForSelector('#featured-grid .product-card');
+  const r = await o.page.evaluate(() => {
+    const card = document.querySelector('.product-card');
+    const line = getComputedStyle(card.querySelector('h3'), '::after');
+    const zooms = [];
+    for (const sheet of document.styleSheets) {
+      let rules; try { rules = sheet.cssRules; } catch (e) { continue; }
+      for (const rule of rules) {
+        if (rule.selectorText && /:hover/.test(rule.selectorText) && !/swatch/.test(rule.selectorText) && /scale\(([\d.]+)\)/.test(rule.style.transform || '')) {
+          zooms.push(Number(rule.style.transform.match(/scale\(([\d.]+)\)/)[1]));
+        }
+      }
+    }
+    return { card: getComputedStyle(card).transitionDuration, line: line.transitionDuration, maxZoom: Math.max.apply(null, zooms) };
+  });
+  await o.close();
+  assert.equal(r.card, '0.2s, 0.2s');
+  assert.equal(r.line, '0.2s');
+  assert.ok(r.maxZoom <= 1.03, 'no photo hover zoom above 1.03: ' + r.maxZoom);
+});

@@ -341,7 +341,7 @@ html[lang="ar"] .slot-label { letter-spacing: .02em; }
 .product-card {
   background: var(--cream); border: 1px solid var(--line); border-radius: var(--r-md);
   overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column;
-  transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
 .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
 .product-card .slot { border: 0; border-radius: 0; border-bottom: 1px solid var(--line-gold); }
@@ -686,9 +686,9 @@ html.lf-motion-ready .reveal.gold-divider:not(.in)::after { transform: scaleX(0)
 /* ---------- Collection cards (rendered from the catalog) ---------- */
 .collection-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 340px)); justify-content: center; gap: 1.4rem; }
 .collection-visual img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
-.collection-card:hover .collection-visual img { transform: scale(1.04); }
+.collection-card:hover .collection-visual img { transform: scale(1.03); }
 @media (prefers-reduced-motion: reduce) { .collection-card:hover .collection-visual img { transform: none; } }
-.collection-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: var(--cream); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease); }
+.collection-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: var(--cream); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
 .collection-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
 .collection-visual { aspect-ratio: 4 / 5; overflow: hidden; border-bottom: 1px solid var(--line-gold); }
 .collection-visual .slot { border: 0; border-radius: 0; height: 100%; }
@@ -720,7 +720,7 @@ html.lf-motion-ready .reveal.gold-divider:not(.in)::after { transform: scaleX(0)
 }
 /* gold detail: a thin line draws under the design name on hover / keyboard focus */
 .product-card h3 { position: relative; padding-bottom: .3rem; }
-.product-card h3::after { content: ""; position: absolute; inset-inline-start: 0; bottom: 0; width: 2.4rem; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: var(--line-origin, left); transition: transform .5s var(--ease); }
+.product-card h3::after { content: ""; position: absolute; inset-inline-start: 0; bottom: 0; width: 2.4rem; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: var(--line-origin, left); transition: transform var(--dur-fast) var(--ease); }
 html[dir="rtl"] .product-card h3::after { --line-origin: right; }
 .product-card:hover h3::after, .product-card:focus-within h3::after { transform: scaleX(1); }
 .badge-wholesale { background: var(--plum); color: #F3E4C8; border: 1px solid rgba(212,175,124,.45); letter-spacing: .14em; }
@@ -862,7 +862,7 @@ html[lang="ar"] .season-empty-kicker { letter-spacing: .04em; }
   position: relative; display: flex; flex-direction: column; justify-content: flex-end;
   min-height: 300px; border-radius: var(--r-lg); overflow: hidden; text-decoration: none;
   border: 1px solid var(--line-gold); isolation: isolate;
-  transition: transform var(--dur-base, .35s) ease, box-shadow var(--dur-base, .35s) ease;
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
 .season-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
 .season-card:focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 3px; }
@@ -893,7 +893,7 @@ html[dir="rtl"] .season-card:hover .season-card-cta svg { transform: scaleX(-1) 
 .season-card.has-media .season-media { display: flex; position: absolute; inset: 0; z-index: -1; gap: 2px; }
 .season-media img { flex: 1 1 0; min-width: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%;
   transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
-.season-card.has-media:hover .season-media img { transform: scale(1.04); }
+.season-card.has-media:hover .season-media img { transform: scale(1.03); }
 .season-card.has-media::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(to top, rgba(28,14,36,.92) 0%, rgba(28,14,36,.55) 38%, rgba(28,14,36,0) 68%); }
 .season-card.has-media .season-arch { display: none; }
