@@ -146,6 +146,7 @@ def bake_arabic(html: str, ar: dict) -> str:
         return fix
     html = re.sub(r'<\w+\b[^>]*\sdata-i18n-placeholder="[^"]+"[^>]*>', tag_attr("placeholder", "data-i18n-placeholder"), html)
     html = re.sub(r'<\w+\b[^>]*\sdata-i18n-aria="[^"]+"[^>]*>', tag_attr("aria-label", "data-i18n-aria"), html)
+    html = re.sub(r'<\w+\b[^>]*\sdata-i18n-alt="[^"]+"[^>]*>', tag_attr("alt", "data-i18n-alt"), html)
     return html
 
 def main() -> int:

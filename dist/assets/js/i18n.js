@@ -19,27 +19,25 @@
       'nav.contact': 'Contact',
 
       'hero.kicker': 'Gulf Abayas — Egypt',
-      'hero.imageNote': 'Brand imagery — not a photograph of a factory design.',
       'hero.title': 'Timeless Elegance',
-      'hero.sub': 'More than fashion, it’s a lifestyle. Modest Gulf-style abayas, manufactured in Egypt — wholesale only.',
-      'hero.cta': 'Explore Collection',
+      'hero.line': 'Modest Gulf-style abayas, manufactured in Egypt — wholesale only.',
+      'hero.ctaWinter': 'View the Winter edit',
+      'hero.ctaSummer': 'View the Summer edit',
+      'hero.caption': 'Model 2001',
+      'hero.photoAlt': 'Model 2001 — model front view',
+      'house.kicker': 'The House',
+      'house.text': 'LINDA FASHION is an Egyptian manufacturer of modest Gulf-style abayas, selling to wholesale traders and shop owners. Browse the designs here, then confirm quantities, availability and terms with us on WhatsApp.',
+      'house.link': 'About the house',
+      'why.title': 'Trading with LINDA FASHION',
+      'why.1': 'Egyptian manufacturer of modest Gulf-style abayas',
+      'why.2': 'Wholesale only — for traders and shop owners',
+      'why.3': 'Prices in EGP, per piece and per trade bundle',
+      'why.4': 'Inquiries and confirmation on WhatsApp — nothing is paid online',
       'hero.cta2': 'Wholesale Inquiry',
 
-      'features.quality': 'Made in Egypt',
-      'features.qualitySub': 'Egyptian manufacturer of Gulf abayas',
-      'features.designs': 'Modern Designs',
-      'features.designsSub': 'Contemporary Gulf styles',
-      'features.wholesale': 'Wholesale Only',
-      'features.wholesaleSub': 'For wholesale traders',
-      'features.langs': 'Arabic & English',
-      'features.langsSub': 'A fully bilingual experience',
 
-      'home.collectionsKicker': 'The House',
-      'home.collectionsTitle': 'Our Collections',
-      'home.collectionsText': 'The factory\'s designs, grouped by collection.',
       'home.featuredKicker': 'Curated Selection',
       'home.featuredTitle': 'Featured Designs',
-      'home.featuredText': 'A selection of the factory\'s published designs. Open a design to see every colour and view.',
       'home.viewAll': 'View All Designs',
 
       'empty.designsTitle': 'Designs Coming Soon',
@@ -53,9 +51,6 @@
       'cta.bandTitle': 'Direct from the <em>factory</em> to the trade',
       'cta.bandText': 'LINDA FASHION is an Egyptian manufacturer of modest Gulf-style abayas. Tell us what you need — we confirm quantities, availability and terms on WhatsApp.',
       'cta.bandBtn': 'Start a Wholesale Inquiry',
-      'cta.point1': 'Factory-direct',
-      'cta.point2': 'Wholesale only',
-      'cta.point3': 'Arabic & English',
 
       'catalog.searchLabel': 'Search designs',
       'catalog.searchPlaceholder': 'Search by design code or name…',
@@ -133,7 +128,6 @@
       'product.prevView': 'Previous view',
       'product.nextView': 'Next view',
       'card.prevImage': 'Previous image',
-      'hero.scroll': 'Scroll',
       'product.askModel': 'Ask about this model',
       'card.pause': 'Pause slideshow',
       'card.play': 'Play slideshow',
@@ -468,27 +462,25 @@
       'nav.contact': 'تواصل معنا',
 
       'hero.kicker': 'عبايات خليجية — مصر',
-      'hero.imageNote': 'صورة للهوية البصرية — وليست تصميمًا من المصنع.',
       'hero.title': 'أناقة خالدة',
-      'hero.sub': 'أكثر من مجرد أزياء، إنه أسلوب حياة. عبايات خليجية محتشمة تُصنع في مصر — بيع بالجملة فقط.',
-      'hero.cta': 'اكتشف المجموعة',
+      'hero.line': 'عبايات خليجية محتشمة تُصنع في مصر — بيع بالجملة فقط.',
+      'hero.ctaWinter': 'شاهد تشكيلة الشتاء',
+      'hero.ctaSummer': 'شاهد تشكيلة الصيف',
+      'hero.caption': 'موديل 2001',
+      'hero.photoAlt': 'موديل 2001 — عارضة — أمامي',
+      'house.kicker': 'عن الدار',
+      'house.text': 'LINDA FASHION مصنع مصري للعبايات الخليجية المحتشمة، يبيع لتجار الجملة وأصحاب المحلات. تصفّح التصاميم هنا، ثم أكّد معنا الكميات والتوفر والشروط عبر واتساب.',
+      'house.link': 'تعرّف على الدار',
+      'why.title': 'التعامل مع LINDA FASHION',
+      'why.1': 'مصنع مصري للعبايات الخليجية المحتشمة',
+      'why.2': 'جملة فقط — لتجار الجملة وأصحاب المحلات',
+      'why.3': 'الأسعار بالجنيه المصري، للقطعة ولعرض الجملة',
+      'why.4': 'الاستفسار والتأكيد عبر واتساب — لا يوجد دفع إلكتروني',
       'hero.cta2': 'استفسار جملة',
 
-      'features.quality': 'صنع في مصر',
-      'features.qualitySub': 'مصنع مصري للعبايات الخليجية',
-      'features.designs': 'تصاميم عصرية',
-      'features.designsSub': 'أنماط خليجية معاصرة',
-      'features.wholesale': 'جملة فقط',
-      'features.wholesaleSub': 'لتجار الجملة',
-      'features.langs': 'العربية والإنجليزية',
-      'features.langsSub': 'تجربة ثنائية اللغة بالكامل',
 
-      'home.collectionsKicker': 'دار LINDA',
-      'home.collectionsTitle': 'مجموعاتنا',
-      'home.collectionsText': 'تصاميم المصنع مجمّعة حسب المجموعة.',
       'home.featuredKicker': 'اختيار منسق',
       'home.featuredTitle': 'تصاميم مميزة',
-      'home.featuredText': 'مختارات من تصاميم المصنع المنشورة. افتح أي تصميم لترى كل ألوانه وزواياه.',
       'home.viewAll': 'عرض جميع التصاميم',
 
       'empty.designsTitle': 'التصاميم قريبًا',
@@ -502,9 +494,6 @@
       'cta.bandTitle': 'من <em>المصنع</em> مباشرة إلى أهل التجارة',
       'cta.bandText': 'LINDA FASHION مصنع مصري متخصص في العبايات الخليجية المحتشمة. أخبرنا بما تحتاجه — نؤكد الكميات والتوفر والشروط عبر واتساب.',
       'cta.bandBtn': 'ابدأ استفسار جملة',
-      'cta.point1': 'مباشرة من المصنع',
-      'cta.point2': 'جملة فقط',
-      'cta.point3': 'العربية والإنجليزية',
 
       'catalog.searchLabel': 'ابحث في التصاميم',
       'catalog.searchPlaceholder': 'ابحث بكود التصميم أو الاسم…',
@@ -582,7 +571,6 @@
       'product.prevView': 'الوصف السابق',
       'product.nextView': 'الوصف التالي',
       'card.prevImage': 'الصورة السابقة',
-      'hero.scroll': 'اكتشف المزيد',
       'product.askModel': 'اسأل عن هذا الموديل',
       'card.pause': 'إيقاف تبديل الصور',
       'card.play': 'تشغيل تبديل الصور',
@@ -941,6 +929,10 @@
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
       var key = el.getAttribute('data-i18n-aria');
       if (Object.prototype.hasOwnProperty.call(dict, key)) el.setAttribute('aria-label', dict[key]);
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-alt');
+      if (Object.prototype.hasOwnProperty.call(dict, key)) el.setAttribute('alt', dict[key]);
     });
     document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-lang-btn') === lang ? 'true' : 'false');

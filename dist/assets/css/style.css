@@ -1376,3 +1376,47 @@ html[dir="rtl"] .gal-arrow-v2 svg { transform: scaleX(-1); }
 .sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1rem; }
 @media (min-width: 768px) { .sheet { inset-inline: auto; inset-inline-end: 0; top: 0; bottom: 0; width: 400px; max-height: none; border-radius: 0; } }
 
+
+
+/* ==========================================================================
+   PHASE 3 — HOME "HOUSE EDIT" (CS-09)
+   ========================================================================== */
+/* Hero: a real design photo (4:5) and the copy beside it — no scrim, no text on the photo */
+.hx { display: grid; background: var(--ivory); }
+.hx-media { position: relative; margin: 0; background: var(--lf-ivory-deep); overflow: hidden; }
+.hx-media img { display: block; width: 100%; height: min(125vw, 50svh); object-fit: cover; object-position: 50% 18%; }
+.hx-caption {
+  position: absolute; bottom: .75rem; inset-inline-start: .75rem; display: inline-flex; align-items: center; min-height: var(--tap);
+  padding: 0 .9rem; border-radius: var(--r-pill); background: rgba(248, 247, 244, .92); color: var(--plum);
+  font-size: var(--fs-small); font-weight: 600; text-decoration: none;
+}
+.hx-caption:hover { background: var(--ivory); }
+.hx-copy { padding: 1.25rem var(--gutter) 1.75rem; }
+.hx-copy .kicker { margin-bottom: .35rem; }
+.hx-title { font-size: var(--fs-h1); line-height: 1.15; color: var(--plum); margin: 0 0 .5rem; }
+html[lang="ar"] .hx-title { line-height: 1.45; }
+.hx-line { color: var(--lf-ink); font-size: var(--fs-body); max-width: 34rem; margin: 0; }
+.hx-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-top: 1.1rem; }
+@media (min-width: 1024px) {
+  .hx { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); align-items: center; min-height: min(calc(100svh - var(--header-h)), 760px); }
+  .hx-media { order: 2; height: 100%; }
+  .hx-media img { height: 100%; min-height: 560px; max-height: 760px; }
+  .hx-copy { padding: 3rem clamp(2rem, 5vw, 5rem); }
+  .hx-title { font-size: var(--fs-display); }
+}
+
+/* House Edit: two sentences, centred, generous space */
+.house-edit-inner { max-width: 44rem; text-align: center; margin-inline: auto; }
+.house-text { font-size: clamp(1.05rem, 2.2vw, 1.3rem); line-height: 1.8; color: var(--plum); margin: .25rem 0 .75rem; }
+
+/* Featured: two large cards, facts column on wide screens */
+.featured-layout { display: grid; gap: clamp(1.25rem, 3vw, 2rem); }
+.featured-grid-lg { grid-template-columns: 1fr; }
+@media (min-width: 640px) { .featured-grid-lg { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) {
+  .featured-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+}
+.why-trade { background: var(--cream); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.5rem; }
+.why-trade ul { list-style: none; margin: .75rem 0 .5rem; padding: 0; display: grid; gap: .65rem; }
+.why-trade li { position: relative; padding-inline-start: 1.4rem; color: var(--lf-ink); font-size: var(--fs-small); line-height: 1.7; }
+.why-trade li::before { content: ""; position: absolute; inset-inline-start: 0; top: .62em; width: .5rem; height: .5rem; border-radius: 50%; border: 1px solid var(--gold-deep); }

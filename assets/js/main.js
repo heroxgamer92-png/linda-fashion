@@ -559,7 +559,7 @@
       try {
       if (!window.LF || !Array.isArray(window.LINDA_CATALOG) || window.LINDA_CATALOG_OK !== true) throw new Error('catalog data failed to load');
       var items = window.LF.published();
-      if (config.featuredOnly) items = items.filter(function (p) { return p.featured; }).slice(0, 4);
+      if (config.featuredOnly) items = items.filter(function (p) { return p.featured; }).slice(0, config.limit || 4);
       /* a season with no published designs gets no filter button (unless a link asked for it) */
       seasonButtons.forEach(function (btn) {
         var s = btn.getAttribute('data-season');
@@ -735,6 +735,15 @@
         card.classList.toggle('has-media', srcs.length > 0);
       });
       grid.classList.toggle('is-single', shown === 1);
+      /* the hero's main action opens a season that has designs (Winter today; Summer if only Summer has any) */
+      var heroCta = $('#hero-cta');
+      if (heroCta && items.length) {
+        var hasWinter = items.some(function (p) { return window.LF.seasonOf(p) === 'winter'; });
+        var season = hasWinter ? 'winter' : 'summer';
+        heroCta.setAttribute('href', heroCta.getAttribute('href').replace(/#\w+$/, '#' + season));
+        var label = heroCta.querySelector('[data-i18n]');
+        if (label) { label.setAttribute('data-i18n', season === 'winter' ? 'hero.ctaWinter' : 'hero.ctaSummer'); label.textContent = window.lfT(label.getAttribute('data-i18n')); }
+      }
     }
     document.addEventListener('lf:langchange', render);
     onRefresh(function (changed) { if (changed) render(); });
@@ -1111,7 +1120,7 @@
     applyWaVisibility();
     initCollectionsPage();
     initSeasonCards();
-    initCatalogPage({ grid: '#featured-grid', empty: '#featured-empty', none: null, count: null, search: null, availability: null, collection: null, sort: null, featuredOnly: true });
+    initCatalogPage({ grid: '#featured-grid', empty: '#featured-empty', none: null, count: null, search: null, availability: null, collection: null, sort: null, featuredOnly: true, limit: 2 });
     initCatalogPage({ grid: '#designs-grid', empty: '#designs-empty', none: '#designs-none', count: '#designs-count', search: '#designs-search', availability: '#designs-availability', collection: '#designs-collection', sort: '#designs-sort', seasonBar: true });
     initProductPage();
   }
