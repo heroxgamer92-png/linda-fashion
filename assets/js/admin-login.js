@@ -172,7 +172,7 @@
       e.preventDefault();
       var codeInput = $('#mfa-code');
       var code = codeInput ? codeInput.value.replace(/\D+/g, '') : '';
-      if (code.length !== 6) { showMsg('Enter the 6-digit code from your authenticator app.', 'error'); return; }
+      if (code.length !== 6) { showMsg(window.lfT('admin.mfaCodeLength'), 'error'); return; }
       if (mfaSubmit) mfaSubmit.disabled = true;
       window.LINDA_SB.verifyFactor(pendingFactorId, pendingChallengeId, code).then(function () {
         return finishSignIn();

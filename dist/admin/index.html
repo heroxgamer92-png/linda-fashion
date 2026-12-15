@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aEboMHWi1npOyICJ8womAV5H6eeDK0AB+1ncYiCNG84='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://kwadbcyzpcmpkisophkg.supabase.co; connect-src 'self' https://kwadbcyzpcmpkisophkg.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-C4IxZcNe7i40d5aElx4TVoV0lI3KEJ9la06H2rM+wZg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://kwadbcyzpcmpkisophkg.supabase.co; connect-src 'self' https://kwadbcyzpcmpkisophkg.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#2E1A3F">
 <meta property="og:type" content="website">
@@ -21,6 +21,8 @@
 <script>
 /* Set language & direction before first paint to avoid a flash of the wrong locale. */
 (function () {
+  /* path from this page to the site root ('' or '../'): photos stored as assets/img/… resolve from any folder */
+  window.LF_ROOT = '../';
   /* no attribute = no JavaScript: CSS then hides loading skeletons */
   document.documentElement.setAttribute('data-catalog', 'loading');
   try {
@@ -101,9 +103,9 @@
       </form>
 
       <form class="login-body" id="mfa-step" hidden novalidate>
-        <p class="mfa-lead" data-i18n="admin.twoFactorCode">أدخل الشفرة ذات الـ ٦ أرقام</p>
+        <p class="mfa-lead" data-i18n="admin.twoFactorCode">أدخل الشفرة ذات الـ 6 أرقام</p>
         <div class="field">
-          <label for="mfa-code">6-digit code</label>
+          <label for="mfa-code" data-i18n="admin.codeLabel">شفرة التحقق (6 أرقام)</label>
           <input id="mfa-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000" required>
         </div>
         <button type="submit" class="btn btn-plum" id="mfa-submit" style="width:100%;justify-content:center">
@@ -113,13 +115,13 @@
 
       <form class="login-body" id="mfa-enroll-step" hidden novalidate>
         <p class="mfa-lead"><strong data-i18n="admin.mfaEnrollTitle">إعداد التحقق بخطوتين</strong></p>
-        <p class="field-hint" data-i18n="admin.mfaEnrollLead">التحقق بخطوتين مطلوب لدخول لوحة التحكم. امسح هذا الرمز بتطبيق مصادقة (مثل Google Authenticator) ثم اكتب الشفرة ذات الـ ٦ أرقام التي يعرضها.</p>
+        <p class="field-hint" data-i18n="admin.mfaEnrollLead">التحقق بخطوتين مطلوب لدخول لوحة التحكم. امسح هذا الرمز بتطبيق مصادقة (مثل Google Authenticator) ثم اكتب الشفرة ذات الـ 6 أرقام التي يعرضها.</p>
         <div class="mfa-qr-wrap"><img id="mfa-enroll-qr" class="mfa-qr" alt="" width="200" height="200" hidden></div>
         <a class="btn btn-outline mfa-app-link" id="mfa-enroll-link" href="#" hidden data-i18n="admin.mfaOpenApp">أضِف الحساب لتطبيق المصادقة على هذا الموبايل</a>
         <p class="field-hint" data-i18n="admin.twoFactorSecret">إن تعذر المسح، اكتب هذا السر في تطبيق المصادقة:</p>
         <code class="secret-box" id="mfa-enroll-secret"></code>
         <div class="field">
-          <label for="mfa-enroll-code" data-i18n="admin.twoFactorCode">أدخل الشفرة ذات الـ ٦ أرقام</label>
+          <label for="mfa-enroll-code" data-i18n="admin.twoFactorCode">أدخل الشفرة ذات الـ 6 أرقام</label>
           <input id="mfa-enroll-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000" required>
         </div>
         <button type="submit" class="btn btn-plum" id="mfa-enroll-submit" style="width:100%;justify-content:center">
@@ -182,11 +184,11 @@
 </footer>
 
 
-<script src="../assets/js/i18n.js?v=4512a9d988"></script>
+<script src="../assets/js/i18n.js?v=3102b388ec"></script>
 <script src="../assets/js/catalog.js?v=e80d872197"></script>
 <script src="../assets/js/supabase-client.js?v=98c3611143"></script>
 <script src="../assets/js/admin-common.js?v=9d59d59f2b"></script>
-<script src="../assets/js/admin-login.js?v=4fa0738e53"></script>
+<script src="../assets/js/admin-login.js?v=93253b79bb"></script>
 <script src="../assets/js/main.js?v=984e006e7f"></script>
 </body>
 </html>
