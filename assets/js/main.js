@@ -260,6 +260,17 @@
     '</div>';
   }
 
+  /* CS-13: ' srcset=… sizes=…' for repository photos, '' otherwise */
+  var SIZES = {
+    card: '(max-width: 600px) 92vw, (max-width: 1023px) 46vw, 340px',
+    gallery: '(max-width: 900px) 100vw, 560px',
+    thumb: '80px',
+    chapter: '(max-width: 1023px) 100vw, 50vw'
+  };
+  function srcsetAttr(src, kind) {
+    var set = window.LF && window.LF.srcset ? window.LF.srcset(src) : '';
+    return set ? ' srcset="' + escapeAttr(set) + '" sizes="' + SIZES[kind] + '"' : '';
+  }
   function escapeAttr(str) {
     return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
@@ -286,7 +297,7 @@
       /* point every non-prefilled WhatsApp link at the editable settings value */
       var generic = window.LF.waLink ? window.LF.waLink(window.LF.inquiryMessage(null)) : base;
       $$('a[href*="wa.me/"]').forEach(function (a) {
-        if (a.id === 'pd-inquiry' || a.id === 'pd-sticky') return; /* keep their product + colour message */
+        if (a.id === 'pd-inquiry' || a.id === 'pd-sticky' || a.classList.contains('pd-back-ask')) return; /* keep their product + colour message */
         a.setAttribute('href', generic || base);
       });
     }
@@ -319,51 +330,45 @@
       var imgs = (p.imagesByColor || {})[e.colorId] || {};
       var back = (e.slotKey === 'modelFront' && imgs.modelBack) ? imgs.modelBack : '';
       return '<figure class="card-slide' + (i === 0 ? ' is-active' : '') + '" data-color="' + escapeAttr(e.colorId) + '" data-slot="' + e.slotKey + '"' + (back ? ' data-back="' + escapeAttr(back) + '"' : '') + ' aria-hidden="' + (i === 0 ? 'false' : 'true') + '">' +
-        '<img src="' + escapeAttr(e.src) + '" alt="' + escapeAttr(alt) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async">' +
+        '<img src="' + escapeAttr(e.src) + '"' + srcsetAttr(e.src, 'card') + ' width="928" height="1152" alt="' + escapeAttr(alt) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async">' +
       '</figure>';
     }).join('');
     if (!slides) {
       slides = '<figure class="card-slide is-active card-slide-missing">' + missingPhotoHTML() + '</figure>';
     }
-    var dots = entries.length > 1
-      ? '<div class="card-dots" role="group" aria-label="' + t('card.galleryDots') + '">' +
-          entries.map(function (e, i) {
-            var c = (p.colors || []).filter(function (cc) { return cc.id === e.colorId; })[0] || {};
-            return '<button type="button" class="card-dot' + (i === 0 ? ' is-active' : '') + '" data-index="' + i + '" aria-label="' + escapeAttr(colorName(c)) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '"></button>';
-          }).join('') +
-        '</div>'
-      : '';
+    /* CS-07: nothing on the photo. Below it: 24 px named swatches (44 px targets), the colour name, a visible pause. */
     var swatches = (p.colors || []).map(function (c, i) {
-      return '<button type="button" class="card-swatch' + (i === 0 ? ' is-active' : '') + '" data-color="' + escapeAttr(c.id) + '" style="background:' + swatchCss(c) + '" aria-label="' + escapeAttr(colorName(c)) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '"></button>';
+      return '<button type="button" class="card-swatch' + (i === 0 ? ' is-active' : '') + '" data-color="' + escapeAttr(c.id) + '" data-name="' + escapeAttr(colorName(c)) + '" aria-label="' + escapeAttr(colorName(c)) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '"><span class="card-swatch-dot" style="background:' + swatchCss(c) + '"></span></button>';
     }).join('');
-    var wholesaleBadge = p.wholesaleOnly ? '<span class="badge badge-wholesale card-badge">' + t('product.wholesaleOnly') + '</span>' : '';
-    var season = window.LF.seasonOf(p);
-    var seasonTag = season ? '<span class="season-tag season-tag-' + season + '">' + escapeAttr(window.LF.seasonName(p)) + '</span>' : '';
+    var firstColour = (p.colors || [])[0];
+    var seasonTxt = window.LF.seasonOf(p) ? escapeAttr(window.LF.seasonName(p)) : '';
     var retail = LF.formatPrice(p.retailPriceEGP);
     var wholesale = LF.formatPrice(p.wholesalePriceEGP);
     var priceBlock = wholesale
       ? '<span class="price">' + wholesale + '<small>' + t('product.perPiece') + '</small></span>'
       : (retail ? '<span class="price">' + retail + '<small>' + t('price.retail') + '</small></span>' : '');
-    var offerChip = (p.offer && p.offer.qty && p.offer.priceEGP)
-      ? '<span class="offer-chip" title="' + escapeAttr(t('product.offerLine').replace('{qty}', LF.formatNum(p.offer.qty)).replace('{offer}', LF.formatPrice(p.offer.priceEGP) || p.offer.priceEGP).replace('{full}', LF.formatPrice(p.offer.valueEGP) || p.offer.valueEGP)) + '">' + LF.formatNum(p.offer.qty) + ' × ' + (LF.formatPrice(p.offer.priceEGP) || p.offer.priceEGP) + '</span>'
-      : '';
-    var arrows = entries.length > 1
-      ? '<button class="card-arrow prev" type="button" aria-label="' + t('card.prevImage') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>' +
-        '<button class="card-arrow next" type="button" aria-label="' + t('card.nextImage') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>'
-      : '';
-    return '<article class="product-card">' +
-        '<div class="card-gallery">' +
-          '<div class="card-slides">' + slides + '</div>' +
-          wholesaleBadge + seasonTag + arrows + dots +
+    var bundle = LF.bundleLine ? LF.bundleLine(p.offer) : null;
+    var href = 'product.html?id=' + encodeURIComponent(p.id);
+    var controls = (p.colors || []).length
+      ? '<div class="card-controls">' +
+          '<div class="card-swatches" role="group" aria-label="' + t('product.colors') + '">' + swatches + '</div>' +
+          '<span class="card-colour-name" aria-hidden="true">' + escapeAttr(firstColour ? colorName(firstColour) : '') + '</span>' +
           (entries.length > 1 ? '<button type="button" class="card-pause" aria-pressed="false" aria-label="' + t('card.pause') + '">' +
             '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>' +
             '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg></button>' : '') +
-          '<div class="card-swatches" role="group" aria-label="' + t('product.colors') + '">' + swatches + '</div>' +
+        '</div>'
+      : '';
+    return '<article class="product-card">' +
+        '<div class="card-gallery">' +
+          '<a class="card-photo" href="' + href + '" tabindex="-1" aria-hidden="true"><div class="card-slides">' + slides + '</div></a>' +
         '</div>' +
-        '<a class="product-card-body" href="product.html?id=' + encodeURIComponent(p.id) + '" aria-label="' + escapeAttr(name) + '">' +
-          '<span class="design-code">' + escapeAttr(p.designCode || '—') + '</span>' +
+        controls +
+        '<a class="product-card-body" href="' + href + '" aria-label="' + escapeAttr(name) + '">' +
+          '<span class="card-meta"><span class="design-code">' + escapeAttr(p.designCode || '—') + '</span>' +
+            (seasonTxt ? '<span class="card-season">' + seasonTxt + '</span>' : '') + '</span>' +
           '<h3>' + escapeAttr(name) + '</h3>' +
-          '<span class="card-foot">' + priceBlock + offerChip + '</span>' +
+          '<span class="card-foot">' + priceBlock + '</span>' +
+          (bundle ? '<span class="card-bundle">' + escapeAttr(bundle) + '</span>' : '') +
         '</a>' +
       '</article>';
   }
@@ -381,7 +386,6 @@
       var slides = $$('.card-slide', card);
       if (!slides.length) return;
       var swatches = $$('.card-swatch', card);
-      var dotEls = $$('.card-dot', card);
       var idx = 0, interacted = false, timer = null, onScreen = false, paused = false;
       var pauseBtn = $('.card-pause', card);
       var auto = !(reduce && reduce.matches) && slides.length > 1;
@@ -397,10 +401,8 @@
           sw.classList.toggle('is-active', on);
           sw.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
-        dotEls.forEach(function (d, j) {
-          d.classList.toggle('is-active', j === idx);
-          d.setAttribute('aria-pressed', j === idx ? 'true' : 'false');
-        });
+        var nameEl = $('.card-colour-name', card), activeSw = swatches.filter(function (sw) { return sw.getAttribute('data-color') === cid; })[0];
+        if (nameEl && activeSw) nameEl.textContent = activeSw.getAttribute('data-name') || '';
       }
       function stop() { if (timer) { window.clearInterval(timer); timer = null; } }
       function start() {
@@ -409,14 +411,6 @@
         timer = window.setInterval(function () { idx = (idx + 1) % slides.length; setActive(idx); }, 3500);
       }
       function userShow(i) { interacted = true; stop(); setActive(i); }
-      $$('.card-arrow.prev', card).forEach(function (b) { b.addEventListener('click', function () { userShow(idx - 1); }); });
-      $$('.card-arrow.next', card).forEach(function (b) { b.addEventListener('click', function () { userShow(idx + 1); }); });
-      dotEls.forEach(function (d) {
-        d.addEventListener('click', function () {
-          var target = parseInt(d.getAttribute('data-index'), 10);
-          if (!isNaN(target)) userShow(target);
-        });
-      });
       swatches.forEach(function (sw) {
         sw.addEventListener('click', function () {
           var target = -1;
@@ -444,6 +438,7 @@
         $$('.card-slide[data-back]', card).forEach(function (fig) {
           var b = document.createElement('img');
           b.className = 'card-back'; b.alt = ''; b.decoding = 'async'; b.setAttribute('aria-hidden', 'true');
+          var bs = window.LF.srcset(fig.getAttribute('data-back')); if (bs) { b.sizes = SIZES.card; b.srcset = bs; }
           b.src = fig.getAttribute('data-back'); fig.removeAttribute('data-back'); fig.appendChild(b);
         });
       });
@@ -543,6 +538,75 @@
       applySeason(seasonCtaBtn.getAttribute('data-target') || 'all');
     });
 
+    /* CS-12: the toolbar appears only above FILTER_MIN designs; filters live in the URL;
+       phones open them in a native modal dialog (focus kept inside, Escape closes). */
+    var FILTER_MIN = 8;
+    var toolbar = $('#designs-toolbar'), phonebar = $('#catalog-phonebar'), sheet = $('#filter-sheet');
+    var phoneCount = $('#designs-count-phone'), activeEl = $('#filter-active');
+    var applyBtn = $('#filter-apply'), resetBtn = $('#filter-reset');
+    var filtersOn = false;
+    var FIELDS = [['q', search, ''], ['availability', availability, 'all'], ['collection', collection, 'all'], ['sort', sort, 'featured']];
+    function readFiltersFromURL() {
+      try {
+        var q = new URLSearchParams(window.location.search);
+        FIELDS.forEach(function (f) { if (f[1] && q.get(f[0]) !== null) f[1].value = q.get(f[0]); });
+      } catch (e) { /* ignore */ }
+    }
+    function writeFiltersToURL() {
+      if (!toolbar) return;
+      try {
+        var url = new URL(window.location.href);
+        FIELDS.forEach(function (f) {
+          var v = f[1] ? String(f[1].value || '').trim() : f[2];
+          if (!filtersOn || v === f[2] || v === '') url.searchParams.delete(f[0]); else url.searchParams.set(f[0], v);
+        });
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      } catch (e) { /* file:// — ignore */ }
+    }
+    function activeFilterCount() {
+      return FIELDS.filter(function (f) { return f[0] !== 'sort' && f[1] && String(f[1].value || '').trim() !== '' && f[1].value !== f[2]; }).length;
+    }
+    if (toolbar) readFiltersFromURL();
+    var sheetSaved = null;
+    function sheetCount() {
+      var items = window.LF.published();
+      return applyFilters(items, { q: search ? search.value : '', availability: availability ? availability.value : 'all',
+        collection: collection ? collection.value : 'all', sort: 'featured', season: currentSeason }).length;
+    }
+    function refreshApply() {
+      if (applyBtn) applyBtn.textContent = window.lfT('catalog.showN').replace('{n}', window.LF.designCount(sheetCount()));
+    }
+    function openSheet(focusSort) {
+      if (!sheet || !toolbar || typeof sheet.showModal !== 'function') return;
+      sheetSaved = FIELDS.map(function (f) { return f[1] ? f[1].value : null; });
+      $('#filter-sheet-body').appendChild(toolbar);
+      sheet.showModal();
+      refreshApply();
+      var target = focusSort ? sort : (search || availability);
+      if (target) target.focus();
+    }
+    function closeSheet(apply) {
+      if (!sheet || !sheet.open) return;
+      if (!apply && sheetSaved) FIELDS.forEach(function (f, i) { if (f[1]) f[1].value = sheetSaved[i]; });
+      sheetSaved = null;
+      sheet.close();
+    }
+    if (sheet) {
+      sheet.addEventListener('close', function () {
+        if (sheetSaved) FIELDS.forEach(function (f, i) { if (f[1]) f[1].value = sheetSaved[i]; }); /* Escape = cancel */
+        sheetSaved = null;
+        if (phonebar && toolbar) phonebar.parentNode.insertBefore(toolbar, phonebar.nextSibling);
+        render();
+        var opener = $('#open-filters'); if (opener) opener.focus();
+      });
+      sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(false); }); /* tap on the backdrop */
+      if (applyBtn) applyBtn.addEventListener('click', function () { sheetSaved = null; closeSheet(true); });
+      if (resetBtn) resetBtn.addEventListener('click', function () { FIELDS.forEach(function (f) { if (f[1]) f[1].value = f[2]; }); refreshApply(); });
+      var of = $('#open-filters'), os = $('#open-sort');
+      if (of) of.addEventListener('click', function () { openSheet(false); });
+      if (os) os.addEventListener('click', function () { openSheet(true); });
+    }
+
     var homeSection = config.featuredOnly ? grid.closest('section') : null;
     function showError() {
       /* Home has no error block: hide the featured section rather than show an empty one */
@@ -585,6 +649,15 @@
         var field = collection.closest('.toolbar-field');
         if (field) field.hidden = !items.some(function (p) { return window.LF.collectionName(p); });
       }
+      filtersOn = !!toolbar && items.length > FILTER_MIN;
+      if (toolbar) {
+        toolbar.hidden = !filtersOn;
+        if (phonebar) phonebar.hidden = !filtersOn;
+        if (!filtersOn) FIELDS.forEach(function (f) { if (f[1]) f[1].value = f[2]; }); /* a small range is shown whole */
+        /* with designs in one season only, the season bar has nothing to choose */
+        if (seasonBar) seasonBar.hidden = currentSeason === 'all' && items.length > 0 &&
+          ['winter', 'summer'].filter(function (s) { return items.some(function (p) { return window.LF.seasonOf(p) === s; }); }).length < 2;
+      }
       var state = {
         q: search ? search.value : '',
         availability: availability ? availability.value : 'all',
@@ -603,6 +676,10 @@
       grid.innerHTML = list.map(productCardHTML).join('');
       initCardGalleries(grid);
       if (countEl) countEl.textContent = seasonOnlyEmpty ? '' : (window.lfT('catalog.count') + ': ' + list.length);
+      if (phoneCount) phoneCount.textContent = countEl ? countEl.textContent : '';
+      if (activeEl) { var nAct = activeFilterCount(); activeEl.textContent = nAct ? ' (' + window.LF.formatNum(nAct) + ')' : ''; }
+      if (sheet && sheet.open) refreshApply();
+      writeFiltersToURL();
       if (skeletonEl) skeletonEl.hidden = true;
       if (errorEl) errorEl.hidden = true;
 
@@ -640,8 +717,10 @@
 
     [search, availability, collection, sort].forEach(function (el) {
       if (!el) return;
-      el.addEventListener('input', render);
-      el.addEventListener('change', render);
+      /* inside the phone sheet nothing changes until Apply; only the count follows */
+      var onChange = function () { if (sheet && sheet.open) refreshApply(); else render(); };
+      el.addEventListener('input', onChange);
+      el.addEventListener('change', onChange);
     });
     document.addEventListener('lf:langchange', render);
     onRefresh(function (changed) { if (changed) render(); });
@@ -714,7 +793,7 @@
         var name = window.lfT('season.' + season);
         return '<section class="chapter" id="' + season + '" aria-labelledby="chapter-' + season + '-title">' +
           '<div class="chapter-head">' +
-            '<figure class="chapter-media">' + (img ? '<img src="' + escapeAttr(img) + '" alt="" loading="lazy" decoding="async">' : '') + '</figure>' +
+            '<figure class="chapter-media">' + (img ? '<img src="' + escapeAttr(img) + '"' + srcsetAttr(img, 'chapter') + ' alt="" loading="lazy" decoding="async">' : '') + '</figure>' +
             '<div class="chapter-copy">' +
               '<span class="kicker">' + escapeAttr(window.LF.designCount(list.length)) + '</span>' +
               '<h2 class="t-h1" id="chapter-' + season + '-title">' + escapeAttr(name) + '</h2>' +
@@ -824,7 +903,7 @@
           '<legend class="sr-only">' + escapeAttr(name) + '</legend>' +
           '<label class="inq-pick">' +
             '<input type="checkbox"' + (on ? ' checked' : '') + '>' +
-            (img ? '<img src="' + escapeAttr(img) + '" alt="" width="64" height="80" loading="lazy" decoding="async">' : '<span class="inq-noimg"></span>') +
+            (img ? '<img src="' + escapeAttr(img) + '"' + srcsetAttr(img, 'thumb') + ' alt="" width="64" height="80" loading="lazy" decoding="async">' : '<span class="inq-noimg"></span>') +
             '<span class="inq-pick-text"><strong>' + escapeAttr(name) + '</strong>' +
               (p.designCode ? '<small>' + escapeAttr(window.lfT('product.code')) + ' ' + escapeAttr(p.designCode) + '</small>' : '') + '</span>' +
           '</label>' +
@@ -933,7 +1012,7 @@
         if (media && media.getAttribute('data-srcs') !== key) {
           media.setAttribute('data-srcs', key);
           media.innerHTML = srcs.map(function (s) {
-            return '<img src="' + escapeAttr(s) + '" alt="" loading="lazy" decoding="async">';
+            return '<img src="' + escapeAttr(s) + '"' + srcsetAttr(s, 'chapter') + ' alt="" loading="lazy" decoding="async">';
           }).join('');
         }
         card.classList.toggle('has-media', srcs.length > 0);
@@ -969,7 +1048,8 @@
     var notFound = $('#product-notfound');
     var tpl = $('#product-template');
 
-    var tabs = $$('.slot-tab', root);
+    var tabs = [];
+    var thumbsBox = $('#pd-thumbs');
     var mainSlot = $('#gallery-main-slot');
     var prevBtn = $('#gal-prev'), nextBtn = $('#gal-next');
     var galleryEl = $('#gallery-main'), countEl = $('#gal-count');
@@ -983,7 +1063,7 @@
       var old = frame && frame.querySelector('img');
       var token = ++swapToken;
       if (!old || chip || reduceGal) {
-        mainSlot.innerHTML = '<span class="gallery-frame"><img class="gallery-fade" src="' + escapeAttr(src) + '" alt="' + alt + '" style="width:100%;height:100%;object-fit:cover;border-radius:var(--r-md)">' + chip + '</span>';
+        mainSlot.innerHTML = '<span class="gallery-frame"><img class="gallery-fade" src="' + escapeAttr(src) + '"' + srcsetAttr(src, 'gallery') + ' width="928" height="1152"' + (old ? '' : ' fetchpriority="high"') + ' alt="' + alt + '" style=""width:100%;height:100%;object-fit:cover;border-radius:var(--r-md)">' + chip + '</span>';
         return;
       }
       if (old.getAttribute('src') === src) return;
@@ -991,6 +1071,7 @@
       img.className = 'gallery-fade is-swap';
       img.setAttribute('alt', alt.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'));
       img.setAttribute('style', old.getAttribute('style'));
+      var gs = window.LF.srcset(src); if (gs) { img.sizes = SIZES.gallery; img.srcset = gs; }
       img.src = src;
       var ready = img.decode ? img.decode() : Promise.resolve();
       ready.catch(function () {}).then(function () {
@@ -1005,16 +1086,16 @@
     }
     function updateCount() {
       if (!countEl) return;
-      var vis = visibleSlots(state.color).filter(function (k) { var s = slotOf(k); return s && typeof s !== 'object'; });
+      var vis = shownSlots();
       var i = vis.indexOf(state.slot);
       countEl.hidden = !product || vis.length < 2 || i === -1;
       if (!countEl.hidden) countEl.textContent = LF.formatNum(i + 1) + ' / ' + LF.formatNum(vis.length);
     }
     function preloadNext() {
-      var vis = visibleSlots(state.color);
+      var vis = shownSlots();
       var i = vis.indexOf(state.slot);
       var next = slotOf(vis[(i + 1) % vis.length]);
-      if (next && typeof next === 'string') { var pre = new Image(); pre.decoding = 'async'; pre.src = next; }
+      if (next && typeof next === 'string') { var pre = new Image(); pre.decoding = 'async'; var ps = window.LF.srcset(next); if (ps) { pre.sizes = SIZES.gallery; pre.srcset = ps; } pre.src = next; }
     }
     var state = { color: 'original', slot: 'modelFront' };
 
@@ -1029,14 +1110,37 @@
       var p = pendingFor(colorId);
       return IMAGE_ORDER.filter(function (s) { return p.indexOf(s) === -1; });
     }
-    function applyTabVisibility() {
-      var pending = pendingFor(state.color);
-      tabs.forEach(function (tab) {
-        var slot = tab.getAttribute('data-slot');
-        tab.hidden = pending.indexOf(slot) !== -1;
-      });
-      var vis = visibleSlots(state.color);
-      if (vis.indexOf(state.slot) === -1) state.slot = vis[0] || 'modelFront';
+    function hasImg(k) { var v = slotOf(k); return !!v && typeof v === 'string'; }
+    /* The views actually shown: approved photos only (no empty technical slots). When a colour has no
+       back view at all, a calm "back view on request" tile takes its place (CS-05). */
+    function shownSlots() {
+      if (!product) return IMAGE_ORDER.slice();
+      var v = visibleSlots(state.color).filter(hasImg);
+      if (v.length && v.indexOf('modelBack') === -1 && v.indexOf('mannequinBack') === -1) v.push('backRequest');
+      return v;
+    }
+    var BACK_ICON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3h5l2 4-1.2 1.3L17 20H7l1.7-11.7L7.5 7z"/><path d="M12 8v12"/></svg>';
+    function thumbLabel(k) { return k === 'backRequest' ? t('product.backRequest') : t(VIEW_KEY[k]); }
+    function renderThumbs() {
+      var list = shownSlots();
+      if (list.indexOf(state.slot) === -1) state.slot = list[0] || 'modelFront';
+      if (!thumbsBox) return;
+      thumbsBox.innerHTML = list.map(function (k) {
+        var inner = k === 'backRequest' ? '<span class="pd-thumb-req">' + BACK_ICON + '</span>'
+          : (product ? '<img src="' + escapeAttr(slotOf(k)) + '"' + srcsetAttr(slotOf(k), 'thumb') + ' alt="" loading="lazy" decoding="async">' : '<span class="pd-thumb-label">' + thumbLabel(k) + '</span>');
+        return '<button type="button" class="slot-tab pd-thumb" role="tab" data-slot="' + k + '" aria-selected="' + (k === state.slot ? 'true' : 'false') + '" aria-label="' + escapeAttr(thumbLabel(k)) + '">' + inner + '</button>';
+      }).join('');
+      tabs = $$('.slot-tab', thumbsBox);
+      tabs.forEach(function (tab) { tab.addEventListener('click', function () { showSlot(tab.getAttribute('data-slot')); }); });
+      thumbsBox.hidden = list.length < 2;
+    }
+    function backRequestHTML() {
+      var link = (window.LF_WA_ENABLED !== false && LF.waLink) ? LF.waLink(inquiryMessage() + ' ' + t('product.backAsk')) : '';
+      return '<div class="back-request">' + BACK_ICON +
+        '<p class="back-request-title">' + t('product.backRequest') + '</p>' +
+        '<p class="back-request-text">' + t('product.backRequestText') + '</p>' +
+        (link ? '<a class="btn btn-primary pd-back-ask" href="' + escapeAttr(link) + '" target="_blank" rel="noopener">' + t('product.backAskCta') + '</a>' : '') +
+      '</div>';
     }
     if (product) {
       var wanted = (params.get('color') || '').toLowerCase();
@@ -1083,10 +1187,16 @@
         sticky.hidden = btn.hidden || !product;
         sticky.href = btn.href;
         if (!sticky._watch && 'IntersectionObserver' in window) {
+          var priceEl = $('#pd-price') || btn, seen = { price: true, btn: true }, priceAbove = false;
           sticky._watch = new IntersectionObserver(function (es) {
-            es.forEach(function (en) { sticky.classList.toggle('is-on', !en.isIntersecting); });
+            es.forEach(function (en) {
+              if (en.target === btn) seen.btn = en.isIntersecting;
+              if (en.target === priceEl) { seen.price = en.isIntersecting; priceAbove = !en.isIntersecting && en.boundingClientRect.top < 0; }
+            });
+            sticky.classList.toggle('is-on', !seen.price && priceAbove && !seen.btn);
           });
           sticky._watch.observe(btn);
+          if (priceEl !== btn) sticky._watch.observe(priceEl);
         } else if (!('IntersectionObserver' in window)) { sticky.classList.add('is-on'); }
       }
     }
@@ -1095,6 +1205,10 @@
       var label = VIEW_KEY[key];
       if (!product) {
         mainSlot.innerHTML = slotHTML(label, null, IMAGE_ORDER.indexOf(key) + 1);
+      } else if (key === 'backRequest') {
+        swapToken++;
+        mainSlot.innerHTML = backRequestHTML();
+        updateCount();
       } else {
         var src = slotOf(key);
         if (src && typeof src === 'object') src = null; /* unresolved signed URL */
@@ -1128,7 +1242,7 @@
       var exists = colors.some(function (c) { return c.id === colorId; });
       if (!exists) return;
       state.color = colorId;
-      applyTabVisibility();
+      renderThumbs();
       var c = colors.filter(function (cc) { return cc.id === colorId; })[0];
       var nameEl = $('#pd-color-name'); if (nameEl) nameEl.textContent = colorName(c);
       $$('.color-swatch', $('#pd-colors')).forEach(function (btn) {
@@ -1149,9 +1263,8 @@
       }
     }
 
-    tabs.forEach(function (tab) { tab.addEventListener('click', function () { showSlot(tab.getAttribute('data-slot')); }); });
     function step(delta) {
-      var vis = visibleSlots(state.color);
+      var vis = shownSlots();
       var i = vis.indexOf(state.slot);
       if (i === -1) i = 0;
       showSlot(vis[(i + delta + vis.length) % vis.length]);
@@ -1205,7 +1318,7 @@
           if (!colors.some(function (c) { return c.id === state.color; })) state.color = colors[0] ? colors[0].id : 'original';
           showNotFound(false);
           fill();
-          applyTabVisibility();
+          renderThumbs();
           showSlot(state.slot);
         } else if (!next && product && id) {
           product = null;
@@ -1217,43 +1330,29 @@
 
     if (id && !product && notFound) { showNotFound(true); return; }
 
-    function fill() {
+    function fillText() {
       $('#pd-name').textContent = LF.name(product);
-      $('#pd-code').textContent = product.designCode || t('product.dash');
-      var codeDd = $('#pd-code-dd'); if (codeDd) codeDd.textContent = product.designCode || t('product.dash');
-      var seasonRow = $('#row-season');
-      var seasonName = window.LF.seasonName(product);
-      if (seasonRow) { if (seasonName) { $('#pd-season').textContent = seasonName; seasonRow.hidden = false; } else { seasonRow.hidden = true; } }
-      var colRow = $('#row-collection');
-      var colName = LF.collectionName(product);
-      if (colRow) { if (colName) { $('#pd-collection').textContent = colName; } else { colRow.hidden = true; } }
-      var retail = LF.formatPrice(product.retailPriceEGP);
-      var wholesale = LF.formatPrice(product.wholesalePriceEGP);
-      var retailRow = $('#row-retail'), wholesaleRow = $('#row-wholesale');
-      if (retail) { $('#pd-retail').textContent = retail; } else if (retailRow) { retailRow.hidden = true; }
-      if (wholesale && wholesaleRow) { $('#pd-wholesale').innerHTML = escapeAttr(wholesale) + ' <span style="font-size:.72em;color:var(--gray)">/ ' + t('product.perPiece') + '</span>'; }
-      // no price at all: the price rows stay hidden (no explanatory note on the public page)
+      var crumb = $('#pd-crumb'); if (crumb) crumb.textContent = LF.name(product);
+      var seasonEl = $('#pd-season'), seasonName = window.LF.seasonName(product);
+      if (seasonEl) { seasonEl.textContent = seasonName || ''; seasonEl.hidden = !seasonName; }
+      var wholesale = LF.formatPrice(product.wholesalePriceEGP), retail = LF.formatPrice(product.retailPriceEGP);
+      var priceEl = $('#pd-price'); if (priceEl) { priceEl.hidden = !wholesale; if (wholesale) $('#pd-wholesale').textContent = wholesale; }
+      var retailRow = $('#row-retail'); if (retailRow) { retailRow.hidden = !retail; if (retail) $('#pd-retail').textContent = retail; }
+      var bundle = LF.bundleLine ? LF.bundleLine(product.offer) : null;
+      var bundleEl = $('#pd-bundle'); if (bundleEl) { bundleEl.hidden = !bundle; bundleEl.textContent = bundle || ''; }
       var availEl = $('#pd-availability'); if (availEl) availEl.textContent = product.available ? t('catalog.available') : t('catalog.unavailable');
-      var desc = $('#pd-desc'); if (desc) desc.textContent = LF.desc(product);
+      var desc = $('#pd-desc'); if (desc) { desc.textContent = LF.desc(product); desc.hidden = !desc.textContent; }
+      var colRow = $('#row-collection'), colName = LF.collectionName(product);
+      if (colRow) { colRow.hidden = !colName; if (colName) $('#pd-collection').textContent = colName; }
+      var nm = $('#pd-color-name');
+      if (nm) { var cInit = colors.filter(function (cc) { return cc.id === state.color; })[0]; nm.textContent = cInit ? colorName(cInit) : ''; }
+    }
+    function fill() {
+      $('#pd-code').textContent = product.designCode || t('product.dash');
       var wFlag = $('#pd-wholesale-only'); if (wFlag) wFlag.hidden = !product.wholesaleOnly;
+      fillText();
       var block = $('#pd-colors-block');
-      if (block && colors.length) {
-        block.hidden = false;
-        renderSwatches();
-        var nm = $('#pd-color-name');
-        if (nm) { var cInit = colors.filter(function (cc) { return cc.id === state.color; })[0]; nm.textContent = colorName(cInit); }
-      }
-      var offer = product.offer;
-      var offerBox = $('#pd-offer');
-      if (offerBox) offerBox.hidden = !offer;
-      if (offerBox && offer) {
-        offerBox.hidden = false;
-        var setText = function (sel, val) { var el = $(sel); if (el) el.textContent = val; };
-        setText('#pd-offer-title', t('product.offerTitle').replace('{qty}', LF.formatNum(offer.qty)));
-        setText('#pd-offer-price', LF.formatPrice(offer.priceEGP) || offer.priceEGP);
-        setText('#pd-offer-value', LF.formatPrice(offer.valueEGP) || offer.valueEGP);
-        setText('#pd-offer-save', t('product.offerSave').replace('{save}', LF.formatPrice(offer.saveEGP) || offer.saveEGP));
-      }
+      if (block && colors.length) { block.hidden = false; renderSwatches(); }
       var banner = $('#template-banner'); if (banner) banner.hidden = true;
       refreshInquiry();
     }
@@ -1268,26 +1367,18 @@
         if (href) inquiryBtnTpl.href = href; else inquiryBtnTpl.hidden = true;
       }
     }
-    applyTabVisibility();
+    renderThumbs();
     showSlot(state.slot);
     document.addEventListener('lf:langchange', function () {
       if (product) {
-        $('#pd-name').textContent = LF.name(product);
-        var d = $('#pd-desc'); if (d) d.textContent = LF.desc(product);
-        var sRow = $('#row-season'); if (sRow && !sRow.hidden) { var sName = window.LF.seasonName(product); if (sName) $('#pd-season').textContent = sName; }
-        var nm2 = $('#pd-color-name');
-        if (nm2) { var cL = colors.filter(function (cc) { return cc.id === state.color; })[0]; nm2.textContent = colorName(cL); }
+        fillText();
         renderSwatches();
-        var wholesaleRow2 = $('#row-wholesale');
-        if (wholesaleRow2 && !wholesaleRow2.hidden) { var w = LF.formatPrice(product.wholesalePriceEGP); if (w) $('#pd-wholesale').innerHTML = escapeAttr(w) + ' <span style="font-size:.72em;color:var(--gray)">/ ' + t('product.perPiece') + '</span>'; }
-        var offerBox2 = $('#pd-offer');
-        if (offerBox2 && !offerBox2.hidden && product.offer) { var ot = $('#pd-offer-title'); if (ot) ot.textContent = t('product.offerTitle').replace('{qty}', LF.formatNum(product.offer.qty)); var sv = $('#pd-offer-save'); if (sv) sv.textContent = t('product.offerSave').replace('{save}', LF.formatPrice(product.offer.saveEGP) || product.offer.saveEGP); }
         refreshInquiry();
       }
       var currentTab = root.querySelector('.slot-tab[aria-selected="true"]');
-      applyTabVisibility();
+      renderThumbs();
       var wanted = currentTab ? currentTab.getAttribute('data-slot') : state.slot;
-      var vis = visibleSlots(state.color);
+      var vis = shownSlots();
       showSlot(vis.indexOf(wanted) !== -1 ? wanted : (vis[0] || 'modelFront'));
     });
   }

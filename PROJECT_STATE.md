@@ -3,6 +3,9 @@
 _Agent-maintained continuity file. Update before ending every turn. Read this first after any context loss or new session._
 
 ## Last updated
+- 2026-12-15 (Phase 4) — Cards, design page, filters, responsive images done (notes `docs/phase4/notes.md`).
+  Unit 38/38, browser 91/91. **Waiting for owner approval of the cards and the design page.** Owner to type
+  "جملي" as the Arabic name of colour Original (Model 2001) in the admin. Phase 3 pages approved; desktop home kept.
 - 2026-12-15 (Phase 3) — Pages rebuilt per the plan (buttons, CS-17, CS-09, CS-10, CS-11, About + Contact), one
   commit each; notes `docs/phase3/page-notes.md`. Unit 36/36, browser 72/72. **Waiting for the owner to approve each
   page (phone + computer) and sign off the new copy.** DB untouched; D-06 DB question still open.

@@ -69,6 +69,26 @@
       return (lang === 'ar' ? p.descAr || p.descEn : p.descEn || p.descAr) || '';
     },
 
+    /** D-07 trade bundle as a plain line: "4 pieces · EGP 4,200 (EGP 1,050 each)".
+        The per-piece part only when it is a whole number; null when there is no valid bundle. */
+    bundleLine: function (offer) {
+      if (!offer) return null;
+      var qty = Number(offer.qty), total = this.formatPrice(offer.priceEGP);
+      if (!(qty >= 2) || Math.floor(qty) !== qty || !total) return null;
+      var lang = (window.LF_I18N && window.LF_I18N.getLang()) || 'en';
+      var each = Number(offer.priceEGP) / qty;
+      var eachTxt = Math.floor(each) === each ? this.formatPrice(each) : null;
+      var pieces = lang === 'ar' ? (qty <= 10 ? qty + ' قطع' : qty + ' قطعة') : qty + ' pieces';
+      return pieces + ' · ' + total + (eachTxt ? (lang === 'ar' ? ' (' + eachTxt + ' للقطعة)' : ' (' + eachTxt + ' each)') : '');
+    },
+
+    /** CS-13: responsive candidates for a repository photo (tools/make_derivatives.py writes
+        <view>-480.webp and <view>-768.webp next to every master). Other paths (uploads) get none. */
+    srcset: function (src) {
+      var m = /^((?:\.\.\/)*assets\/img\/products\/[a-z0-9\/-]+)\.jpg$/.exec(String(src || ''));
+      return m ? m[1] + '-480.webp 480w, ' + m[1] + '-768.webp 768w, ' + src + ' 928w' : '';
+    },
+
     /** A plain count; Western digits in both languages (D-09). */
     formatNum: function (n) {
       try { return new Intl.NumberFormat('en-EG').format(n); } catch (e) { return String(n); }

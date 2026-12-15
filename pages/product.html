@@ -8,13 +8,13 @@
     <a class="preview-exit" id="preview-exit" href="admin/dashboard.html" data-i18n="preview.exit">Exit preview</a>
   </div>
 
-  <section class="section" style="padding-top:2rem">
+  <section class="section pd-page" style="padding-top:2rem">
     <div class="container">
 
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="{{ROOT}}index.html" data-i18n="nav.home">Home</a><span aria-hidden="true">›</span>
         <a href="{{ROOT}}designs.html" data-i18n="product.breadcrumbDesigns">All Designs</a><span aria-hidden="true">›</span>
-        <span aria-current="page" data-i18n="product.breadcrumbCurrent">Design Details</span>
+        <span aria-current="page" id="pd-crumb" data-i18n="product.breadcrumbCurrent">Design Details</span>
       </nav>
 
       <!-- Shown only when ?id= matches no published design -->
@@ -45,48 +45,31 @@
 
         <div class="product-layout" id="product-root">
 
-          <!-- ── Gallery: five slots ─────────────────────────── -->
-          <div>
+          <!-- ── Gallery: one steady 4:5 frame + photo thumbnails (CS-08) ── -->
+          <div class="pd-gallery">
             <div class="gallery-main" id="gallery-main"><div id="gallery-main-slot"></div>
               <span class="gal-count" id="gal-count" aria-hidden="true" hidden></span>
-              <button class="gal-arrow prev" type="button" id="gal-prev" aria-label="Previous view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-              <button class="gal-arrow next" type="button" id="gal-next" aria-label="Next view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+              <button class="gal-arrow prev" type="button" id="gal-prev" aria-label="Previous view" data-i18n-aria="gallery.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button class="gal-arrow next" type="button" id="gal-next" aria-label="Next view" data-i18n-aria="gallery.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
             </div>
-            <div class="slot-tabs" role="tablist" aria-label="Views">
-              <button class="slot-tab" role="tab" data-slot="modelFront" aria-selected="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="5.2" r="2.4"/><path d="M12 8.5c-3.6 1-6 4-6 8.2V21M12 8.5c3.6 1 6 4 6 8.2V21M9 21v-4m6 4v-4"/></svg><span data-i18n="view.modelFront">Model — Front</span></button>
-              <button class="slot-tab" role="tab" data-slot="modelBack" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="5.2" r="2.4"/><path d="M12 8.5c-3.6 1-6 4-6 8.2V21M12 8.5c3.6 1 6 4 6 8.2V21M9 21v-4m6 4v-4"/></svg><span data-i18n="view.modelBack">Model — Back</span></button>
-              <button class="slot-tab" role="tab" data-slot="mannequinFront" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a1.6 1.6 0 0 1 1.6 1.6c0 .6-.3 1-.7 1.3M12 3a1.6 1.6 0 0 0-1.6 1.6c0 .6.3 1 .7 1.3M10.6 5.9 8.1 7.2C6.8 7.9 6.2 9.4 6.6 10.8l.3 1.4c.2.8.7 1.4 1.6 1.4h7c.9 0 1.4-.6 1.6-1.4l.3-1.4c.4-1.4-.2-2.9-1.5-3.6l-2.5-1.3"/><path d="M12 13.6V16M8.5 21h7M9.5 21c0-2 1-3.2 2.5-3.2s2.5 1.2 2.5 3.2"/></svg><span data-i18n="view.mannequinFront">Mannequin — Front</span></button>
-              <button class="slot-tab" role="tab" data-slot="mannequinBack" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a1.6 1.6 0 0 1 1.6 1.6c0 .6-.3 1-.7 1.3M12 3a1.6 1.6 0 0 0-1.6 1.6c0 .6.3 1 .7 1.3M10.6 5.9 8.1 7.2C6.8 7.9 6.2 9.4 6.6 10.8l.3 1.4c.2.8.7 1.4 1.6 1.4h7c.9 0 1.4-.6 1.6-1.4l.3-1.4c.4-1.4-.2-2.9-1.5-3.6l-2.5-1.3"/><path d="M12 13.6V16M8.5 21h7M9.5 21c0-2 1-3.2 2.5-3.2s2.5 1.2 2.5 3.2"/></svg><span data-i18n="view.mannequinBack">Mannequin — Back</span></button>
-              <button class="slot-tab" role="tab" data-slot="isolated" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l1.5 4L19 10.5 16 20H8L5 10.5 7.5 8 9 4z"/></svg><span data-i18n="view.isolated">Isolated Product</span></button>
-            </div>
+            <div class="pd-thumbs slot-tabs" id="pd-thumbs" role="tablist" aria-label="Views" data-i18n-aria="gallery.views"></div>
           </div>
 
-          <!-- ── Info panel ─────────────────────────── -->
+          <!-- ── Information: name and price first ── -->
           <div class="product-info">
-            <span class="design-code" id="pd-code">—</span>
-            <span class="wholesale-flag" id="pd-wholesale-only" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.7-4.5A1 1 0 0 1 5.6 4h12.8a1 1 0 0 1 .9.5L21 9M3 9h18M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9M9 13h6"/></svg><span data-i18n="product.wholesaleOnly">Wholesale only</span></span>
-            <h1 id="pd-name"><span class="skel-line" aria-hidden="true"></span></h1>
-            <p class="info-collection" id="row-collection"><span data-i18n="product.collection">Collection</span>: <span id="pd-collection">—</span></p>
-            <div class="info-divider" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg></div>
-            <p id="pd-desc" class="info-collection" style="font-size:.92rem;color:var(--ink)"></p>
-            <div class="color-block" id="pd-colors-block" hidden>
-              <span class="color-label"><span data-i18n="product.colors">Color</span>: <strong id="pd-color-name">Original</strong></span>
-              <div class="color-swatches" id="pd-colors" role="group" aria-label="Color"></div>
+            <div class="pd-meta">
+              <span class="design-code" id="pd-code">—</span>
+              <span class="pd-season" id="pd-season" hidden></span>
+              <span class="pd-wholesale-only" id="pd-wholesale-only" hidden data-i18n="product.wholesaleOnly">Wholesale only</span>
             </div>
+            <h1 id="pd-name"><span class="skel-line" aria-hidden="true"></span></h1>
+            <p class="pd-price" id="pd-price" hidden><strong id="pd-wholesale"></strong> <span class="pd-per" data-i18n="product.perPiece">per piece</span></p>
+            <p class="pd-retail" id="row-retail" hidden><span data-i18n="product.retail">Retail price</span>: <span id="pd-retail"></span></p>
+            <p class="pd-bundle" id="pd-bundle" hidden></p>
 
-            <dl class="spec-list">
-              <div class="spec-row" id="row-code"><dt data-i18n="product.code">Design code</dt><dd id="pd-code-dd">—</dd></div>
-              <div class="spec-row" id="row-season" hidden><dt data-i18n="product.season">Season</dt><dd id="pd-season">—</dd></div>
-              <div class="spec-row" id="row-retail"><dt data-i18n="product.retail">Retail price</dt><dd id="pd-retail">—</dd></div>
-              <div class="spec-row" id="row-wholesale"><dt data-i18n="product.wholesale">Wholesale price</dt><dd id="pd-wholesale">—</dd></div>
-              <div class="spec-row"><dt data-i18n="product.availability">Availability</dt><dd id="pd-availability">—</dd></div>
-            </dl>
-
-            <div class="offer-box" id="pd-offer" hidden>
-              <div class="offer-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3H4a1 1 0 0 0-1 1v5.59A2 2 0 0 0 3.83 11l9.58 9.59a2 2 0 0 0 2.83 0l4.35-4.35a2 2 0 0 0 0-2.83z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span id="pd-offer-title">Wholesale offer</span></div>
-              <div class="offer-figures"><strong class="offer-price" id="pd-offer-price"></strong><span class="offer-instead"><span data-i18n="product.offerInstead">instead of</span> <s id="pd-offer-value"></s></span></div>
-              <span class="offer-save" id="pd-offer-save"></span>
-              <p class="offer-note" data-i18n="product.offerNote">No online payment here — inquire and confirm the details on WhatsApp.</p>
+            <div class="color-block" id="pd-colors-block" hidden>
+              <span class="color-label"><span data-i18n="product.colors">Color</span>: <strong id="pd-color-name"></strong></span>
+              <div class="color-swatches" id="pd-colors" role="group" aria-label="Color" data-i18n-aria="product.colors"></div>
             </div>
 
             <div class="inquiry-row">
@@ -95,8 +78,17 @@
                 <span data-i18n="product.inquiry">Inquire on WhatsApp</span>
               </a>
               <p class="wa-absent" hidden data-i18n="wa.absentNote"></p>
-              <a class="btn btn-outline" href="{{ROOT}}designs.html"><span data-i18n="product.back">Back to All Designs</span></a>
               <a class="btn-text" id="pd-multi" href="{{ROOT}}wholesale.html" data-i18n="product.multi">Ask about several designs</a>
+            </div>
+            <p class="pd-note" data-i18n="product.offerNote">No online payment here — inquire and confirm the details on WhatsApp.</p>
+
+            <div class="pd-details">
+              <p id="pd-desc" class="pd-desc"></p>
+              <p class="info-collection" id="row-collection"><span data-i18n="product.collection">Collection</span>: <span id="pd-collection">—</span></p>
+              <dl class="spec-list">
+                <div class="spec-row"><dt data-i18n="product.availability">Availability</dt><dd id="pd-availability">—</dd></div>
+              </dl>
+              <a class="btn-text" href="{{ROOT}}designs.html" data-i18n="product.back">Back to All Designs</a>
             </div>
           </div>
         </div>
