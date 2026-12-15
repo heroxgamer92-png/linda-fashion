@@ -302,8 +302,9 @@
       '</article>';
   }
 
-  /* Card gallery: auto-rotates every 3.5s with elegant crossfade.
-     Pauses on hover / focus / touch / reduced-motion / hidden tab. */
+  /* Card colour rotation: one colour every 4.5 s (plan section 10: at least 4 s), cross-fading.
+     Stops on hover / focus / touch / pause button / reduced motion / off screen / hidden tab. */
+  var ROTATE_MS = 4500;
   function initCardGalleries(scope) {
     var root = scope || document;
     if (carouselScopes.indexOf(root) === -1) carouselScopes.push(root);
@@ -337,7 +338,7 @@
       function start() {
         stop();
         if (!auto || interacted || paused || !onScreen || document.hidden) return;
-        timer = window.setInterval(function () { idx = (idx + 1) % slides.length; setActive(idx); }, 3500);
+        timer = window.setInterval(function () { idx = (idx + 1) % slides.length; setActive(idx); }, ROTATE_MS);
       }
       function userShow(i) { interacted = true; stop(); setActive(i); }
       swatches.forEach(function (sw) {
