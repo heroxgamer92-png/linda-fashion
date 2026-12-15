@@ -82,6 +82,13 @@
       return pieces + ' · ' + total + (eachTxt ? (lang === 'ar' ? ' (' + eachTxt + ' للقطعة)' : ' (' + eachTxt + ' each)') : '');
     },
 
+    /** CS-13: responsive candidates for a repository photo (tools/make_derivatives.py writes
+        <view>-480.webp and <view>-768.webp next to every master). Other paths (uploads) get none. */
+    srcset: function (src) {
+      var m = /^((?:\.\.\/)*assets\/img\/products\/[a-z0-9\/-]+)\.jpg$/.exec(String(src || ''));
+      return m ? m[1] + '-480.webp 480w, ' + m[1] + '-768.webp 768w, ' + src + ' 928w' : '';
+    },
+
     /** A plain count; Western digits in both languages (D-09). */
     formatNum: function (n) {
       try { return new Intl.NumberFormat('en-EG').format(n); } catch (e) { return String(n); }

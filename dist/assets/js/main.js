@@ -260,6 +260,17 @@
     '</div>';
   }
 
+  /* CS-13: ' srcset=… sizes=…' for repository photos, '' otherwise */
+  var SIZES = {
+    card: '(max-width: 600px) 92vw, (max-width: 1023px) 46vw, 340px',
+    gallery: '(max-width: 900px) 100vw, 560px',
+    thumb: '80px',
+    chapter: '(max-width: 1023px) 100vw, 50vw'
+  };
+  function srcsetAttr(src, kind) {
+    var set = window.LF && window.LF.srcset ? window.LF.srcset(src) : '';
+    return set ? ' srcset="' + escapeAttr(set) + '" sizes="' + SIZES[kind] + '"' : '';
+  }
   function escapeAttr(str) {
     return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
@@ -319,7 +330,7 @@
       var imgs = (p.imagesByColor || {})[e.colorId] || {};
       var back = (e.slotKey === 'modelFront' && imgs.modelBack) ? imgs.modelBack : '';
       return '<figure class="card-slide' + (i === 0 ? ' is-active' : '') + '" data-color="' + escapeAttr(e.colorId) + '" data-slot="' + e.slotKey + '"' + (back ? ' data-back="' + escapeAttr(back) + '"' : '') + ' aria-hidden="' + (i === 0 ? 'false' : 'true') + '">' +
-        '<img src="' + escapeAttr(e.src) + '" alt="' + escapeAttr(alt) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async">' +
+        '<img src="' + escapeAttr(e.src) + '"' + srcsetAttr(e.src, 'card') + ' width="928" height="1152" alt="' + escapeAttr(alt) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async">' +
       '</figure>';
     }).join('');
     if (!slides) {
@@ -427,6 +438,7 @@
         $$('.card-slide[data-back]', card).forEach(function (fig) {
           var b = document.createElement('img');
           b.className = 'card-back'; b.alt = ''; b.decoding = 'async'; b.setAttribute('aria-hidden', 'true');
+          var bs = window.LF.srcset(fig.getAttribute('data-back')); if (bs) { b.sizes = SIZES.card; b.srcset = bs; }
           b.src = fig.getAttribute('data-back'); fig.removeAttribute('data-back'); fig.appendChild(b);
         });
       });
@@ -781,7 +793,7 @@
         var name = window.lfT('season.' + season);
         return '<section class="chapter" id="' + season + '" aria-labelledby="chapter-' + season + '-title">' +
           '<div class="chapter-head">' +
-            '<figure class="chapter-media">' + (img ? '<img src="' + escapeAttr(img) + '" alt="" loading="lazy" decoding="async">' : '') + '</figure>' +
+            '<figure class="chapter-media">' + (img ? '<img src="' + escapeAttr(img) + '"' + srcsetAttr(img, 'chapter') + ' alt="" loading="lazy" decoding="async">' : '') + '</figure>' +
             '<div class="chapter-copy">' +
               '<span class="kicker">' + escapeAttr(window.LF.designCount(list.length)) + '</span>' +
               '<h2 class="t-h1" id="chapter-' + season + '-title">' + escapeAttr(name) + '</h2>' +
@@ -891,7 +903,7 @@
           '<legend class="sr-only">' + escapeAttr(name) + '</legend>' +
           '<label class="inq-pick">' +
             '<input type="checkbox"' + (on ? ' checked' : '') + '>' +
-            (img ? '<img src="' + escapeAttr(img) + '" alt="" width="64" height="80" loading="lazy" decoding="async">' : '<span class="inq-noimg"></span>') +
+            (img ? '<img src="' + escapeAttr(img) + '"' + srcsetAttr(img, 'thumb') + ' alt="" width="64" height="80" loading="lazy" decoding="async">' : '<span class="inq-noimg"></span>') +
             '<span class="inq-pick-text"><strong>' + escapeAttr(name) + '</strong>' +
               (p.designCode ? '<small>' + escapeAttr(window.lfT('product.code')) + ' ' + escapeAttr(p.designCode) + '</small>' : '') + '</span>' +
           '</label>' +
@@ -1000,7 +1012,7 @@
         if (media && media.getAttribute('data-srcs') !== key) {
           media.setAttribute('data-srcs', key);
           media.innerHTML = srcs.map(function (s) {
-            return '<img src="' + escapeAttr(s) + '" alt="" loading="lazy" decoding="async">';
+            return '<img src="' + escapeAttr(s) + '"' + srcsetAttr(s, 'chapter') + ' alt="" loading="lazy" decoding="async">';
           }).join('');
         }
         card.classList.toggle('has-media', srcs.length > 0);
@@ -1051,7 +1063,7 @@
       var old = frame && frame.querySelector('img');
       var token = ++swapToken;
       if (!old || chip || reduceGal) {
-        mainSlot.innerHTML = '<span class="gallery-frame"><img class="gallery-fade" src="' + escapeAttr(src) + '" alt="' + alt + '" style="width:100%;height:100%;object-fit:cover;border-radius:var(--r-md)">' + chip + '</span>';
+        mainSlot.innerHTML = '<span class="gallery-frame"><img class="gallery-fade" src="' + escapeAttr(src) + '"' + srcsetAttr(src, 'gallery') + ' width="928" height="1152"' + (old ? '' : ' fetchpriority="high"') + ' alt="' + alt + '" style=""width:100%;height:100%;object-fit:cover;border-radius:var(--r-md)">' + chip + '</span>';
         return;
       }
       if (old.getAttribute('src') === src) return;
@@ -1059,6 +1071,7 @@
       img.className = 'gallery-fade is-swap';
       img.setAttribute('alt', alt.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'));
       img.setAttribute('style', old.getAttribute('style'));
+      var gs = window.LF.srcset(src); if (gs) { img.sizes = SIZES.gallery; img.srcset = gs; }
       img.src = src;
       var ready = img.decode ? img.decode() : Promise.resolve();
       ready.catch(function () {}).then(function () {
@@ -1082,7 +1095,7 @@
       var vis = shownSlots();
       var i = vis.indexOf(state.slot);
       var next = slotOf(vis[(i + 1) % vis.length]);
-      if (next && typeof next === 'string') { var pre = new Image(); pre.decoding = 'async'; pre.src = next; }
+      if (next && typeof next === 'string') { var pre = new Image(); pre.decoding = 'async'; var ps = window.LF.srcset(next); if (ps) { pre.sizes = SIZES.gallery; pre.srcset = ps; } pre.src = next; }
     }
     var state = { color: 'original', slot: 'modelFront' };
 
@@ -1114,7 +1127,7 @@
       if (!thumbsBox) return;
       thumbsBox.innerHTML = list.map(function (k) {
         var inner = k === 'backRequest' ? '<span class="pd-thumb-req">' + BACK_ICON + '</span>'
-          : (product ? '<img src="' + escapeAttr(slotOf(k)) + '" alt="" loading="lazy" decoding="async">' : '<span class="pd-thumb-label">' + thumbLabel(k) + '</span>');
+          : (product ? '<img src="' + escapeAttr(slotOf(k)) + '"' + srcsetAttr(slotOf(k), 'thumb') + ' alt="" loading="lazy" decoding="async">' : '<span class="pd-thumb-label">' + thumbLabel(k) + '</span>');
         return '<button type="button" class="slot-tab pd-thumb" role="tab" data-slot="' + k + '" aria-selected="' + (k === state.slot ? 'true' : 'false') + '" aria-label="' + escapeAttr(thumbLabel(k)) + '">' + inner + '</button>';
       }).join('');
       tabs = $$('.slot-tab', thumbsBox);

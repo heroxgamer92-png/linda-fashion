@@ -94,3 +94,20 @@ test('D-07 bundle line: plain, per-piece value only when whole, nothing for an i
   for (const o of [null, {}, { qty: 1, priceEGP: 900 }, { qty: 4, priceEGP: 0 }, { qty: 2.5, priceEGP: 100 }]) assert.equal(en.bundleLine(o), null, JSON.stringify(o));
   assert.doesNotMatch(en.bundleLine({ qty: 4, priceEGP: 4200, valueEGP: 4800 }), /4,800|instead|save/i, 'no strike-through price or saving');
 });
+
+test('CS-13 srcset: repository photos get 480/768 WebP + master; every snapshot photo has its derivatives on disk', () => {
+  const { LF } = load('en');
+  assert.equal(LF.srcset('assets/img/products/model-2001/black/model-front.jpg'),
+    'assets/img/products/model-2001/black/model-front-480.webp 480w, assets/img/products/model-2001/black/model-front-768.webp 768w, assets/img/products/model-2001/black/model-front.jpg 928w');
+  assert.match(LF.srcset('../assets/img/products/model-2002/navy/isolated.jpg'), /^\.\.\/assets\/img\/products\/model-2002\/navy\/isolated-480\.webp 480w/);
+  for (const s of ['', null, 'https://x.supabase.co/storage/v1/object/public/catalog-public/a.jpg', 'assets/img/arches.jpg', 'assets/img/products/a/../../x.jpg']) assert.equal(LF.srcset(s), '', String(s));
+  const missing = [];
+  for (const p of SNAPSHOT.products) for (const v of p.product_variants) for (const im of v.variant_images) {
+    if (!/^assets\/img\/products\/.*\.jpg$/.test(im.storage_path)) continue;
+    for (const w of [480, 768]) {
+      const d = im.storage_path.replace(/\.jpg$/, '-' + w + '.webp');
+      if (!fs.existsSync(path.join(ROOT, d)) || !fs.existsSync(path.join(ROOT, 'dist', d))) missing.push(d);
+    }
+  }
+  assert.deepEqual(missing, []);
+});
