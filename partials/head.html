@@ -21,6 +21,8 @@
 <script>
 /* Set language & direction before first paint to avoid a flash of the wrong locale. */
 (function () {
+  /* path from this page to the site root ('' or '../'): photos stored as assets/img/… resolve from any folder */
+  window.LF_ROOT = '{{ROOT}}';
   /* no attribute = no JavaScript: CSS then hides loading skeletons */
   document.documentElement.setAttribute('data-catalog', 'loading');
   try {
