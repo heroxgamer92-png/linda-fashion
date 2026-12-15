@@ -75,7 +75,9 @@
   /* Phase 3 — unified motion tokens (restrained: no parallax, no ambient FX) */
   --dur-fast: .2s;   /* hover/focus micro-feedback only */
   --dur-base: .3s;   /* standard transitions */
-  --dur-slow: .7s;   /* reveal-on-scroll only */
+  --dur-slow: .7s;   /* long, rare transitions */
+  --dur-reveal: .6s; /* reveal-on-scroll (rise 16px) */
+  --dur-hero: .8s;   /* hero entrance (rise 16px) */
 
   /* ---- Phase 2 visual system (plan §7) — new pages and components use these ---- */
   /* type scale */
@@ -670,8 +672,8 @@ html[dir="rtl"] .toast.show { transform: translate(50%, 0); }
 /* ---------- Reveal on scroll ---------- */
 /* Visible by default (no JS / JS failure = readable page). Hidden-before-reveal
    only once main.js has confirmed it can reveal (html.lf-motion-ready). */
-.reveal { transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: var(--rv-delay, 0s); }
-html.lf-motion-ready .reveal:not(.in) { opacity: 0; transform: translateY(12px); }
+.reveal { transition: opacity var(--dur-reveal) var(--ease), transform var(--dur-reveal) var(--ease); transition-delay: var(--rv-delay, 0s); }
+html.lf-motion-ready .reveal:not(.in) { opacity: 0; transform: translateY(16px); }
 .reveal.in { opacity: 1; transform: none; }
 /* gold detail: the thin lines beside a section's divider and eyebrow draw out once it appears */
 .gold-divider::before, .gold-divider::after, .eyebrow::before, .eyebrow::after { transition: transform .9s var(--ease) .2s; }
@@ -1378,14 +1380,14 @@ html[lang="ar"] .hx-title { line-height: 1.45; }
 }
 /* Soft entrance: the photo settles, the copy rises in turn (transform/opacity only) */
 @keyframes hxSettle { from { transform: scale(1.06); } to { transform: none; } }
-@keyframes hxRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes hxRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 .hx-media img { animation: hxSettle 1.8s cubic-bezier(.2,.7,.2,1) both; }
-.hx-copy > * { animation: hxRise .8s cubic-bezier(.2,.7,.2,1) both; }
+.hx-copy > * { animation: hxRise var(--dur-hero) cubic-bezier(.2,.7,.2,1) both; }
 .hx-copy > :nth-child(1) { animation-delay: .15s; }
 .hx-copy > :nth-child(2) { animation-delay: .3s; }
 .hx-copy > :nth-child(3) { animation-delay: .45s; }
 .hx-copy > :nth-child(4) { animation-delay: .6s; }
-.hx-caption { animation: hxRise .8s .75s cubic-bezier(.2,.7,.2,1) both; }
+.hx-caption { animation: hxRise var(--dur-hero) .75s cubic-bezier(.2,.7,.2,1) both; }
 @media (prefers-reduced-motion: reduce) { .hx-media img, .hx-copy > *, .hx-caption { animation: none; } }
 @media (min-width: 1024px) {
   .hx { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); align-items: center; min-height: min(calc(100svh - var(--header-h)), 760px); }
