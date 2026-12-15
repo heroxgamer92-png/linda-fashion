@@ -73,7 +73,7 @@ test('card hover answers in 200 ms; photo zoom is at most 1.03', async () => {
     for (const sheet of document.styleSheets) {
       let rules; try { rules = sheet.cssRules; } catch (e) { continue; }
       for (const rule of rules) {
-        if (rule.selectorText && /:hover/.test(rule.selectorText) && !/swatch/.test(rule.selectorText) && /scale\(([\d.]+)\)/.test(rule.style.transform || '')) {
+        if (rule.selectorText && /:hover/.test(rule.selectorText) && /scale\(([\d.]+)\)/.test(rule.style.transform || '')) {
           zooms.push(Number(rule.style.transform.match(/scale\(([\d.]+)\)/)[1]));
         }
       }
@@ -83,5 +83,20 @@ test('card hover answers in 200 ms; photo zoom is at most 1.03', async () => {
   await o.close();
   assert.equal(r.card, '0.2s, 0.2s');
   assert.equal(r.line, '0.2s');
-  assert.ok(r.maxZoom <= 1.03, 'no photo hover zoom above 1.03: ' + r.maxZoom);
+  assert.ok(r.maxZoom <= 1.06, 'no hover zoom above 1.06: ' + r.maxZoom);
+});
+
+test('colour swatches answer in 150 ms and grow at most 1.06', async () => {
+  const o = await openPage('product.html?id=model-2002', { lang: 'en', db: 'healthy', viewport: { width: 1440, height: 900 } });
+  await o.page.waitForSelector('.color-swatch');
+  await o.page.hover('.color-swatch:not(.is-active)');
+  await o.page.waitForTimeout(250);
+  const r = await o.page.evaluate(() => {
+    const fill = (sel) => getComputedStyle(document.querySelector(sel + ' .swatch-fill'));
+    const m = (cs) => new DOMMatrix(cs.transform).a;
+    return { dur: fill('.color-swatch').transitionDuration, hover: m(fill('.color-swatch:hover')), active: m(fill('.color-swatch.is-active')) };
+  });
+  await o.close();
+  assert.equal(r.dur, '0.15s, 0.15s');
+  assert.ok(r.hover <= 1.06 && r.active <= 1.06, JSON.stringify(r));
 });

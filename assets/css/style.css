@@ -733,9 +733,9 @@ html[dir="rtl"] .product-card h3::after { --line-origin: right; }
 .color-swatches { display: flex; gap: .65rem; flex-wrap: wrap; margin-top: .45rem; }
 .color-swatch { display: flex; flex-direction: column; align-items: center; gap: .38rem; background: none; border: 0; cursor: pointer; padding: .2rem; border-radius: var(--r-sm); }
 .color-swatch:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-.swatch-fill { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--cream); box-shadow: 0 0 0 1px rgba(46,26,63,.3), 0 3px 7px rgba(46,26,63,.28); transition: transform .3s ease, box-shadow .3s ease; }
-.color-swatch:hover .swatch-fill { transform: translateY(-2px) scale(1.09); }
-.color-swatch.is-active .swatch-fill { box-shadow: 0 0 0 2px var(--plum), 0 0 0 5px var(--gold); transform: scale(1.1); }
+.swatch-fill { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--cream); box-shadow: 0 0 0 1px rgba(46,26,63,.3), 0 3px 7px rgba(46,26,63,.28); transition: transform 150ms var(--ease), box-shadow 150ms var(--ease); }
+.color-swatch:hover .swatch-fill { transform: translateY(-1px) scale(1.06); }
+.color-swatch.is-active .swatch-fill { box-shadow: 0 0 0 2px var(--plum), 0 0 0 5px var(--gold); transform: scale(1.06); }
 .swatch-name { font-size: .68rem; font-weight: 700; color: var(--ink); letter-spacing: .05em; }
 .color-swatch.is-active .swatch-name { color: var(--plum); }
 
@@ -1429,7 +1429,7 @@ html[lang="ar"] .about-facts dt { text-transform: none; font-size: var(--fs-smal
 .card-controls { display: flex; flex-wrap: wrap; align-items: center; column-gap: .25rem; padding: .25rem .4rem 0; min-height: 48px; }
 .card-swatches { display: flex; flex-wrap: wrap; align-items: center; flex: 1 1 0; min-width: 0; }
 .card-swatch { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; }
-.card-swatch-dot { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(46,26,63,.22); transition: box-shadow var(--dur-fast, 150ms) var(--ease); }
+.card-swatch-dot { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(46,26,63,.22); transition: box-shadow 150ms var(--ease); }
 .card-swatch:hover .card-swatch-dot { box-shadow: inset 0 0 0 1px rgba(46,26,63,.22), 0 0 0 2px var(--ivory), 0 0 0 3px rgba(46,26,63,.35); }
 .card-swatch.is-active .card-swatch-dot { box-shadow: inset 0 0 0 1px rgba(46,26,63,.22), 0 0 0 2px var(--cream), 0 0 0 4px var(--plum); }
 .card-swatch:focus-visible { outline: 2px solid var(--plum); outline-offset: -2px; }
