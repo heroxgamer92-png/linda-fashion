@@ -598,6 +598,10 @@ html[dir="rtl"] .toast { transform: translate(50%, 20px); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 html[dir="rtl"] .toast.show { transform: translate(50%, 0); }
 
+/* Designs season switch: the grid cross-fades (150 ms out, 150 ms in) */
+#designs-grid { transition: opacity 150ms var(--ease); }
+#designs-grid.is-fading { opacity: 0; }
+
 /* ---------- Reveal on scroll ---------- */
 /* Visible by default (no JS / JS failure = readable page). Hidden-before-reveal
    only once main.js has confirmed it can reveal (html.lf-motion-ready). */

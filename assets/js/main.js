@@ -451,7 +451,20 @@
       });
       if (catalogLayout) catalogLayout.setAttribute('data-season-current', currentSeason);
       writeSeasonToURL(currentSeason);
-      render();
+      crossFade(render);
+    }
+    /* Season switch: the grid fades out and back in, 150 + 150 ms (plan section 10).
+       Immediate under reduced motion or when the grid is not on screen. */
+    var fadeTimer = null;
+    function crossFade(fn) {
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (still || grid.hidden || !grid.getClientRects().length) { fn(); return; }
+      window.clearTimeout(fadeTimer);
+      grid.classList.add('is-fading');
+      fadeTimer = window.setTimeout(function () {
+        fn();
+        grid.classList.remove('is-fading');
+      }, 150);
     }
     seasonButtons.forEach(function (btn) {
       btn.addEventListener('click', function () { applySeason(btn.getAttribute('data-season')); });

@@ -100,3 +100,18 @@ test('colour swatches answer in 150 ms and grow at most 1.06', async () => {
   assert.equal(r.dur, '0.15s, 0.15s');
   assert.ok(r.hover <= 1.06 && r.active <= 1.06, JSON.stringify(r));
 });
+
+test('season switch cross-fades the designs grid in 300 ms', async () => {
+  const mixed = require('../lib/harness').SNAPSHOT.products.map((p, i) => Object.assign({}, p, { season: i === 0 ? 'summer' : 'winter' }));
+  const o = await openPage('designs.html', { lang: 'en', db: { mode: 'healthy', products: mixed }, snapshot: { products: mixed }, viewport: { width: 1440, height: 900 } });
+  await o.page.waitForSelector('#designs-grid .product-card');
+  const r = await o.page.evaluate(() => new Promise((done) => {
+    const grid = document.getElementById('designs-grid');
+    document.querySelector('.season-btn[data-season="summer"]').click();
+    const mid = { fading: grid.classList.contains('is-fading'), cards: grid.querySelectorAll('.product-card').length };
+    setTimeout(() => done({ mid, end: { fading: grid.classList.contains('is-fading'), cards: grid.querySelectorAll('.product-card').length },
+      dur: getComputedStyle(grid).transitionDuration }), 400);
+  }));
+  await o.close();
+  assert.deepEqual(r, { mid: { fading: true, cards: 2 }, end: { fading: false, cards: 1 }, dur: '0.15s' });
+});
