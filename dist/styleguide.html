@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aEboMHWi1npOyICJ8womAV5H6eeDK0AB+1ncYiCNG84='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://kwadbcyzpcmpkisophkg.supabase.co; connect-src 'self' https://kwadbcyzpcmpkisophkg.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2E1A3F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LINDA FASHION — GULF ABAYAS">
+<meta property="og:title" content="Style guide | LINDA FASHION">
+<meta property="og:description" content="Internal style guide (not indexed).">
+<meta property="og:image" content="assets/img/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Style guide | LINDA FASHION">
+<meta name="twitter:description" content="Internal style guide (not indexed).">
+<title>Style guide | LINDA FASHION</title>
+<meta name="description" content="Internal style guide (not indexed).">
+
+
+<meta name="robots" content="noindex,nofollow">
+<script>
+/* Set language & direction before first paint to avoid a flash of the wrong locale. */
+(function () {
+  /* no attribute = no JavaScript: CSS then hides loading skeletons */
+  document.documentElement.setAttribute('data-catalog', 'loading');
+  try {
+    var lang = localStorage.getItem('lf-lang') === 'en' ? 'en' : 'ar';
+    var dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('dir', dir);
+  } catch (e) { /* private mode — stays Arabic (the html default) */ }
+})();
+</script>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Alexandria.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/CormorantGaramond.woff2" crossorigin>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+<link rel="stylesheet" href="assets/css/style.css?v=35e3ba1155">
+<body class="page-styleguide">
+<header class="site-header" id="top">
+  <div class="skip-links"><a class="skip-link" href="#main" data-i18n="a11y.skip">انتقل إلى المحتوى</a></div>
+  <div class="container header-inner">
+
+    <a class="brand" href="index.html" aria-label="LINDA FASHION — GULF ABAYAS">
+      <img class="brand-logo" src="assets/img/logo-horizontal-light.png" alt="LINDA FASHION — Gulf Abayas" width="559" height="152">
+      <img class="brand-mark" src="assets/img/logo-mark.png" alt="LINDA FASHION — Gulf Abayas" width="103" height="64">
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+      <span class="sr-only" data-i18n="a11y.menu">القائمة</span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="index.html"       data-i18n="nav.home"        >الرئيسية</a>
+      <a href="collections.html" data-i18n="nav.collections" >المجموعات</a>
+      <a href="designs.html"     data-i18n="nav.designs"     >جميع التصاميم</a>
+      <a href="wholesale.html"   data-i18n="nav.wholesale"   >الجملة</a>
+      <a href="about.html"       data-i18n="nav.about"       >من نحن</a>
+      <a href="contact.html"     data-i18n="nav.contact"     >تواصل معنا</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language / اللغة">
+        <button type="button" class="lang-btn" data-lang-btn="en" lang="en">EN</button>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <button type="button" class="lang-btn" data-lang-btn="ar" lang="ar">عربي</button>
+      </div>
+    </div>
+
+  </div>
+</header>
+<main id="main" class="sg">
+<style>
+  /* Style-guide page only: layout of the samples (not part of the site's components) */
+  .sg section { padding-block: 40px; border-bottom: 1px solid var(--line); }
+  .sg h2.sg-title { font-family: var(--font-body); font-size: 1.35rem; margin-bottom: .25rem; }
+  .sg .sg-why { color: var(--gray); font-size: var(--fs-small); max-width: 46rem; margin-bottom: 1.25rem; }
+  .sg .sg-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+  .sg .sg-cell { background: var(--cream); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px; }
+  .sg .sg-cap { display: block; font-size: var(--fs-micro); color: var(--gray); margin-top: .5rem; }
+  .sg .sg-color { height: 64px; border-radius: var(--r-sm); border: 1px solid rgba(0,0,0,.08); margin-bottom: .5rem; }
+  .sg .sg-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .sg .sg-compare { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 768px) { .sg .sg-compare { grid-template-columns: 1fr 1fr; } }
+  .sg .sg-frame { position: relative; overflow: hidden; height: 360px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--ivory-2); }
+  .sg .sg-frame .sheet-backdrop, .sg .sg-frame .sheet { position: absolute; }
+  .sg .sg-frame .sheet { width: auto; inset-inline: 0; top: auto; bottom: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; }
+  .sg .focus-demo { outline: 2px solid var(--plum); outline-offset: 2px; box-shadow: var(--focus-ring); }
+  .sg .sg-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+  .sg .sg-table td, .sg .sg-table th { text-align: start; padding: .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .sg .sg-en { display: none; } html[lang="en"] .sg .sg-en { display: revert; } html[lang="en"] .sg .sg-ar { display: none; }
+</style>
+
+  <section class="section-v2" style="border:0;padding-bottom:0">
+    <div class="container">
+      <span class="kicker">LINDA FASHION · Style guide</span>
+      <h1 class="t-h1">دليل الشكل — المرحلة 2</h1>
+      <p class="sg-why">صفحة داخلية للمراجعة (مش ظاهرة لمحركات البحث ومش في القوائم). الهوية زي ما هي: العاجي، الذهبي الشمبانيا، البنفسجي الغامق، الرمادي، شعار LF، وخطوط Cormorant و Alexandria. الجديد هو النظام: مقاسات خطوط، مسافات، وقواعد للمكوّنات بكل حالاتها. غيّر اللغة من فوق عشان تشوف كل مكوّن بالعربي وبالإنجليزي.</p>
+    </div>
+  </section>
+
+  <!-- 1. Palette -->
+  <section><div class="container">
+    <h2 class="sg-title">1 · الألوان وقواعد استخدامها</h2>
+    <p class="sg-why">الألوان نفسها ما اتغيرتش. القاعدة: الذهبي تفاصيل بس (خطوط رفيعة، حلقة اللون المختار، أيقونات صغيرة على البنفسجي) — عمره ما يبقى لون كلام على العاجي. كل الأرقام دي متحسوبة في اختبار تلقائي (tests/unit/contrast.test.js).</p>
+    <div class="sg-grid">
+      <div class="sg-cell"><div class="sg-color" style="background:var(--ivory)"></div><b>Ivory</b> #F8F7F4<span class="sg-cap">الخلفية — حوالي تلتين الشاشة</span></div>
+      <div class="sg-cell"><div class="sg-color" style="background:var(--lf-ivory-deep)"></div><b>Ivory deep</b> #EFEBE3<span class="sg-cap">الأقسام المتبادلة</span></div>
+      <div class="sg-cell"><div class="sg-color" style="background:var(--plum)"></div><b>Plum</b> #2E1A3F<span class="sg-cap">العناوين، الزرار الأساسي، الفوتر، حلقة التركيز · 14.7:1 على العاجي</span></div>
+      <div class="sg-cell"><div class="sg-color" style="background:var(--lf-ink)"></div><b>Ink</b> #1F1B24<span class="sg-cap">نص الفقرات · 15.8:1</span></div>
+      <div class="sg-cell"><div class="sg-color" style="background:var(--gray)"></div><b>Gray</b> #6B6B6B<span class="sg-cap">نص ثانوي بس، مش أصغر من 14px · 4.97:1</span></div>
+      <div class="sg-cell"><div class="sg-color" style="background:var(--gold)"></div><b>Gold</b> #D4AF7C<span class="sg-cap">زينة بس · 1.9:1 — ممنوع ككلام</span></div>
+      <div class="sg-cell"><div class="sg-color" style="background:var(--lf-gold-text)"></div><b>Gold text</b> #7A5A2E<span class="sg-cap">اللون الذهبي الوحيد للكلام الصغير · 5.9:1</span></div>
+      <div class="sg-cell"><div class="sg-color" style="background:var(--champagne)"></div><b>Champagne</b> #F2E3BC<span class="sg-cap">عناوين كبيرة على البنفسجي · 12.4:1</span></div>
+    </div>
+  </div></section>
+
+  <!-- 2. Type -->
+  <section><div class="container">
+    <h2 class="sg-title">2 · مقاسات الخطوط</h2>
+    <p class="sg-why">الإنجليزي: Cormorant للعناوين الكبيرة بس (28px وأكتر)، وAlexandria لباقي الكلام. العربي: Alexandria دايمًا، الفقرة أكبر درجة (17px)، المسافة بين السطور 1.85، والعناوين مش أقل من 1.45 عشان النقط. <b>الحروف العربي عمرها ما تتباعد</b> (letter-spacing = 0) — اتطبقت على الموقع كله في المرحلة دي.</p>
+    <table class="sg-table">
+      <tr><th>Token</th><th>المقاس</th><th>مثال</th></tr>
+      <tr><td>--fs-display</td><td>40–72px</td><td><span class="t-display" data-i18n="hero.title">أناقة خالدة</span></td></tr>
+      <tr><td>--fs-h1</td><td>32–52px</td><td><span class="t-h1" style="font-family:var(--font-en-head)" data-i18n="designs.title">جميع التصاميم</span></td></tr>
+      <tr><td>--fs-h2</td><td>26–38px</td><td><span class="t-h2" data-i18n="wholesale.stepsTitle">كيف يتم الاستفسار؟</span></td></tr>
+      <tr><td>--fs-h3</td><td>19px</td><td><span class="t-h3">موديل 2002 · Model 2002</span></td></tr>
+      <tr><td>--fs-body</td><td>16px (عربي 17px)</td><td><span class="t-body" data-i18n="wholesale.lead">LINDA FASHION مصنع مصري متخصص في العبايات الخليجية المحتشمة. نخدم تجار الجملة — وكل استفسار يُدار شخصيًا عبر واتساب.</span></td></tr>
+      <tr><td>--fs-small</td><td>14px</td><td><span class="t-small">1,100 ج.م. / للقطعة · EGP 1,100 / piece</span></td></tr>
+      <tr><td>--fs-micro</td><td>12px</td><td><span class="kicker" data-i18n="home.seasonKicker">التشكيلتان</span></td></tr>
+    </table>
+  </div></section>
+
+  <!-- 3. Space & grid -->
+  <section><div class="container">
+    <h2 class="sg-title">3 · المسافات والشبكة ونقاط الكسر</h2>
+    <p class="sg-why">عرض المحتوى الأقصى 1240px. المسافة بين الأقسام 56px على الموبايل، 72px على التابلت، 96px على الكمبيوتر (token واحد: --space-section). الهوامش 16px موبايل و24px من التابلت. نقاط الكسر الجديدة: 480 · 768 · 1024 · 1280 ومكتوبة من الموبايل للأكبر. أقل مساحة للضغط 44px في كل زرار ورابط.</p>
+    <div class="sg-row">
+      <span class="sg-cell" style="width:56px;height:56px;padding:0;background:var(--gold-light)"></span><span class="sg-cap">56</span>
+      <span class="sg-cell" style="width:72px;height:72px;padding:0;background:var(--gold-light)"></span><span class="sg-cap">72</span>
+      <span class="sg-cell" style="width:96px;height:96px;padding:0;background:var(--gold-light)"></span><span class="sg-cap">96</span>
+      <span class="sg-cell" style="width:44px;height:44px;padding:0;background:var(--plum)"></span><span class="sg-cap">44 = أقل مساحة ضغط</span>
+    </div>
+  </div></section>
+
+  <!-- 4. Buttons -->
+  <section><div class="container">
+    <h2 class="sg-title">4 · الزراير — محتاج موافقتك هنا</h2>
+    <p class="sg-why">النهارده الأفعال الأساسية («استكشف»، «اسأل عن الموديل»، «ابعت على واتساب») أزرار ذهبي متدرج. الخطة بتقترح: الفعل الأساسي <b>بنفسجي سادة</b> بكلام عاجي، والثانوي <b>إطار بنفسجي</b>، والذهبي يفضل للتفاصيل. الألوان نفسها ما بتتغيرش — بس توزيعها. <b>الصفحات لسه على الشكل الحالي</b> لحد ما توافق.</p>
+    <div class="sg-compare">
+      <div class="sg-cell">
+        <b>الحالي (Today)</b>
+        <div class="sg-row" style="margin-top:.75rem">
+          <a class="btn btn-gold" href="#"><span data-i18n="product.inquiry">استفسار عبر واتساب</span></a>
+          <a class="btn btn-outline" href="#"><span data-i18n="home.viewAll">عرض جميع التصاميم</span></a>
+        </div>
+      </div>
+      <div class="sg-cell">
+        <b>المقترح (Proposed)</b>
+        <div class="sg-row" style="margin-top:.75rem">
+          <a class="btn btn-primary" href="#"><svg class="wa-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-i18n="product.inquiry">استفسار عبر واتساب</span></a>
+          <a class="btn btn-secondary" href="#"><span data-i18n="home.viewAll">عرض جميع التصاميم</span></a>
+          <a class="btn-text" href="#"><span data-i18n="collections.browse">تصفح جميع التصاميم</span></a>
+        </div>
+      </div>
+    </div>
+    <h3 class="t-h3" style="margin:1.5rem 0 .5rem">الحالات (States)</h3>
+    <div class="sg-grid">
+      <div class="sg-cell"><button class="btn btn-primary" type="button">عادي · Default</button><span class="sg-cap">default</span></div>
+      <div class="sg-cell"><button class="btn btn-primary is-hover" type="button">مرور الماوس</button><span class="sg-cap">hover</span></div>
+      <div class="sg-cell"><button class="btn btn-primary focus-demo" type="button">تركيز الكيبورد</button><span class="sg-cap">focus-visible: حلقة بنفسجي + فراغ عاجي</span></div>
+      <div class="sg-cell"><button class="btn btn-primary is-active" type="button">ضغط</button><span class="sg-cap">active</span></div>
+      <div class="sg-cell"><button class="btn btn-primary" type="button" disabled>مش متاح</button><span class="sg-cap">disabled</span></div>
+      <div class="sg-cell"><button class="btn btn-primary is-loading" type="button" aria-busy="true">جارٍ الإرسال</button><span class="sg-cap">loading</span></div>
+      <div class="sg-cell"><button class="btn btn-secondary" type="button">ثانوي</button><span class="sg-cap">secondary</span></div>
+      <div class="sg-cell"><button class="btn btn-secondary is-hover" type="button">ثانوي + مرور</button><span class="sg-cap">secondary hover</span></div>
+      <div class="sg-cell"><a class="btn-text is-hover" href="#">رابط نصي — الخط الذهبي بيترسم</a><span class="sg-cap">text link hover</span></div>
+    </div>
+  </div></section>
+
+  <!-- 5. Section header -->
+  <section><div class="container">
+    <h2 class="sg-title">5 · رأس القسم</h2>
+    <p class="sg-why">كلمة صغيرة فوق (kicker) + عنوان + سطر اختياري. الزخرفة ✦ بين خطين تظهر مرة واحدة في الصفحة بس، مش في كل قسم زي النهارده.</p>
+    <div class="section-header">
+      <span class="kicker" data-i18n="home.seasonKicker">التشكيلتان</span>
+      <h2 class="t-h2" data-i18n="home.seasonTitle">موسمان، بيت واحد</h2>
+      <p data-i18n="collections.lead">تصفّح تصاميم المصنع حسب الموسم.</p>
+    </div>
+  </div></section>
+
+  <!-- 6. Design card -->
+  <section><div class="container">
+    <h2 class="sg-title">6 · كارت التصميم</h2>
+    <p class="sg-why">الصورة 4:5 ومفيش عليها حاجة غير كلمة الموسم (اختياري). تحتها: الاسم، الكود، السعر للقطعة، والألوان بأسمائها (24px). «بيع بالجملة فقط» بتطلع من الكارت وتروح للهيدر وصفحة التصميم. الأسهم والنقط وزرار الإيقاف بيطلعوا برّه الصورة (المرحلة 4).</p>
+    <div class="sg-grid">
+      <div>
+        <a class="dcard" href="#"><span class="dcard-photo"><img src="assets/img/products/model-2002/burgundy/model-front.jpg" alt="" loading="eager"><span class="dcard-season" data-i18n="season.winter">شتوي</span></span>
+          <span class="dcard-name">موديل 2002</span>
+          <span class="dcard-meta"><span>2002</span><span class="dcard-price">1,100 ج.م. / للقطعة</span></span>
+          <span class="swatch-row"><span class="swatch is-selected"><span class="swatch-dot" style="background:#5B1F2E"></span>برغندي</span><span class="swatch"><span class="swatch-dot" style="background:#4B5A2E"></span>زيتوني</span><span class="swatch"><span class="swatch-dot" style="background:#223155"></span>كحلي</span></span>
+        </a><span class="sg-cap">default</span>
+      </div>
+      <div>
+        <a class="dcard is-hover" href="#"><span class="dcard-photo"><img src="assets/img/products/model-2001/original/model-front.jpg" alt="" loading="eager"></span>
+          <span class="dcard-name">موديل 2001</span><span class="dcard-meta"><span>2001</span><span class="dcard-price">1,200 ج.م. / للقطعة</span></span></a>
+        <span class="sg-cap">hover: تكبير 3% للصورة بس</span>
+      </div>
+      <div>
+        <a class="dcard focus-demo" href="#"><span class="dcard-photo"><img src="assets/img/products/model-2001/black/model-front.jpg" alt="" loading="eager"></span>
+          <span class="dcard-name">موديل 2001</span><span class="dcard-meta"><span>2001</span></span></a>
+        <span class="sg-cap">focus-visible</span>
+      </div>
+      <div>
+        <span class="dcard is-loading"><span class="dcard-photo"></span><span class="skel-line"></span><span class="skel-line" style="width:40%"></span></span>
+        <span class="sg-cap">loading — بنفس شكل الكارت النهائي (مفيش قفزة)</span>
+      </div>
+      <div>
+        <span class="dcard"><span class="dcard-photo"><span class="dcard-missing" data-i18n="photo.unavailable">الصورة غير متاحة</span></span><span class="dcard-name">موديل 2001</span></span>
+        <span class="sg-cap">الصورة مش موجودة</span>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- 7. Swatches & labels -->
+  <section><div class="container">
+    <h2 class="sg-title">7 · الألوان (Swatches) والشارات</h2>
+    <p class="sg-why">اللون عمره ما يتعرض لوحده من غير اسمه. المختار: حلقة ذهبي + الاسم بخط تقيل. شارة واحدة بس على الكارت.</p>
+    <div class="sg-row">
+      <button class="swatch" type="button"><span class="swatch-dot" style="background:#223155"></span>كحلي · default</button>
+      <button class="swatch is-selected" type="button" aria-pressed="true"><span class="swatch-dot" style="background:#5B1F2E"></span>برغندي · selected</button>
+      <button class="swatch focus-demo" type="button"><span class="swatch-dot" style="background:#4B5A2E"></span>زيتوني · focus</button>
+      <span class="swatch" aria-disabled="true"><span class="swatch-dot" style="background:#7B6248"></span>كافيه · غير متوفر</span>
+      <span class="label-chip" data-i18n="season.winter">شتوي</span>
+    </div>
+  </div></section>
+
+  <!-- 8. Gallery -->
+  <section><div class="container">
+    <h2 class="sg-title">8 · معرض صور التصميم</h2>
+    <p class="sg-why">صور مصغّرة بدل الكلام («عارضة — أمامي»)، عدّاد n/N، أسهم 44px. الزاوية اللي مفيش لها صورة حقيقية بتقول بهدوء «صورة الضهر قريبًا» (D-02) بدل ما نخترع صورة.</p>
+    <div class="sg-grid">
+      <div class="sg-cell">
+        <div class="thumbs" role="tablist" aria-label="Views">
+          <button class="thumb" role="tab" aria-selected="true"><img src="assets/img/products/model-2002/burgundy/model-front.jpg" alt="أمامي"></button>
+          <button class="thumb" role="tab" aria-selected="false"><img src="assets/img/products/model-2002/burgundy/mannequin-front.jpg" alt="مانيكان"></button>
+          <button class="thumb" role="tab" aria-selected="false"><img src="assets/img/products/model-2002/burgundy/isolated.jpg" alt="منفصل"></button>
+        </div>
+        <div class="sg-row" style="margin-top:.75rem"><button class="gal-arrow-v2" type="button" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="gal-count" style="position:static">2 / 5</span><button class="gal-arrow-v2" type="button" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
+        <span class="sg-cap">thumbnails · selected · counter · arrows</span>
+      </div>
+      <div><div class="slot-pending"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 4h6l1.5 4L19 10.5 16 20H8L5 10.5 7.5 8 9 4z"/></svg><strong>صورة الضهر قريبًا</strong><span>Back view coming soon</span></div><span class="sg-cap">pending slot</span></div>
+      <div><div class="dcard is-loading"><span class="dcard-photo"></span></div><span class="sg-cap">loading (المساحة محجوزة 4:5)</span></div>
+      <div><div class="slot-pending" style="border-style:solid"><strong data-i18n="photo.unavailable">الصورة غير متاحة</strong></div><span class="sg-cap">error</span></div>
+    </div>
+  </div></section>
+
+  <!-- 9. Forms -->
+  <section><div class="container">
+    <h2 class="sg-title">9 · النماذج (Forms)</h2>
+    <p class="sg-why">العنوان فوق الخانة، الخانة 44px، الخطأ مكتوب تحتها وبيتقري لقارئ الشاشة، ومكتوب بوضوح إن الزرار بيفتح واتساب ومفيش حاجة بتتحفظ.</p>
+    <div class="sg-grid">
+      <div class="sg-cell"><div class="field-v2"><label for="sg-a" data-i18n="form.name">الاسم</label><input id="sg-a" placeholder=""></div><span class="sg-cap">empty</span></div>
+      <div class="sg-cell"><div class="field-v2"><label for="sg-b" data-i18n="form.city">المدينة</label><input id="sg-b" class="focus-demo" value="القاهرة"></div><span class="sg-cap">focus</span></div>
+      <div class="sg-cell"><div class="field-v2 is-invalid"><label for="sg-c" data-i18n="form.name">الاسم</label><input id="sg-c" aria-invalid="true" aria-describedby="sg-c-err"><p class="field-error" id="sg-c-err" role="alert">اكتب اسمك عشان نعرف نرد عليك.</p></div><span class="sg-cap">invalid</span></div>
+      <div class="sg-cell"><button class="btn btn-primary is-loading" type="button" aria-busy="true" style="width:100%">…</button><p class="wa-note"><svg class="wa-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-i18n="form.note">هذه الاستمارة لا تنفذ طلبًا ولا تخزّن أي بيانات. تفتح واتساب برسالتك جاهزة للإرسال.</span></p><span class="sg-cap">submitting + note</span></div>
+      <div class="sg-cell"><p class="form-success" role="status">اتفتح واتساب والرسالة جاهزة — دوس «إرسال» هناك.</p><span class="sg-cap">success</span></div>
+    </div>
+  </div></section>
+
+  <!-- 10. Bottom sheet -->
+  <section><div class="container">
+    <h2 class="sg-title">10 · شاشة التصفية (Bottom sheet)</h2>
+    <p class="sg-why">على الموبايل التصفية بتفتح من تحت، فيها «مسح» و«تطبيق (العدد)»، التركيز بيفضل جواها، وEsc بيقفلها. على الكمبيوتر بتبقى عمود جانبي. بتظهر في الموقع بس لما التصاميم تبقى أكتر من 8.</p>
+    <div class="sg-frame">
+      <div class="sheet-backdrop"></div>
+      <div class="sheet" role="dialog" aria-label="Filters">
+        <div class="sheet-grip"></div>
+        <b class="t-h3">التصفية</b>
+        <div class="field-v2" style="margin-top:.75rem"><label for="sg-av" data-i18n="catalog.availability">التوفر</label><select id="sg-av"><option data-i18n="catalog.all">الكل</option><option data-i18n="catalog.available">متوفر</option></select></div>
+        <div class="sheet-actions"><button class="btn btn-secondary" type="button">مسح</button><button class="btn btn-primary" type="button">تطبيق (2)</button></div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- 11. Motion & bilingual -->
+  <section><div class="container">
+    <h2 class="sg-title">11 · الحركة وقواعد اللغتين</h2>
+    <table class="sg-table">
+      <tr><td>--dur-fast 0.2s</td><td>مرور الماوس والتركيز بس</td></tr>
+      <tr><td>--dur-base 0.3s</td><td>الانتقالات العادية، تبديل الصور</td></tr>
+      <tr><td>--dur-slow 0.7s</td><td>ظهور الأقسام وانت بتنزل بس</td></tr>
+      <tr><td>Reduced motion</td><td>لو الجهاز طالب حركة أقل: مفيش تكبير ولا لف ولا ظهور متحرك</td></tr>
+      <tr><td>الاتجاه</td><td>كل التخطيط بيتعكس لوحده (logical properties). الأسهم بتتعكس؛ الشعار والصور وأكواد الموديلات لأ.</td></tr>
+      <tr><td>الأرقام</td><td>إنجليزي في اللغتين (D-09): <bdi>1,100 ج.م.</bdi> · كود <bdi>2002</bdi> — الأكواد والأسعار معزولة عشان ما تتلخبطش جوه الجملة العربي.</td></tr>
+    </table>
+  </div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-ornament" aria-hidden="true">
+    <span></span><svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg><span></span>
+  </div>
+
+  <div class="container footer-grid">
+    <div class="footer-col footer-brand">
+      <a class="brand brand-footer" href="index.html" aria-label="LINDA FASHION — GULF ABAYAS">
+        <img class="footer-logo" src="assets/img/logo-horizontal-dark.png" alt="LINDA FASHION — Gulf Abayas" width="559" height="152">
+      </a>
+      <p class="footer-slogan">
+        <span data-i18n="footer.slogan2">أكثر من أزياء، إنه أسلوب حياة.</span>
+      </p>
+      <p class="footer-fact" data-i18n="footer.fact">مصنع مصري للعبايات الخليجية المحتشمة.</p>
+    </div>
+
+    <nav class="footer-col" aria-label="Explore">
+      <h2 class="footer-title" data-i18n="footer.explore">استكشف</h2>
+      <ul>
+        <li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li>
+        <li><a href="collections.html" data-i18n="nav.collections">المجموعات</a></li>
+        <li><a href="designs.html" data-i18n="nav.designs">جميع التصاميم</a></li>
+        <li><a href="wholesale.html" data-i18n="nav.wholesale">الجملة</a></li>
+        <li><a href="about.html" data-i18n="nav.about">من نحن</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">تواصل معنا</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <h2 class="footer-title" data-i18n="footer.contactTitle">تواصل معنا</h2>
+      <a data-wa-hide class="footer-wa" href="https://wa.me/201012452636" target="_blank" rel="noopener">
+        <svg class="wa-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        <span><strong dir="ltr">+20 101 245 2636</strong><small data-i18n="footer.waNote">استفسارات الجملة</small></span>
+      </a>
+      <p class="footer-note" data-i18n="footer.note">نرد على استفسارات الجملة عبر واتساب.</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>© <span class="js-year">2026</span> LINDA FASHION — GULF ABAYAS. <span data-i18n="footer.rights">جميع الحقوق محفوظة.</span></p>
+      <p class="footer-mini"><span data-i18n="footer.currency">الأسعار بالجنيه المصري</span><span aria-hidden="true"> · </span><span data-i18n="footer.langs">العربية والإنجليزية</span><span aria-hidden="true"> · </span><a href="admin/index.html" data-i18n="footer.admin">إدارة المصنع</a></p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/201012452636" target="_blank" rel="noopener" aria-label="تحدث عبر واتساب" data-i18n-aria="common.chatWhatsApp">
+  <svg class="wa-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script src="assets/js/i18n.js?v=6f73c0bb57"></script>
+<script src="assets/js/catalog.js?v=75272e17d8"></script>
+<script src="assets/js/supabase-client.js?v=98c3611143"></script>
+<script src="assets/js/catalog-store.js?v=4bd80f4a32"></script>
+<script src="assets/js/main.js?v=97e418adce"></script>
+</body>
+</html>

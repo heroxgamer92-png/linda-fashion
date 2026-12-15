@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zMOljNIzkqd7ec6Z1Wv91d3/eKbwnjXqnXtIbK+TLHU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://kwadbcyzpcmpkisophkg.supabase.co; connect-src 'self' https://kwadbcyzpcmpkisophkg.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aEboMHWi1npOyICJ8womAV5H6eeDK0AB+1ncYiCNG84='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://kwadbcyzpcmpkisophkg.supabase.co; connect-src 'self' https://kwadbcyzpcmpkisophkg.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#2E1A3F">
 <meta property="og:type" content="website">
@@ -24,11 +24,11 @@
   /* no attribute = no JavaScript: CSS then hides loading skeletons */
   document.documentElement.setAttribute('data-catalog', 'loading');
   try {
-    var lang = localStorage.getItem('lf-lang') || 'en';
+    var lang = localStorage.getItem('lf-lang') === 'en' ? 'en' : 'ar';
     var dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.setAttribute('lang', lang);
     document.documentElement.setAttribute('dir', dir);
-  } catch (e) { /* private mode — default to EN/LTR */ }
+  } catch (e) { /* private mode — stays Arabic (the html default) */ }
 })();
 </script>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Alexandria.woff2" crossorigin>
@@ -36,10 +36,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="../assets/img/favicon-180.png">
-<link rel="stylesheet" href="../assets/css/style.css?v=9efff2cf0e">
+<link rel="stylesheet" href="../assets/css/style.css?v=35e3ba1155">
 <body class="page-admin-product-editor admin">
 <header class="site-header" id="top">
-  <div class="skip-links"><a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a></div>
+  <div class="skip-links"><a class="skip-link" href="#main" data-i18n="a11y.skip">انتقل إلى المحتوى</a></div>
   <div class="container header-inner">
 
     <a class="brand" href="../index.html" aria-label="LINDA FASHION — GULF ABAYAS">
@@ -49,16 +49,16 @@
 
     <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="site-nav">
       <span></span><span></span><span></span>
-      <span class="sr-only" data-i18n="a11y.menu">Menu</span>
+      <span class="sr-only" data-i18n="a11y.menu">القائمة</span>
     </button>
 
     <nav class="site-nav" id="site-nav" aria-label="Primary">
-      <a href="../index.html"       data-i18n="nav.home"        >Home</a>
-      <a href="../collections.html" data-i18n="nav.collections" >Collections</a>
-      <a href="../designs.html"     data-i18n="nav.designs"     >All Designs</a>
-      <a href="../wholesale.html"   data-i18n="nav.wholesale"   >Wholesale</a>
-      <a href="../about.html"       data-i18n="nav.about"       >About Us</a>
-      <a href="../contact.html"     data-i18n="nav.contact"     >Contact</a>
+      <a href="../index.html"       data-i18n="nav.home"        >الرئيسية</a>
+      <a href="../collections.html" data-i18n="nav.collections" >المجموعات</a>
+      <a href="../designs.html"     data-i18n="nav.designs"     >جميع التصاميم</a>
+      <a href="../wholesale.html"   data-i18n="nav.wholesale"   >الجملة</a>
+      <a href="../about.html"       data-i18n="nav.about"       >من نحن</a>
+      <a href="../contact.html"     data-i18n="nav.contact"     >تواصل معنا</a>
     </nav>
 
     <div class="header-actions">
@@ -73,24 +73,24 @@
 </header>
 <div class="admin-shell">
   <aside class="admin-side" aria-label="Admin navigation">
-  <p class="side-title" data-i18n="admin.sideTitle">Factory Admin</p>
+  <p class="side-title" data-i18n="admin.sideTitle">إدارة المصنع</p>
   <a href="../admin/dashboard.html" data-admin-link="dashboard" class="">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><path d="M4 13h16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4z"/><path d="M12 13v3"/></svg>
-    <span data-i18n="admin.dashboard">Dashboard</span>
+    <span data-i18n="admin.dashboard">لوحة التحكم</span>
   </a>
   <a href="../admin/product-editor.html" data-admin-link="designs" class="active">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-    <span data-i18n="admin.newDesign">New Design</span>
+    <span data-i18n="admin.newDesign">تصميم جديد</span>
   </a>
   <a href="../admin/settings.html" data-admin-link="settings" class="">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3H9.8l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4.4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.07-.4.1-.8.1-1.2z"/></svg>
-    <span data-i18n="admin.settings">Settings</span>
+    <span data-i18n="admin.settings">الإعدادات</span>
   </a>
   <div class="side-foot">
     <p class="side-email" data-admin-email></p>
     <button type="button" class="btn btn-ghost-light side-signout" data-admin-signout>
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
-      <span data-i18n="admin.signOut">Sign Out</span>
+      <span data-i18n="admin.signOut">تسجيل الخروج</span>
     </button>
   </div>
 </aside>
@@ -98,21 +98,21 @@
   <section class="admin-main" aria-labelledby="editor-title">
     <header class="admin-head">
       <div>
-        <p class="crumbs"><a href="../admin/dashboard.html" data-i18n="admin.backToList">Back to designs</a></p>
-        <h1 id="editor-title" data-i18n="admin.editorTitle">Design Editor</h1>
+        <p class="crumbs"><a href="../admin/dashboard.html" data-i18n="admin.backToList">عودة للتصاميم</a></p>
+        <h1 id="editor-title" data-i18n="admin.editorTitle">محرر التصميم</h1>
       </div>
       <div class="head-actions">
         <button type="button" class="btn btn-outline" id="save-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
-          <span data-i18n="admin.saveDraft">Save Draft</span>
+          <span data-i18n="admin.saveDraft">حفظ كمسودة</span>
         </button>
         <button type="button" class="btn btn-outline" id="preview-btn" disabled>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
-          <span data-i18n="admin.preview">Preview</span>
+          <span data-i18n="admin.preview">معاينة</span>
         </button>
         <button type="button" class="btn btn-plum" id="publish-btn" disabled>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4Z"/></svg>
-          <span id="publish-btn-label" data-i18n="admin.publish">Publish Design</span>
+          <span id="publish-btn-label" data-i18n="admin.publish">نشر التصميم</span>
         </button>
       </div>
     </header>
@@ -123,51 +123,51 @@
 
       <!-- 1 · Basics -->
       <fieldset class="panel editor-panel">
-        <legend><span class="step-num">1</span><span data-i18n="admin.sectionBasics">The basics</span></legend>
+        <legend><span class="step-num">1</span><span data-i18n="admin.sectionBasics">الأساسيات</span></legend>
         <div class="season-choice" role="radiogroup" aria-labelledby="season-legend" id="season-group">
-          <p class="field-label" id="season-legend"><span data-i18n="admin.season">Season</span> <span class="req" aria-hidden="true">*</span></p>
+          <p class="field-label" id="season-legend"><span data-i18n="admin.season">الموسم</span> <span class="req" aria-hidden="true">*</span></p>
           <div class="season-options">
             <label class="season-option season-winter-card">
               <input type="radio" name="season" value="winter" required>
               <span class="season-icon" aria-hidden="true">
                 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 6l16 12M20 6 4 18M12 2l-2 2M12 2l2 2M12 22l-2-2M12 22l2-2M4 6l.5 2.4M4 6 1.6 6M20 6l-.5 2.4M20 6l2.4 0M4 18l.5-2.4M4 18l-2.4 0M20 18l-.5-2.4M20 18l2.4 0"/></svg>
               </span>
-              <span class="season-name" data-i18n="admin.seasonWinter">Winter</span>
+              <span class="season-name" data-i18n="admin.seasonWinter">شتوي</span>
             </label>
             <label class="season-option season-summer-card">
               <input type="radio" name="season" value="summer" required>
               <span class="season-icon" aria-hidden="true">
                 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
               </span>
-              <span class="season-name" data-i18n="admin.seasonSummer">Summer</span>
+              <span class="season-name" data-i18n="admin.seasonSummer">صيفي</span>
             </label>
           </div>
-          <p class="field-error" id="season-error" hidden data-i18n="admin.seasonRequired">Choose the season — required</p>
+          <p class="field-error" id="season-error" hidden data-i18n="admin.seasonRequired">اختر الموسم — مطلوب</p>
         </div>
 
         <div class="form-grid">
           <div class="field">
-            <label for="f-model"><span data-i18n="admin.modelNumber">Model number</span> <span class="req" aria-hidden="true">*</span></label>
+            <label for="f-model"><span data-i18n="admin.modelNumber">رقم الموديل</span> <span class="req" aria-hidden="true">*</span></label>
             <input id="f-model" name="model_number" type="text" inputmode="text" autocomplete="off" maxlength="32" pattern="[A-Za-z0-9\-]{1,32}" placeholder="2003" required>
           </div>
           <div class="field">
-            <label for="f-sort"><span data-i18n="admin.sortOrder">Sort order</span></label>
+            <label for="f-sort"><span data-i18n="admin.sortOrder">ترتيب العرض</span></label>
             <input id="f-sort" name="sort_order" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" dir="ltr" value="100">
           </div>
           <div class="field">
-            <label for="f-name-en"><span data-i18n="admin.fieldNameEn">Name (English)</span> <span class="req" aria-hidden="true">*</span></label>
+            <label for="f-name-en"><span data-i18n="admin.fieldNameEn">الاسم (بالإنجليزية)</span> <span class="req" aria-hidden="true">*</span></label>
             <input id="f-name-en" name="name_en" type="text" maxlength="120" autocomplete="off" required>
           </div>
           <div class="field">
-            <label for="f-name-ar"><span data-i18n="admin.fieldNameAr">Name (Arabic)</span> <span class="req" aria-hidden="true">*</span></label>
+            <label for="f-name-ar"><span data-i18n="admin.fieldNameAr">الاسم (بالعربية)</span> <span class="req" aria-hidden="true">*</span></label>
             <input id="f-name-ar" name="name_ar" type="text" maxlength="120" dir="rtl" autocomplete="off" required>
           </div>
           <div class="field field-wide">
-            <label for="f-desc-en" data-i18n="admin.fieldDescEn">Description (English)</label>
+            <label for="f-desc-en" data-i18n="admin.fieldDescEn">الوصف (بالإنجليزية)</label>
             <textarea id="f-desc-en" name="description_en" rows="2" maxlength="600"></textarea>
           </div>
           <div class="field field-wide">
-            <label for="f-desc-ar" data-i18n="admin.fieldDescAr">Description (Arabic)</label>
+            <label for="f-desc-ar" data-i18n="admin.fieldDescAr">الوصف (بالعربية)</label>
             <textarea id="f-desc-ar" name="description_ar" rows="2" maxlength="600" dir="rtl"></textarea>
           </div>
         </div>
@@ -175,51 +175,51 @@
 
       <!-- 2 · Colors -->
       <fieldset class="panel editor-panel">
-        <legend><span class="step-num">2</span><span data-i18n="admin.sectionColors">Colors</span></legend>
+        <legend><span class="step-num">2</span><span data-i18n="admin.sectionColors">الألوان</span></legend>
         <div id="colors-list" class="colors-list"></div>
         <button type="button" class="btn btn-outline" id="add-color-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-          <span data-i18n="admin.addColor">Add color</span>
+          <span data-i18n="admin.addColor">إضافة لون</span>
         </button>
       </fieldset>
 
       <!-- 3 · Photos (five slots per color) -->
       <fieldset class="panel editor-panel">
-        <legend><span class="step-num">3</span><span data-i18n="admin.imagesTitle">The Five Image Slots</span></legend>
-        <p class="panel-note" id="photos-note" data-i18n="admin.photosNote">Upload one photo per slot. Every upload starts as pending — it becomes public only after you approve it and publish the design. 4:5 portrait, max 5 MB, never auto-cropped.</p>
-        <p class="panel-note panel-note-soft" id="photos-locked" hidden data-i18n="admin.photosLocked">Save the draft first — then the photo slots unlock.</p>
+        <legend><span class="step-num">3</span><span data-i18n="admin.imagesTitle">خانات الصور الخمس</span></legend>
+        <p class="panel-note" id="photos-note" data-i18n="admin.photosNote">ارفع صورة واحدة لكل خانة. كل رفع يبدأ كصورة معلقة — ولا تصبح عامة إلا بعد اعتمادها ونشر التصميم. الأبعاد ٤:٥ طولية، الحد الأقصى ٥ ميجابايت، ولا يوجد قص تلقائي.</p>
+        <p class="panel-note panel-note-soft" id="photos-locked" hidden data-i18n="admin.photosLocked">احفظ المسودة أولًا — عندها تُفتح خانات الصور.</p>
         <div id="photos-container"></div>
       </fieldset>
 
       <!-- 4 · Pricing & bundle -->
       <fieldset class="panel editor-panel">
-        <legend><span class="step-num">4</span><span data-i18n="admin.sectionPricing">Pricing &amp; offer</span></legend>
+        <legend><span class="step-num">4</span><span data-i18n="admin.sectionPricing">التسعير والحالة</span></legend>
         <div class="form-grid">
           <div class="field">
-            <label for="f-piece"><span data-i18n="admin.piecePrice">Wholesale price per piece (EGP)</span> <span class="req" aria-hidden="true">*</span></label>
+            <label for="f-piece"><span data-i18n="admin.piecePrice">سعر الجملة للقطعة (ج.م)</span> <span class="req" aria-hidden="true">*</span></label>
             <input id="f-piece" name="price_piece_egp" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" dir="ltr" required>
           </div>
           <div class="field">
-            <label for="f-qty" data-i18n="admin.bundleQty">Bundle quantity</label>
+            <label for="f-qty" data-i18n="admin.bundleQty">كمية العرض (عدد القطع)</label>
             <input id="f-qty" name="bundle_qty" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" dir="ltr" placeholder="4">
           </div>
           <div class="field">
-            <label for="f-bundle" data-i18n="admin.bundlePrice">Bundle total price (EGP)</label>
+            <label for="f-bundle" data-i18n="admin.bundlePrice">السعر الكلي للعرض (ج.م)</label>
             <input id="f-bundle" name="bundle_price_egp" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" dir="ltr" placeholder="4500">
           </div>
           <div class="field bundle-readout" aria-live="polite">
             <dl class="bundle-figure">
-              <div><dt data-i18n="admin.bundleRegular">Regular total (automatic)</dt><dd id="bundle-regular">—</dd></div>
-              <div><dt data-i18n="admin.bundleSaving">Customer saves</dt><dd id="bundle-saving">—</dd></div>
+              <div><dt data-i18n="admin.bundleRegular">الإجمالي المعتاد (تلقائي)</dt><dd id="bundle-regular">—</dd></div>
+              <div><dt data-i18n="admin.bundleSaving">يوفّر للعميل</dt><dd id="bundle-saving">—</dd></div>
             </dl>
-            <p class="field-hint" data-i18n="admin.savingNote">Computed automatically — regular total (quantity × piece price) minus the bundle price.</p>
+            <p class="field-hint" data-i18n="admin.savingNote">يُحسب تلقائيًا — الإجمالي المعتاد (الكمية × سعر القطعة) ناقص سعر العرض.</p>
           </div>
           <div class="field field-wide">
-            <label for="f-min-en" data-i18n="admin.minimumNoteEn">Minimum order note (English)</label>
+            <label for="f-min-en" data-i18n="admin.minimumNoteEn">ملاحظة الحد الأدنى (بالإنجليزية)</label>
             <input id="f-min-en" name="minimum_order_note_en" type="text" maxlength="240" autocomplete="off" placeholder="e.g. Minimum 4 pieces per color.">
           </div>
           <div class="field field-wide">
-            <label for="f-min-ar" data-i18n="admin.minimumNoteAr">Minimum order note (Arabic)</label>
+            <label for="f-min-ar" data-i18n="admin.minimumNoteAr">ملاحظة الحد الأدنى (بالعربية)</label>
             <input id="f-min-ar" name="minimum_order_note_ar" type="text" maxlength="240" dir="rtl" autocomplete="off" placeholder="مثال: الحد الأدنى ٤ قطع لكل لون.">
           </div>
         </div>
@@ -227,16 +227,16 @@
 
       <!-- 5 · Review -->
       <fieldset class="panel editor-panel">
-        <legend><span class="step-num">5</span><span data-i18n="admin.sectionReview">Review &amp; save</span></legend>
+        <legend><span class="step-num">5</span><span data-i18n="admin.sectionReview">المراجعة والحفظ</span></legend>
         <div class="review-grid">
           <div>
-            <h2 class="review-title" data-i18n="admin.checklist">Completeness checklist</h2>
-            <p class="panel-note" data-i18n="admin.checklistNote">Three approved views per color are enough to start; five is complete. Warnings never block publishing.</p>
+            <h2 class="review-title" data-i18n="admin.checklist">قائمة الاكتمال</h2>
+            <p class="panel-note" data-i18n="admin.checklistNote">ثلاث صور معتمدة لكل لون تكفي للبداية؛ والاكتمال بخمس خانات. التحذيرات لا تمنع النشر.</p>
             <ul id="review-checklist" class="checklist"></ul>
           </div>
           <div class="review-side">
             <p class="panel-note" id="photos-approved-summary"></p>
-            <p class="panel-note panel-note-soft" id="autosave-note" hidden data-i18n="admin.autosaveNote">Draft auto-saves as you work.</p>
+            <p class="panel-note panel-note-soft" id="autosave-note" hidden data-i18n="admin.autosaveNote">تُحفظ المسودة تلقائيًا أثناء عملك.</p>
           </div>
         </div>
       </fieldset>
@@ -255,47 +255,47 @@
         <img class="footer-logo" src="../assets/img/logo-horizontal-dark.png" alt="LINDA FASHION — Gulf Abayas" width="559" height="152">
       </a>
       <p class="footer-slogan">
-        <span data-i18n="footer.slogan2">More Than Fashion, It's a Lifestyle.</span>
+        <span data-i18n="footer.slogan2">أكثر من أزياء، إنه أسلوب حياة.</span>
       </p>
-      <p class="footer-fact" data-i18n="footer.fact">Egyptian manufacturer of modest Gulf-style abayas.</p>
+      <p class="footer-fact" data-i18n="footer.fact">مصنع مصري للعبايات الخليجية المحتشمة.</p>
     </div>
 
     <nav class="footer-col" aria-label="Explore">
-      <h2 class="footer-title" data-i18n="footer.explore">Explore</h2>
+      <h2 class="footer-title" data-i18n="footer.explore">استكشف</h2>
       <ul>
-        <li><a href="../index.html" data-i18n="nav.home">Home</a></li>
-        <li><a href="../collections.html" data-i18n="nav.collections">Collections</a></li>
-        <li><a href="../designs.html" data-i18n="nav.designs">All Designs</a></li>
-        <li><a href="../wholesale.html" data-i18n="nav.wholesale">Wholesale</a></li>
-        <li><a href="../about.html" data-i18n="nav.about">About Us</a></li>
-        <li><a href="../contact.html" data-i18n="nav.contact">Contact</a></li>
+        <li><a href="../index.html" data-i18n="nav.home">الرئيسية</a></li>
+        <li><a href="../collections.html" data-i18n="nav.collections">المجموعات</a></li>
+        <li><a href="../designs.html" data-i18n="nav.designs">جميع التصاميم</a></li>
+        <li><a href="../wholesale.html" data-i18n="nav.wholesale">الجملة</a></li>
+        <li><a href="../about.html" data-i18n="nav.about">من نحن</a></li>
+        <li><a href="../contact.html" data-i18n="nav.contact">تواصل معنا</a></li>
       </ul>
     </nav>
 
     <div class="footer-col">
-      <h2 class="footer-title" data-i18n="footer.contactTitle">Contact</h2>
+      <h2 class="footer-title" data-i18n="footer.contactTitle">تواصل معنا</h2>
       <a data-wa-hide class="footer-wa" href="https://wa.me/201012452636" target="_blank" rel="noopener">
-        <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.9-.23.272-.53.43-.832.43a.89.89 0 0 1-.633-.311c-.453-.468-1.9-1.949-2.9-3.033-.567-.615-1.06-1.578-.6-2.53.263-.545 1.017-1.177 1.39-1.645.219-.274.28-.67.168-1.035-.373-1.266-1.037-2.596-2.087-3.274a1.18 1.18 0 0 0-.98-.173 1.95 1.95 0 0 0-.926.586c-.68.797-1.05 1.927-.868 3.02.135.82.556 1.975 2.49 4.153 1.486 1.675 3.337 3.087 5.6 4.147a7.2 7.2 0 0 0 2.63.805c1.196.109 2.408-.452 3.19-1.42a2.13 2.13 0 0 0 .266-1.294c-.302-.605-.92-1.512-1.137-1.898-.263-.464-.75-.437-1.132-.437M16.02 3C9.4 3 4 8.4 4 15.02c0 2.393.716 4.642 1.97 6.54L4.2 27.1a1 1 0 0 0 1.22 1.24l5.75-1.7a11.94 11.94 0 0 0 4.85 1.03C22.14 27.67 28 22.27 28 15.65S22.64 3 16.02 3m0 21.9c-1.6 0-3.14-.4-4.5-1.17l-.32-.19-3.32.98.99-3.24-.21-.34a10.13 10.13 0 0 1-1.6-5.38c0-5.59 4.55-10.14 10.16-10.14S26.2 10.02 26.2 15.6 21.63 24.9 16.02 24.9"/></svg>
-        <span><strong dir="ltr">+20 101 245 2636</strong><small data-i18n="footer.waNote">Wholesale inquiries</small></span>
+        <svg class="wa-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        <span><strong dir="ltr">+20 101 245 2636</strong><small data-i18n="footer.waNote">استفسارات الجملة</small></span>
       </a>
-      <p class="footer-note" data-i18n="footer.note">Wholesale inquiries are answered on WhatsApp.</p>
+      <p class="footer-note" data-i18n="footer.note">نرد على استفسارات الجملة عبر واتساب.</p>
     </div>
   </div>
 
   <div class="footer-bottom">
     <div class="container footer-bottom-inner">
-      <p>© <span class="js-year">2026</span> LINDA FASHION — GULF ABAYAS. <span data-i18n="footer.rights">All rights reserved.</span></p>
-      <p class="footer-mini"><span data-i18n="footer.currency">Prices in EGP</span><span aria-hidden="true"> · </span><span data-i18n="footer.langs">Arabic &amp; English</span><span aria-hidden="true"> · </span><a href="../admin/index.html" data-i18n="footer.admin">Factory Admin</a></p>
+      <p>© <span class="js-year">2026</span> LINDA FASHION — GULF ABAYAS. <span data-i18n="footer.rights">جميع الحقوق محفوظة.</span></p>
+      <p class="footer-mini"><span data-i18n="footer.currency">الأسعار بالجنيه المصري</span><span aria-hidden="true"> · </span><span data-i18n="footer.langs">العربية والإنجليزية</span><span aria-hidden="true"> · </span><a href="../admin/index.html" data-i18n="footer.admin">إدارة المصنع</a></p>
     </div>
   </div>
 </footer>
 
 
-<script src="../assets/js/i18n.js?v=844e6af470"></script>
-<script src="../assets/js/catalog.js?v=773e7a0b9c"></script>
+<script src="../assets/js/i18n.js?v=6f73c0bb57"></script>
+<script src="../assets/js/catalog.js?v=75272e17d8"></script>
 <script src="../assets/js/supabase-client.js?v=98c3611143"></script>
 <script src="../assets/js/admin-common.js?v=9d59d59f2b"></script>
 <script src="../assets/js/admin-editor.js?v=a2f7b30e40"></script>
-<script src="../assets/js/main.js?v=1c76ca169a"></script>
+<script src="../assets/js/main.js?v=97e418adce"></script>
 </body>
 </html>

@@ -52,7 +52,6 @@
     waInput.value = kv.whatsapp_link || (kv.whatsapp_number ? kv.whatsapp_number : '');
     document.getElementById('s-msg-en').value = kv.default_inquiry_message_en || '';
     document.getElementById('s-msg-ar').value = kv.default_inquiry_message_ar || '';
-    document.getElementById('s-lang').value = kv.default_language === 'ar' ? 'ar' : 'en';
     document.getElementById('s-domain').value = kv.domain || '';
     document.getElementById('s-email').value = kv.contact_email || '';
     updateWaHint();
@@ -76,7 +75,6 @@
       ['whatsapp_link', wa.link],
       ['default_inquiry_message_en', document.getElementById('s-msg-en').value.trim()],
       ['default_inquiry_message_ar', document.getElementById('s-msg-ar').value.trim()],
-      ['default_language', document.getElementById('s-lang').value],
       ['domain', document.getElementById('s-domain').value.trim()],
       ['contact_email', document.getElementById('s-email').value.trim()]
     ];

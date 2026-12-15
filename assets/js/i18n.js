@@ -911,13 +911,13 @@
   var STORAGE_KEY = 'lf-lang';
 
   /* The visitor's own choice (saved when they press a language button) wins;
-     otherwise the site default from site_settings.default_language; else EN. */
+     otherwise Arabic (owner decision D-09, 2026-12-14). */
   function storedLang() {
     try { var v = localStorage.getItem(STORAGE_KEY); return (v === 'ar' || v === 'en') ? v : null; }
     catch (e) { return null; }
   }
   function getLang() {
-    return storedLang() || (window.LF_DEFAULT_LANG === 'ar' ? 'ar' : 'en');
+    return storedLang() || 'ar';
   }
 
   function applyLang(lang, persist) {
@@ -952,13 +952,7 @@
     document.dispatchEvent(new CustomEvent('lf:langchange', { detail: { lang: lang } }));
   }
 
-  /* Called by catalog-store.js once settings are known. */
-  function setDefaultLang(lang) {
-    window.LF_DEFAULT_LANG = lang === 'ar' ? 'ar' : 'en';
-    if (!storedLang() && document.documentElement.getAttribute('lang') !== window.LF_DEFAULT_LANG) applyLang(window.LF_DEFAULT_LANG);
-  }
-
-  window.LF_I18N = { dict: DICT, getLang: getLang, applyLang: applyLang, setDefaultLang: setDefaultLang };
+  window.LF_I18N = { dict: DICT, getLang: getLang, applyLang: applyLang };
   window.lfT = function (key) {
     var dict = DICT[getLang()] || DICT.en;
     return dict[key] || DICT.en[key] || key;

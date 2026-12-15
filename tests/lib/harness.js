@@ -100,7 +100,8 @@ async function openPage(route, opts = {}) {
     reducedMotion: opts.reducedMotion ? 'reduce' : 'no-preference',
     isMobile: !!opts.isMobile, hasTouch: !!opts.isMobile
   });
-  await ctx.addInitScript((l) => { try { localStorage.setItem('lf-lang', l); } catch (e) {} }, opts.lang || 'en');
+  /* lang 'none' = a first-time visitor with no saved choice */
+  if (opts.lang !== 'none') await ctx.addInitScript((l) => { try { localStorage.setItem('lf-lang', l); } catch (e) {} }, opts.lang || 'en');
   await ctx.addInitScript(MONITOR);
   const page = await ctx.newPage();
   const errors = [];

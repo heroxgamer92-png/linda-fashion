@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 {{CSP}}
@@ -24,11 +24,11 @@
   /* no attribute = no JavaScript: CSS then hides loading skeletons */
   document.documentElement.setAttribute('data-catalog', 'loading');
   try {
-    var lang = localStorage.getItem('lf-lang') || 'en';
+    var lang = localStorage.getItem('lf-lang') === 'en' ? 'en' : 'ar';
     var dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.setAttribute('lang', lang);
     document.documentElement.setAttribute('dir', dir);
-  } catch (e) { /* private mode — default to EN/LTR */ }
+  } catch (e) { /* private mode — stays Arabic (the html default) */ }
 })();
 </script>
 <link rel="preload" as="font" type="font/woff2" href="{{ROOT}}assets/fonts/Alexandria.woff2" crossorigin>

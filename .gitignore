@@ -3,3 +3,4 @@ node_modules/
 review/
 backups/
 tests/output/
+__pycache__/

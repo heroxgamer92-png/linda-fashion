@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>LINDA FASHION — Phase 1 wireframes</title>
+<!-- Schematic only: order and proportion, not final visuals. Rendered to PNG by tests/wireframes.js -->
+<style>
+  @font-face { font-family: Alexandria; src: url(../../assets/fonts/Alexandria.woff2) format("woff2"); }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #e9e6e1; font: 14px/1.6 Alexandria, sans-serif; color: #2b2b2b; }
+  .frame { background: #fff; border: 1px solid #b9b3aa; margin: 0 0 40px; padding: 0 0 16px; position: relative; }
+  .frame > .cap { display: block; background: #2e1a3f; color: #fff; padding: 8px 14px; font-size: 13px; }
+  .frame > .cap b { color: #e2c48a; }
+  .m { width: 390px; } .d { width: 1440px; }
+  .box { border: 1.5px dashed #8d857a; background: #f4f1ec; border-radius: 6px; padding: 10px 12px; margin: 10px 14px; color: #555; }
+  .solid { border-style: solid; background: #fff; }
+  .img { background: repeating-linear-gradient(135deg, #ece7df 0 10px, #e2dbd0 10px 20px); display: grid; place-items: center; text-align: center; color: #5b5348; font-size: 13px; }
+  .r45 { aspect-ratio: 4 / 5; } .r169 { aspect-ratio: 16 / 9; }
+  .btn { display: inline-block; border-radius: 999px; padding: 7px 16px; margin: 3px; font-size: 13px; }
+  .p { background: #2e1a3f; color: #fff; } .s { border: 1.5px solid #2e1a3f; color: #2e1a3f; } .g { background: #b0894e; color: #fff; }
+  .row { display: flex; gap: 12px; margin: 10px 14px; } .row > * { flex: 1; margin: 0; }
+  .hdr { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ddd; padding: 10px 14px; font-size: 13px; }
+  .hdr .nav span { margin-inline-start: 18px; }
+  .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #b0894e; color: #fff; font-size: 12px; margin-inline-end: 6px; }
+  .note { font-size: 12px; color: #8a4b2a; margin: 2px 14px 8px; }
+  .t { font-weight: 600; color: #2e1a3f; }
+  .sw { display: inline-block; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; outline: 1.5px solid #8d857a; margin: 0 3px; vertical-align: middle; }
+  .sel { outline: 2.5px solid #b0894e; }
+  .sticky { position: sticky; bottom: 0; }
+  .dim { background: rgba(0,0,0,.35); padding: 160px 0 0; }
+  .sheet { background: #fff; border-radius: 16px 16px 0 0; padding: 6px 0 12px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 10px 14px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 10px 14px; }
+  .muted { color: #8d857a; font-size: 12px; }
+  .wrap { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
+  .chip { display: inline-block; border: 1.5px solid #8d857a; border-radius: 999px; padding: 3px 12px; margin: 2px; font-size: 12px; }
+  .chip.on { background: #2e1a3f; color: #fff; border-color: #2e1a3f; }
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+</style>
+</head>
+<body>
+
+<!-- ═════════ 1. HOME ═════════ -->
+<div class="wrap">
+<section class="frame m" id="home-m">
+  <span class="cap"><b>1 · الرئيسية</b> · موبايل 390</span>
+  <div class="hdr"><span>☰</span><span class="t">LF</span><span>EN</span></div>
+  <div class="box img r45">صورة حملة حقيقية 4:5<br>(لو مفيش صورة حقيقية: صورة تصميم منشور)</div>
+  <div class="box solid"><span class="t">أناقة خالدة</span><br>سطر واحد: عبايات خليجية محتشمة، تصنيع مصري — جملة فقط<br><span class="btn p">شوف تصاميم الشتاء</span></div>
+  <div class="box">مقدمة البيت · جملتين يوافق عليهم صاحب المصنع (D-05) · «عن الدار»</div>
+  <div class="box img r45">تصميم مميز 1 (كبير)<br>الاسم · الكود · 1,200 ج.م. / للقطعة · ألوان</div>
+  <div class="box img r45">تصميم مميز 2 (كبير)</div>
+  <div class="box img r169">فصل الشتاء · صورة + سطر + «استكشف»</div>
+  <p class="note">فصل الصيف بيظهر بس لما يتنشر فيه تصميم.</p>
+  <div class="box"><span class="t">إزاي الطلب بيتم</span><br><span class="n">1</span>اختار التصميم واللون<br><span class="n">2</span>ابعت على واتساب<br><span class="n">3</span>نأكد معاك الكمية والشروط</div>
+  <div class="box solid" style="text-align:center"><span class="btn g">ابدأ طلب جملة على واتساب</span></div>
+  <div class="box">الفوتر: تواصل · روابط · اللغة · الحقوق — <b>من غير رابط الإدارة</b> (D-10)</div>
+</section>
+
+<section class="frame d" id="home-d">
+  <span class="cap"><b>1 · الرئيسية</b> · كمبيوتر 1440</span>
+  <div class="hdr"><span class="t">LINDA FASHION</span><span class="nav"><span>المجموعات</span><span>كل التصاميم</span><span>الجملة</span><span>عن الدار</span><span>تواصل</span></span><span>العربية / English</span></div>
+  <div class="row" style="align-items:stretch">
+    <div class="box solid" style="flex:4"><span class="muted">عبايات خليجية — مصر</span><br><span class="t" style="font-size:28px">أناقة خالدة</span><br>سطر واحد<br><br><span class="btn p">شوف تصاميم الشتاء</span><span class="btn s">طلب جملة</span></div>
+    <div class="box img" style="flex:6;height:420px">صورة حملة حقيقية (60%)</div>
+  </div>
+  <div class="box">مقدمة البيت · جملتين معتمدين · رابط واحد</div>
+  <div class="row">
+    <div class="box img r45">تصميم مميز 4:5</div>
+    <div class="box img r45">تصميم مميز 4:5</div>
+    <div class="box solid"><span class="t">ليه تتعامل مع LINDA</span><br>حقائق مؤكدة بس:<br>· تصنيع مصري<br>· جملة فقط<br>· (أي حقيقة يأكدها صاحب المصنع)</div>
+  </div>
+  <div class="row"><div class="box img r169">فصل الشتاء · صورة + سطر + تصاميم</div><div class="box img r169" style="opacity:.45">فصل الصيف — يظهر بس لما يتنشر</div></div>
+  <div class="box"><span class="t">إزاي الطلب بيتم</span> · 3 خطوات · زرار واتساب</div>
+  <div class="box">الفوتر (من غير رابط الإدارة)</div>
+</section>
+</div>
+
+<!-- ═════════ 2. COLLECTIONS / SEASON CHAPTER ═════════ -->
+<div class="wrap">
+<section class="frame m" id="chapter-m">
+  <span class="cap"><b>2 · المجموعات = فصول المواسم</b> · موبايل 390</span>
+  <div class="hdr"><span>☰</span><span class="t">LF</span><span>EN</span></div>
+  <div class="box solid"><span class="t">المجموعات</span><br><span class="chip on">شتاء 2026</span><span class="chip" style="opacity:.4">صيف (مخفي لو فاضي)</span></div>
+  <div class="box img r45">صورة حملة الشتاء (من الإعدادات)</div>
+  <div class="box solid"><span class="t">شتاء 2026</span><br>سطر تحريري واحد (يكتبه صاحب المصنع في الإعدادات)</div>
+  <div class="box img r45">كارت تصميم كبير</div>
+  <div class="box img r45">كارت تصميم كبير</div>
+  <div class="box solid" style="text-align:center"><span class="btn s">كل تصاميم الشتاء ←</span></div>
+  <p class="note">رابط للمشاركة: collections.html#winter · الشتاء من الرئيسية في ضغطتين أو أقل.</p>
+</section>
+
+<section class="frame d" id="chapter-d">
+  <span class="cap"><b>2 · فصل موسم</b> · كمبيوتر 1440</span>
+  <div class="hdr"><span class="t">LINDA FASHION</span><span class="nav"><span class="t">المجموعات</span><span>كل التصاميم</span><span>الجملة</span><span>عن الدار</span><span>تواصل</span></span><span>العربية / English</span></div>
+  <div class="row" style="align-items:stretch"><div class="box img" style="flex:6;height:380px">صورة حملة الشتاء 16:9</div><div class="box solid" style="flex:4"><span class="t" style="font-size:24px">شتاء 2026</span><br>سطر تحريري<br><br><span class="btn s">كل تصاميم الشتاء</span></div></div>
+  <div class="grid2"><div class="box img r45" style="margin:0">تصميم 4:5</div><div class="box img r45" style="margin:0">تصميم 4:5</div></div>
+  <p class="note">من 2 لـ 8 تصاميم: صفين كبار (2-up). أكتر من 8: شبكة 3–4 أعمدة.</p>
+</section>
+</div>
+
+<!-- ═════════ 3. CATALOGUE ═════════ -->
+<div class="wrap">
+<section class="frame m" id="catalogue-m">
+  <span class="cap"><b>3 · كل التصاميم</b> · موبايل 390</span>
+  <div class="hdr"><span>☰</span><span class="t">LF</span><span>EN</span></div>
+  <div class="box solid"><span class="t">كل التصاميم</span> · <span class="muted">تصميمين</span><br><span class="chip on">الكل</span><span class="chip">شتوي</span><span class="muted"> (الصيف مخفي لو فاضي)</span></div>
+  <div class="box"><span class="btn s">تصفية (0)</span><span class="btn s">ترتيب</span> <span class="muted">— البحث والتصفية بيظهروا بس لما يبقى فيه أكتر من 8 تصاميم</span></div>
+  <div class="box img r45">كارت: صورة 4:5 (من غير شارات على الصورة)</div>
+  <div class="box solid" style="margin-top:-6px">موديل 2001 · <span class="ltr">2001</span><br>1,200 ج.م. / للقطعة<br><span class="sw" style="background:#5a1e2b"></span><span class="sw" style="background:#111"></span><span class="sw" style="background:#cdb89a"></span> + الأسماء</div>
+  <div class="box img r45">كارت</div>
+  <p class="note">التحميل: هياكل بنفس شكل الكارت · الخطأ: بس لو النسخة الاحتياطية وقاعدة البيانات الاتنين وقعوا · «مفيش نتايج» + زرار مسح التصفية.</p>
+</section>
+
+<section class="frame m" id="sheet-m">
+  <span class="cap"><b>3ب · شاشة التصفية</b> · موبايل 390</span>
+  <div class="dim">
+    <div class="sheet">
+      <div class="box solid"><span class="t">التصفية</span> <span class="muted">(Esc يقفل · التركيز جوه الشاشة)</span></div>
+      <div class="box">التوفر: ○ الكل ● متوفر</div>
+      <div class="box">عائلة اللون (لما يبقى فيه أكتر من 8 تصاميم)</div>
+      <div class="row"><span class="btn s" style="text-align:center">مسح</span><span class="btn p" style="text-align:center">تطبيق (2)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="frame d" id="catalogue-d">
+  <span class="cap"><b>3 · كل التصاميم</b> · كمبيوتر 1440</span>
+  <div class="hdr"><span class="t">LINDA FASHION</span><span class="nav"><span>المجموعات</span><span class="t">كل التصاميم</span><span>الجملة</span><span>عن الدار</span><span>تواصل</span></span><span>العربية / English</span></div>
+  <div class="box solid"><span class="t" style="font-size:22px">كل التصاميم</span> · رأس قصير من غير صورة · <span class="chip on">الكل</span><span class="chip">شتوي</span></div>
+  <div class="grid3"><div class="box img r45" style="margin:0">كارت 4:5</div><div class="box img r45" style="margin:0">كارت 4:5</div><div class="box img r45" style="margin:0;opacity:.4">(تصميم تالت لما يتنشر)</div></div>
+  <p class="note">الرابط بيحفظ الموسم والتصفية (designs.html?season=winter).</p>
+</section>
+</div>
+
+<!-- ═════════ 4. DESIGN PAGE ═════════ -->
+<div class="wrap">
+<section class="frame m" id="design-m">
+  <span class="cap"><b>4 · صفحة التصميم</b> · موبايل 390</span>
+  <div class="hdr"><span>☰</span><span class="t">LF</span><span>EN</span></div>
+  <div class="box">← كل التصاميم · <span class="ltr">2002</span></div>
+  <div class="box img r45">المعرض 4:5 (مساحته محجوزة)<br>سحب · أسهم · 1 / 5</div>
+  <div class="box">صور مصغرة: أمامي · خلفي · مانيكان · منفصل<br><span class="muted">الخلفي اللي مفيش له صورة حقيقية: «صورة الضهر قريبًا» (D-02)</span></div>
+  <div class="box solid"><span class="t">موديل 2002</span> · 1,100 ج.م. / للقطعة<br><span class="muted">الاسم والسعر باينين في أول شاشة</span></div>
+  <div class="box solid">اللون: برغندي<br><span class="sw sel" style="background:#5a1e2b"></span><span class="sw" style="background:#4b5a2e"></span><span class="sw" style="background:#223155"></span><span class="sw" style="background:#111"></span><span class="sw" style="background:#7b6248"></span><br><span class="muted">كل لون باسمه</span></div>
+  <div class="box solid">عرض الجملة: 4 قطع · 4,200 ج.م. · 1,050 ج.م. للقطعة<br><span class="muted">من غير شطب ولا «وفّر» (D-07)</span></div>
+  <div class="box">التفاصيل: بس اللي يأكده صاحب المصنع (D-06)</div>
+  <div class="box img r169">صورة تفصيلة للقماش (لو اتوفرت صورة حقيقية)</div>
+  <div class="box">تصاميم تانية من نفس الموسم</div>
+  <div class="box solid sticky" style="text-align:center;background:#fff"><span class="btn g">اسأل عن الموديل ده</span><br><span class="muted">بيظهر بعد ما السعر يطلع برّه الشاشة · الرسالة فيها الكود + اللون + اللغة</span></div>
+</section>
+
+<section class="frame d" id="design-d">
+  <span class="cap"><b>4 · صفحة التصميم</b> · كمبيوتر 1440</span>
+  <div class="hdr"><span class="t">LINDA FASHION</span><span class="nav"><span>المجموعات</span><span class="t">كل التصاميم</span><span>الجملة</span><span>عن الدار</span><span>تواصل</span></span><span>العربية / English</span></div>
+  <div class="box">الرئيسية › كل التصاميم › موديل 2002</div>
+  <div class="row" style="align-items:flex-start">
+    <div class="box" style="flex:1">صور مصغرة<br>□<br>□<br>□<br>□<br>□</div>
+    <div class="box img r45" style="flex:5">الصورة الرئيسية 4:5<br>انتقال ناعم · كيبورد · تكبير عند الطلب بس</div>
+    <div class="box solid" style="flex:4"><span class="t" style="font-size:22px">موديل 2002</span> · <span class="ltr">2002</span><br>1,100 ج.م. / للقطعة<br><br>اللون: برغندي <span class="sw sel" style="background:#5a1e2b"></span><span class="sw" style="background:#4b5a2e"></span><span class="sw" style="background:#223155"></span><br><br>عرض الجملة: 4 قطع · 4,200 ج.م. · 1,050 للقطعة<br><br><span class="btn g">اسأل على واتساب</span><br><br>التفاصيل (المؤكدة بس)<br><span class="muted">العمود ده ثابت وهو بيتحرك جوه القسم</span></div>
+  </div>
+  <div class="row"><div class="box img r169">صورة تفصيلة (لو حقيقية)</div><div class="box img r169">صورة الضهر أو «قريبًا»</div><div class="box">تصاميم تانية من الموسم</div></div>
+</section>
+</div>
+
+<!-- ═════════ 5. GUIDED INQUIRY ═════════ -->
+<div class="wrap">
+<section class="frame m" id="inquiry-m">
+  <span class="cap"><b>5 · طلب الجملة الموجَّه</b> · موبايل 390</span>
+  <div class="hdr"><span>☰</span><span class="t">LF</span><span>EN</span></div>
+  <div class="box solid"><span class="t">مصنوعة للتجار</span><br>سطر هادي واحد: «مفيش سلة ولا دفع أونلاين — كل طلب بيتم شخصيًا على واتساب»</div>
+  <div class="box solid"><span class="n">1</span><span class="t">اختار التصاميم والألوان</span><br>صور صغيرة تختار منها · <span class="muted">لو جاي من صفحة تصميم بيبقى متختار</span><br>☑ موديل 2002 — كحلي, برغندي<br>☐ موديل 2001</div>
+  <div class="box solid"><span class="n">2</span><span class="t">الكميات (اختياري)</span><br>نص حر · <span class="muted">من غير حد أدنى مخترع</span></div>
+  <div class="box solid"><span class="n">3</span><span class="t">بياناتك</span><br>الاسم · المدينة · تاجر جملة / صاحب محل</div>
+  <div class="box solid"><span class="n">4</span><span class="t">راجع الرسالة</span><br><span class="muted">«مرحبًا LINDA FASHION … موديل 2002 (كحلي، برغندي) …»</span><br><span class="btn g">افتح واتساب</span></div>
+  <p class="note">الرسالة أقل من 1,000 حرف · بلغة الزائر · شغالة لو قاعدة البيانات واقعة · مفيش حاجة بتتحفظ.</p>
+</section>
+
+<section class="frame d" id="inquiry-d">
+  <span class="cap"><b>5 · طلب الجملة الموجَّه</b> · كمبيوتر 1440</span>
+  <div class="hdr"><span class="t">LINDA FASHION</span><span class="nav"><span>المجموعات</span><span>كل التصاميم</span><span class="t">الجملة</span><span>عن الدار</span><span>تواصل</span></span><span>العربية / English</span></div>
+  <div class="row" style="align-items:flex-start">
+    <div class="box solid" style="flex:6"><span class="n">1</span>اختار التصاميم والألوان (صور)<br><br><span class="n">2</span>الكميات (اختياري)<br><br><span class="n">3</span>بياناتك</div>
+    <div class="box solid" style="flex:4"><span class="n">4</span><span class="t">معاينة الرسالة</span><br><span class="muted">بتتحدث وانت بتختار</span><br><br><span class="btn g">افتح واتساب</span></div>
+  </div>
+</section>
+</div>
+
+</body>
+</html>
