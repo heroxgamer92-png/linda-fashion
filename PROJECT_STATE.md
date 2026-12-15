@@ -3,6 +3,9 @@
 _Agent-maintained continuity file. Update before ending every turn. Read this first after any context loss or new session._
 
 ## Last updated
+- 2026-12-15 (Phase 5) — Motion per plan §10, one commit per family (notes `docs/phase5/notes.md`). Unit 38/38,
+  browser 105/105. Collections phone CLS 0.092 → 0. **Waiting for the owner to approve a motion sample.**
+  PR #6 (admin save label, editor photos, login label) merged. Owner still to type "جملي" in the admin.
 - 2026-12-15 (Phase 4) — Cards, design page, filters, responsive images done (notes `docs/phase4/notes.md`).
   Unit 38/38, browser 91/91. **Waiting for owner approval of the cards and the design page.** Owner to type
   "جملي" as the Arabic name of colour Original (Model 2001) in the admin. Phase 3 pages approved; desktop home kept.

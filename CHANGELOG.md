@@ -234,3 +234,15 @@ Phase 4A:
   `4a1f6ff` CS-12 filters above 8 designs + phone sheet. `eef4c54` CS-13 responsive WebP (masters untouched, 41/41).
 - Tests: unit 38/38, browser 91/91. Lab numbers and deviations: `docs/phase4/notes.md`. Real phone: not run.
 - Owner: Arabic name for "Original" = جملي (to be entered in the admin; DB not touched by Claude).
+
+## 2026-12-15 — Admin fixes from the owner's test (PR #6, merged)
+- Editor: a published design shows "حفظ التغييرات" (saves and stays published). "حفظ كمسودة" never changed the status;
+  the save never sent it. Editor photos showed broken: `window.LF_ROOT` was never defined. Login code label reads
+  "شفرة التحقق (6 أرقام)"; Western digits in the 2FA text.
+
+## 2026-12-15 — Phase 5 (motion)
+- `e362da1` tokens + 16 px reveal/hero. `ad61da5` dead hero particles/parallax removed. `774955e` parallax on season
+  chapter photos (≤16 px, desktop only). `02f215f` card hover 200 ms, zoom 1.03. `ce340e2` swatches 150 ms, ≤1.06.
+  `a6e46ed` season cross-fade 300 ms. `a4a4c50` stagger 120 ms. `0554b29` card rotation 4.5 s.
+  `3e01d04` Collections phone CLS 0.092 → 0.
+- Tests: unit 38/38, browser 105/105. Lab numbers: `docs/phase5/notes.md`. Real phone: not run.
