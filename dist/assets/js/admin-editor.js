@@ -628,7 +628,7 @@
       }
       /* refresh db variants snapshot */
       state.dbVariants = await window.LINDA_SB.rest('product_variants?product_id=eq.' + encodeURIComponent(state.uuid) + '&select=id,color_slug');
-      if (!opts.quiet) showMsg(t('admin.saved'), 'info');
+      if (!opts.quiet) showMsg(t(state.status === 'published' ? 'admin.savedLive' : 'admin.saved'), 'info');
       setDirty(false);
       refreshButtons();
       renderPhotos();
@@ -648,6 +648,13 @@
     previewBtn.disabled = !saved;
     publishBtn.disabled = !saved;
     publishLabel.textContent = state.status === 'published' ? t('admin.unpublish') : t('admin.publish');
+    /* Saving never changes the publish status. On a published design the button says so: changes go live. */
+    var saveLabel = $('#save-btn-label');
+    if (saveLabel) {
+      var key = state.status === 'published' ? 'admin.saveChanges' : 'admin.saveDraft';
+      saveLabel.setAttribute('data-i18n', key);
+      saveLabel.textContent = t(key);
+    }
     publishBtn.classList.toggle('btn-warn', state.status === 'published');
   }
 
