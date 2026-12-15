@@ -89,3 +89,21 @@ test('no shop vocabulary on public pages (no add to cart, checkout or buy now)',
   }
   assert.deepEqual(bad, []);
 });
+
+test('Contact form: name required, then WhatsApp opens with code, message and details (Arabic)', async () => {
+  const o = await openPage('contact.html', { lang: 'ar', db: 'healthy' });
+  const urls = [];
+  await o.page.exposeFunction('__open', (u) => urls.push(u));
+  await o.page.evaluate(() => { window.open = (u) => { window.__open(u); return null; }; });
+  await o.page.click('.contact-form button[type="submit"]');
+  const err = await o.page.evaluate(() => !document.getElementById('ct-name-err').hidden && document.activeElement.id);
+  await o.page.fill('#ct-name', 'سارة');
+  await o.page.fill('#ct-code', '2001');
+  await o.page.fill('#ct-message', 'هل يتوفر اللون البيج؟');
+  await o.page.click('.contact-form button[type="submit"]');
+  await o.page.waitForTimeout(200);
+  await o.close();
+  assert.equal(err, 'ct-name');
+  assert.equal(urls.length, 1);
+  assert.equal(waText(urls[0]), 'مرحبًا LINDA FASHION،\nأود الاستفسار بالجملة عن:\n• 2001 — كل الألوان\nالرسالة: هل يتوفر اللون البيج؟\nالاسم: سارة\nنوع التعامل: تاجر جملة');
+});

@@ -63,3 +63,11 @@ test('the WhatsApp link encodes the message safely (RTL text, line breaks, symbo
   assert.equal(decodeURIComponent(url.split('?text=')[1]), 'مرحبًا & أهلًا\n#2002 ?');
   assert.doesNotMatch(url.split('?text=')[1], /[\s&#?]/);
 });
+
+test('Contact: a free message line after quantities, before the details; long messages are shortened', () => {
+  const m = lf.buildInquiry({ lang: 'en', items: [{ name: '', code: '2002', colours: [] }], note: 'Do you ship to Riyadh?', name: 'Sara' });
+  assert.equal(m, 'Hello LINDA FASHION,\nI would like a wholesale inquiry about:\n• 2002 — all colours\nMessage: Do you ship to Riyadh?\nName: Sara');
+  const long = lf.buildInquiry({ lang: 'ar', items: [], note: 'س'.repeat(900), name: 'سارة' });
+  assert.ok(long.length <= 1000);
+  assert.match(long, /الرسالة: س+…\nالاسم: سارة$/);
+});

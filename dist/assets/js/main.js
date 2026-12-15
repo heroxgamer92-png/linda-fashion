@@ -1296,23 +1296,34 @@
      WHATSAPP INQUIRY FORMS (open wa.me with composed message; store nothing)
      ========================================================================== */
   $$('[data-wa-form]').forEach(function (form) {
+    var nameInput = form.elements.name;
+    var nameErr = nameInput ? document.getElementById(nameInput.getAttribute('aria-describedby') || '') : null;
+    var clearErr = function () {
+      if (!nameInput || !nameInput.value.trim()) return;
+      if (nameErr) nameErr.hidden = true;
+      var f = nameInput.closest('.field-v2'); if (f) f.classList.remove('is-invalid');
+      nameInput.removeAttribute('aria-invalid');
+    };
+    if (nameInput) nameInput.addEventListener('input', clearErr);
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       if (window.LF_WA_ENABLED === false) { window.lfToast(window.lfT('wa.absentNote')); return; }
-      var lang = (window.LF_I18N && window.LF_I18N.getLang()) || 'en';
       var get = function (name) { var f = form.elements[name]; return f ? String(f.value || '').trim() : ''; };
-      var name = get('name'), business = get('business'), city = get('city'), code = get('designCode'), message = get('message');
-      var businessLabel = {
-        wholesale: window.lfT('form.businessWholesale'),
-        shop: window.lfT('form.businessShop')
-      }[business] || business;
-      var lines = lang === 'ar'
-        ? ['مرحبًا LINDA FASHION،', 'الاسم: ' + (name || '—'), 'نوع التعامل: ' + (businessLabel || '—'), 'المدينة: ' + (city || '—')]
-        : ['Hello LINDA FASHION,', 'Name: ' + (name || '—'), 'Buyer type: ' + (businessLabel || '—'), 'City: ' + (city || '—')];
-      if (code) lines.push((lang === 'ar' ? 'كود التصميم: ' : 'Design code: ') + code);
-      if (message) lines.push((lang === 'ar' ? 'الرسالة: ' : 'Message: ') + message);
-      window.open(window.LF.waLink(lines.join('\n')), '_blank', 'noopener');
-      window.lfToast(window.lfT('form.submit'));
+      if (nameInput && !get('name')) {
+        if (nameErr) nameErr.hidden = false;
+        var f = nameInput.closest('.field-v2'); if (f) f.classList.add('is-invalid');
+        nameInput.setAttribute('aria-invalid', 'true');
+        nameInput.focus();
+        return;
+      }
+      var lang = (window.LF_I18N && window.LF_I18N.getLang()) || 'en';
+      var sel = form.elements.business;
+      var buyer = sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].textContent : '';
+      var code = get('designCode');
+      var text = window.LF.buildInquiry({ lang: lang, items: code ? [{ name: '', code: code, colours: [] }] : [],
+        note: get('message'), name: get('name'), city: get('city'), buyer: buyer });
+      var href = window.LF.waLink(text);
+      if (href) window.open(href, '_blank', 'noopener');
     });
   });
 

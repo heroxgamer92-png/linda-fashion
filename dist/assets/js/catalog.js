@@ -134,10 +134,10 @@
       var clean = function (v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); };
       var L = ar
         ? { hi: 'مرحبًا LINDA FASHION،', ask: 'أود الاستفسار بالجملة عن:', general: 'أود الاستفسار بالجملة عن تصاميمكم.',
-            all: 'كل الألوان', colours: 'الألوان: ', qty: 'الكميات: ', name: 'الاسم: ', city: 'المدينة: ', buyer: 'نوع التعامل: ',
+            all: 'كل الألوان', colours: 'الألوان: ', qty: 'الكميات: ', note: 'الرسالة: ', name: 'الاسم: ', city: 'المدينة: ', buyer: 'نوع التعامل: ',
             more: function (n) { return '+ ' + n + (n === 1 ? ' تصميم آخر' : ' تصاميم أخرى'); }, sep: '، ' }
         : { hi: 'Hello LINDA FASHION,', ask: 'I would like a wholesale inquiry about:', general: 'I would like a wholesale inquiry about your designs.',
-            all: 'all colours', colours: 'colours: ', qty: 'Quantities: ', name: 'Name: ', city: 'City: ', buyer: 'Buyer type: ',
+            all: 'all colours', colours: 'colours: ', qty: 'Quantities: ', note: 'Message: ', name: 'Name: ', city: 'City: ', buyer: 'Buyer type: ',
             more: function (n) { return '+ ' + n + (n === 1 ? ' more design' : ' more designs'); }, sep: ', ' };
       var items = (o.items || []).filter(function (it) { return it && (clean(it.name) || clean(it.code)); });
       var itemLines = items.map(function (it) {
@@ -151,9 +151,12 @@
       if (clean(o.city)) tail.push(L.city + clean(o.city));
       if (clean(o.buyer)) tail.push(L.buyer + clean(o.buyer));
       var qty = clean(o.quantities);
+      var note = clean(o.note);
+      if (note.length > 400) note = note.slice(0, 399) + '…';
       var join = function (head, list, q) {
         var lines = [L.hi].concat(head, list);
         if (q) lines.push(L.qty + q);
+        if (note) lines.push(L.note + note);
         return lines.concat(tail).join('\n');
       };
       if (!itemLines.length) {

@@ -1,73 +1,57 @@
 <main id="main">
 
-  <section class="page-hero">
-    <div class="page-hero-media" aria-hidden="true"><img src="{{ROOT}}assets/img/hero.jpg" alt="" loading="lazy"></div>
+  <section class="page-head-v2">
     <div class="container">
-      <span class="eyebrow" data-i18n="contact.kicker">Contact Us</span>
-      <h1 data-i18n="contact.title">We Answer on WhatsApp</h1>
-      <p data-i18n="contact.lead">The fastest way to reach the factory — for wholesale traders and shop owners.</p>
+      <span class="kicker" data-i18n="contact.kicker">Contact Us</span>
+      <h1 class="t-h1" data-i18n="contact.title">We Answer on WhatsApp</h1>
+      <p class="t-body" data-i18n="contact.lead">The fastest way to reach the factory — for wholesale traders and shop owners.</p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="inquiry-shell">
-
-        <div>
-          <a data-wa-hide class="contact-card reveal" href="https://wa.me/201012452636" target="_blank" rel="noopener">
-            <span class="contact-icon" aria-hidden="true">{{WA_ICON:20}}</span>
-            <span><strong>+20 101 245 2636</strong><small data-i18n="contact.whatsapp">WhatsApp / Phone</small><small data-i18n="contact.whatsappSub">Wholesale inquiries</small></span>
-          </a>
-          <p class="wa-absent" hidden data-i18n="wa.absentNote"></p>
-
-          <div class="card reveal" style="margin-top:1.4rem">
-            <h2 style="font-size:1.15rem;margin-bottom:.8rem" data-i18n="contact.expectTitle">What to Include</h2>
-            <ol style="list-style:none;display:grid;gap:.65rem;color:var(--gray);font-size:.9rem">
-              <li style="display:flex;gap:.6rem;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:.15rem"><path d="M4 12.5 9.5 18 20 6"/></svg><span data-i18n="contact.expect1">The design code, if you have one</span></li>
-              <li style="display:flex;gap:.6rem;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:.15rem"><path d="M4 12.5 9.5 18 20 6"/></svg><span data-i18n="contact.expect2">The quantity you need</span></li>
-              <li style="display:flex;gap:.6rem;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:.15rem"><path d="M4 12.5 9.5 18 20 6"/></svg><span data-i18n="contact.expect3">Your city — and whether you are a trader or a shop owner</span></li>
-            </ol>
-          </div>
-
-        </div>
-
-        <form class="card reveal" data-wa-form novalidate>
-          <h2 style="font-size:1.2rem;margin-bottom:.3rem" data-i18n="contact.formTitle">Send an Inquiry</h2>
-          <p class="form-note" style="margin-top:.4rem" data-i18n="form.note">This form does not place an order and stores nothing. It opens WhatsApp with your message ready to send.</p>
-          <div class="form-row">
-            <div class="field">
-              <label for="ct-name" data-i18n="form.name">Your name</label>
-              <input id="ct-name" name="name" type="text" required data-i18n-placeholder="form.namePh" placeholder="Full name" autocomplete="name">
-            </div>
-            <div class="field">
-              <label for="ct-city" data-i18n="form.city">City</label>
-              <input id="ct-city" name="city" type="text" data-i18n-placeholder="form.cityPh" placeholder="e.g. Cairo" autocomplete="address-level2">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="field">
-              <label for="ct-business" data-i18n="form.business">Buyer type</label>
-              <select id="ct-business" name="business">
-                <option value="wholesale" data-i18n="form.businessWholesale">Wholesale trader</option>
-                <option value="shop" data-i18n="form.businessShop">Shop owner</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="ct-code" data-i18n="form.designCode">Design code (optional)</label>
-              <input id="ct-code" name="designCode" type="text" data-i18n-placeholder="form.designCodePh" placeholder="e.g. code of the design you like" autocomplete="off">
-            </div>
-          </div>
-          <div class="field">
-            <label for="ct-message" data-i18n="form.message">Your inquiry</label>
-            <textarea id="ct-message" name="message" data-i18n-placeholder="form.messagePh" placeholder="Which designs, which quantities, any questions…"></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
-            {{WA_ICON:15}}
-            <span data-i18n="form.submit">Send via WhatsApp</span>
-          </button>
-        </form>
-
+  <section class="section-v2" style="padding-top:0">
+    <div class="container contact-v2">
+      <div>
+        <a data-wa-hide class="contact-card" href="https://wa.me/201012452636" target="_blank" rel="noopener">
+          <span class="contact-icon" aria-hidden="true">{{WA_ICON:20}}</span>
+          <span><strong dir="ltr">+20 101 245 2636</strong><small data-i18n="contact.whatsapp">WhatsApp / Phone</small><small data-i18n="contact.whatsappSub">Wholesale inquiries</small></span>
+        </a>
+        <p class="wa-absent" hidden data-i18n="wa.absentNote"></p>
+        <p class="inq-calm" data-i18n-html="contact.several">Asking about several designs and colours? <a href="{{ROOT}}wholesale.html">Use the guided wholesale inquiry</a>.</p>
       </div>
+
+      <form class="contact-form" data-wa-form novalidate>
+        <h2 class="t-h3" data-i18n="contact.formTitle">Send an Inquiry</h2>
+        <p class="inq-hint" data-i18n="form.note">This form does not place an order and stores nothing. It opens WhatsApp with your message ready to send.</p>
+        <div class="inq-row">
+          <div class="field-v2">
+            <label for="ct-name" data-i18n="form.name">Your name</label>
+            <input id="ct-name" name="name" type="text" required maxlength="80" autocomplete="name" aria-describedby="ct-name-err" data-i18n-placeholder="form.namePh" placeholder="Full name">
+            <p class="field-err" id="ct-name-err" hidden data-i18n="inq.nameRequired">Please write your name so we know who is asking.</p>
+          </div>
+          <div class="field-v2">
+            <label for="ct-city" data-i18n="form.city">City</label>
+            <input id="ct-city" name="city" type="text" maxlength="60" autocomplete="address-level2" data-i18n-placeholder="form.cityPh" placeholder="e.g. Cairo">
+          </div>
+        </div>
+        <div class="inq-row">
+          <div class="field-v2">
+            <label for="ct-business" data-i18n="form.business">Buyer type</label>
+            <select id="ct-business" name="business">
+              <option value="wholesale" data-i18n="form.businessWholesale">Wholesale trader</option>
+              <option value="shop" data-i18n="form.businessShop">Shop owner</option>
+            </select>
+          </div>
+          <div class="field-v2">
+            <label for="ct-code" data-i18n="form.designCode">Design code (optional)</label>
+            <input id="ct-code" name="designCode" type="text" maxlength="40" autocomplete="off" data-i18n-placeholder="form.designCodePh" placeholder="e.g. code of the design you like">
+          </div>
+        </div>
+        <div class="field-v2">
+          <label for="ct-message" data-i18n="form.message">Your inquiry</label>
+          <textarea id="ct-message" name="message" rows="3" maxlength="400" data-i18n-placeholder="form.messagePh" placeholder="Which designs, which quantities, any questions…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary inq-send">{{WA_ICON:15}}<span data-i18n="form.submit">Send via WhatsApp</span></button>
+      </form>
     </div>
   </section>
 

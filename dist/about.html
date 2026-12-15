@@ -36,7 +36,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
-<link rel="stylesheet" href="assets/css/style.css?v=d7e853d927">
+<link rel="stylesheet" href="assets/css/style.css?v=b27b525b04">
 <body class="page-about">
 <header class="site-header" id="top">
   <div class="skip-links"><a class="skip-link" href="#main" data-i18n="a11y.skip">انتقل إلى المحتوى</a></div>
@@ -72,48 +72,45 @@
 </header>
 <main id="main">
 
-  <section class="page-hero">
-    <div class="page-hero-media" aria-hidden="true"><img src="assets/img/arches.jpg" alt="" loading="lazy"></div>
+  <section class="page-head-v2">
     <div class="container">
-      <span class="eyebrow" data-i18n="about.kicker">من نحن</span>
-      <h1 data-i18n="about.title">LINDA FASHION</h1>
-      <p data-i18n="about.lead">مصنع مصري متخصص في العبايات الخليجية المحتشمة.</p>
+      <span class="kicker" data-i18n="about.kicker">من نحن</span>
+      <h1 class="t-h1">LINDA FASHION <span class="about-sub">— GULF ABAYAS</span></h1>
+      <p class="t-body" data-i18n="about.lead">مصنع مصري متخصص في العبايات الخليجية المحتشمة.</p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container about-grid">
-      <div class="reveal">
-        <span class="eyebrow" data-i18n="about.kicker">من نحن</span>
-        <h2 style="font-size:clamp(1.6rem,3.4vw,2.4rem);margin:.7rem 0 1rem">LINDA FASHION <span style="color:var(--gold-deep)">— GULF ABAYAS</span></h2>
-        <p style="margin-bottom:1rem" data-i18n="about.story1">LINDA FASHION — GULF ABAYAS مصنع مصري متخصص في العبايات الخليجية المحتشمة. يعمل البيت مع تجار الجملة وأصحاب المحلات.</p>
-        <p style="color:var(--gray)" data-i18n="about.story2">يُعرض كل تصميم بكل ألوانه وبصور واضحة، لتختار قبل أن تسأل. والأسعار كما يحددها المصنع.</p>
-        <p class="info-collection" style="margin-top:1.4rem;font-size:.72rem;letter-spacing:.06em" data-i18n="about.categoryLine">الفئة: عبايات خليجية محتشمة · الجمهور: تجار الجملة · اللغات: العربية والإنجليزية · العملة: جنيه مصري</p>
+  <section class="section-v2" style="padding-top:0" aria-labelledby="about-house-title">
+    <div class="container about-v2">
+      <div class="about-story reveal">
+        <h2 class="t-h2" id="about-house-title" data-i18n="house.kicker">عن الدار</h2>
+        <p data-i18n="about.story1">LINDA FASHION — GULF ABAYAS مصنع مصري متخصص في العبايات الخليجية المحتشمة. يعمل البيت مع تجار الجملة وأصحاب المحلات.</p>
       </div>
-      <figure class="reveal" style="border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-md);border:1px solid var(--line-gold)">
-        <img src="assets/img/arches.jpg" alt="Warm Gulf-inspired stone arcade in ivory tones — brand atmosphere imagery." style="width:100%;height:100%;object-fit:cover;min-height:320px" loading="lazy">
-      </figure>
+      <dl class="about-facts reveal">
+        <div><dt data-i18n="about.factCategory">الفئة</dt><dd data-i18n="about.factCategoryV">عبايات خليجية محتشمة</dd></div>
+        <div><dt data-i18n="about.factAudience">لمن نبيع</dt><dd data-i18n="about.factAudienceV">تجار الجملة وأصحاب المحلات — جملة فقط</dd></div>
+        <div><dt data-i18n="about.factPrices">الأسعار</dt><dd data-i18n="about.factPricesV">بالجنيه المصري، للقطعة ولعرض الجملة</dd></div>
+        <div><dt data-i18n="about.factLangs">اللغات</dt><dd data-i18n="about.factLangsV">العربية والإنجليزية</dd></div>
+      </dl>
     </div>
   </section>
 
-  <!-- Values -->
-  <section class="section" style="background:var(--ivory-2);padding-top:3rem">
+  <section class="section-v2" style="background:var(--ivory-2)" aria-labelledby="about-work-title">
     <div class="container">
-      <div class="section-head reveal" style="margin-bottom:2rem">
-        <h2 style="font-size:clamp(1.6rem,3.4vw,2.4rem)" data-i18n="about.valuesTitle">قيم البيت</h2>
-        <div class="gold-divider" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg></div>
+      <div class="section-header reveal">
+        <span class="kicker" data-i18n="cta.bandKicker">الجملة</span>
+        <h2 class="t-h2" id="about-work-title" data-i18n="about.workTitle">كيف نعمل مع التجار</h2>
       </div>
-      <div class="info-grid" style="grid-template-columns:repeat(4,1fr)" id="values-grid">
-        <article class="card info-card reveal"><span class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2l2.5 7.1L22 12l-7.5 2.9L12 22l-2.5-7.1L2 12l7.5-2.9L12 2z"/></svg></span><h3 data-i18n="about.value1">أناقة خالدة</h3><p data-i18n="about.value1Sub">يتم تأكيد القماش والقص والتشطيب لكل تصميم قبل نشره.</p></article>
-        <article class="card info-card reveal"><span class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a2 2 0 0 1 2 2c0 .7-.35 1.2-.9 1.55M12 3a2 2 0 0 0-2 2c0 .7.35 1.2.9 1.55M10.5 6.6 7 8.2C5.4 9 4.6 10.9 5 12.6l.4 1.7c.25 1 .9 1.7 1.9 1.7h9.4c1 0 1.65-.7 1.9-1.7l.4-1.7c.4-1.7-.4-3.6-2-4.4l-3.5-1.6"/><path d="M12 16v2.5M8 22h8M12 18.5c-2 0-3.5.7-3.5 2M12 18.5c2 0 3.5.7 3.5 2"/></svg></span><h3 data-i18n="about.value2">تصاميم عصرية</h3><p data-i18n="about.value2Sub">قصات خليجية معاصرة بروح خالدة.</p></article>
-        <article class="card info-card reveal"><span class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 5 5h14l2 4.5"/><path d="M4 9.5v9A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-9"/><path d="M9 20v-5h6v5"/></svg></span><h3 data-i18n="about.value3">جملة فقط</h3><p data-i18n="about.value3Sub">بيت واحد يخدم تجار الجملة.</p></article>
-        <article class="card info-card reveal"><span class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.6 13.6 0 0 1 0 18M12 3a13.6 13.6 0 0 0 0 18"/></svg></span><h3 data-i18n="about.value4">العربية والإنجليزية</h3><p data-i18n="about.value4Sub">التجربة الكاملة باللغتين.</p></article>
-      </div>
+      <ol class="steps" style="list-style:none">
+        <li class="step reveal"><h3 data-i18n="step1">تصفح التصاميم</h3><p data-i18n="step1Sub">استكشف المعرض وسجّل كود التصميم الذي أعجبك.</p></li>
+        <li class="step reveal"><h3 data-i18n="step2">أرسل استفسارك</h3><p data-i18n="step2Sub">اضغط زر واتساب — تفتح رسالتك جاهزة وبها كود التصميم إن وُجد.</p></li>
+        <li class="step reveal"><h3 data-i18n="step3">نتفق معًا</h3><p data-i18n="step3Sub">نؤكد التوفر والحد الأدنى والشروط معًا عبر واتساب. لا يتم طلب أو دفع أي شيء عبر الموقع.</p></li>
+      </ol>
+      <p style="margin-top:1.75rem"><a class="btn btn-primary" href="wholesale.html"><span data-i18n="cta.bandBtn">ابدأ استفسار جملة</span></a></p>
     </div>
   </section>
 
 </main>
-
 <footer class="site-footer">
   <div class="footer-ornament" aria-hidden="true">
     <span></span><svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg><span></span>
@@ -164,10 +161,10 @@
   <svg class="wa-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
 </a>
 
-<script src="assets/js/i18n.js?v=cd45491b4f"></script>
-<script src="assets/js/catalog.js?v=89a976fb5e"></script>
+<script src="assets/js/i18n.js?v=a7d1922d30"></script>
+<script src="assets/js/catalog.js?v=678bd27dfc"></script>
 <script src="assets/js/supabase-client.js?v=98c3611143"></script>
 <script src="assets/js/catalog-store.js?v=4bd80f4a32"></script>
-<script src="assets/js/main.js?v=fd11f28a4b"></script>
+<script src="assets/js/main.js?v=bd89c4136f"></script>
 </body>
 </html>

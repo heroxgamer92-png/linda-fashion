@@ -1480,3 +1480,20 @@ html:not([data-catalog]) .chapter-skel { display: none; }
 .inq-calm { color: var(--gray); font-size: var(--fs-small); margin: 1rem 0; }
 .inq-audience { border-top: 1px solid var(--line); padding-top: 1rem; }
 .inq-audience p { font-size: var(--fs-small); color: var(--lf-ink); margin: .5rem 0 0; }
+
+/* ==========================================================================
+   PHASE 3 — ABOUT + CONTACT (facts only)
+   ========================================================================== */
+.about-sub { color: var(--gold-ink); font-size: .55em; white-space: nowrap; }
+.about-v2 { display: grid; gap: clamp(1.5rem, 4vw, 3rem); }
+@media (min-width: 900px) { .about-v2 { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } }
+.about-story p { font-size: clamp(1.02rem, 2vw, 1.2rem); line-height: 1.85; color: var(--plum); margin-top: .75rem; max-width: 40rem; }
+.about-facts { margin: 0; background: var(--cream); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.25rem 1.5rem; display: grid; gap: .9rem; }
+.about-facts dt { font-size: var(--fs-micro); font-weight: 700; color: var(--gold-ink); letter-spacing: .08em; text-transform: uppercase; }
+html[lang="ar"] .about-facts dt { text-transform: none; font-size: var(--fs-small); }
+.about-facts dd { margin: .15rem 0 0; color: var(--lf-ink); }
+.contact-v2 { display: grid; gap: clamp(1.5rem, 4vw, 3rem); }
+@media (min-width: 900px) { .contact-v2 { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; } }
+.contact-form { background: var(--cream); border: 1px solid var(--line); border-radius: var(--r-md); padding: clamp(1rem, 3vw, 1.75rem); }
+.contact-form h2 { color: var(--plum); margin: 0 0 .3rem; }
+.inq-calm a { color: var(--plum); font-weight: 600; }
