@@ -146,6 +146,7 @@ def bake_arabic(html: str, ar: dict) -> str:
         return fix
     html = re.sub(r'<\w+\b[^>]*\sdata-i18n-placeholder="[^"]+"[^>]*>', tag_attr("placeholder", "data-i18n-placeholder"), html)
     html = re.sub(r'<\w+\b[^>]*\sdata-i18n-aria="[^"]+"[^>]*>', tag_attr("aria-label", "data-i18n-aria"), html)
+    html = re.sub(r'<\w+\b[^>]*\sdata-i18n-alt="[^"]+"[^>]*>', tag_attr("alt", "data-i18n-alt"), html)
     return html
 
 def main() -> int:
@@ -256,7 +257,9 @@ def main() -> int:
                 + footer.replace("{{ROOT}}", root_prefix)
                 + script_block(out_rel, root_prefix, js_v)
                   + '</body>\n</html>\n')
-        no_float = is_admin or out_rel == "update-password.html"
+        # wholesale.html and contact.html are themselves the WhatsApp inquiry (own send button + number):
+        # a float there only covers the form
+        no_float = is_admin or out_rel in ("update-password.html", "wholesale.html", "contact.html")
         body = body.replace('{{WA_FLOAT}}', '' if no_float else WA_FLOAT.format(wa_link=WA_LINK))
         # Single-source the WhatsApp destination everywhere it appears verbatim
         body = body.replace('201012452636', WHATSAPP_NUMBER)

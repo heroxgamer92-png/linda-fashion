@@ -24,10 +24,11 @@ for (const [lang, db] of [['en', 'abort'], ['ar', 'abort'], ['en', 'healthy']]) 
   });
 }
 
-test('floating button and contact form use the number when the database is down', { timeout: 60000 }, async () => {
+test('contact card and contact form use the number when the database is down', { timeout: 60000 }, async () => {
   const p = await openPage('contact.html', { db: 'abort', stubWindowOpen: true });
   await p.page.waitForTimeout(1500);
-  const float = await p.page.getAttribute('.wa-float', 'href');
+  // contact.html has no float (it is itself the WhatsApp page): check its contact card
+  const float = await p.page.getAttribute('a.contact-card', 'href');
   await p.page.fill('form[data-wa-form] [name="name"]', 'Test Trader');
   await p.page.click('form[data-wa-form] [type="submit"]');
   const opened = await p.page.evaluate(() => window.__opened);

@@ -43,6 +43,31 @@
     $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { setNav(false); }); });
   }
 
+  /* ---------- Header condenses after 80 px; WhatsApp float steps aside over the footer ---------- */
+  var header = $('.site-header');
+  if (header) {
+    var condensed = false, ticking = false;
+    var onScroll = function () {
+      ticking = false;
+      var y = window.scrollY || window.pageYOffset || 0;
+      /* hysteresis: condense past 80 px, expand again above 40 px — no flicker at the edge */
+      var next = condensed ? y > 40 : y > 80;
+      if (next !== condensed) { condensed = next; header.classList.toggle('is-condensed', condensed); }
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+    }, { passive: true });
+    onScroll();
+  }
+  var waFloat = $('.wa-float');
+  var footerEl = $('.site-footer');
+  if (waFloat && footerEl && 'IntersectionObserver' in window) {
+    /* the footer carries the WhatsApp number itself, so the float would only cover its links */
+    new IntersectionObserver(function (entries) {
+      waFloat.classList.toggle('is-tucked', entries[0].isIntersecting);
+    }).observe(footerEl);
+  }
+
   /* ---------- Reveal on scroll ---------- */
   var revealEls = $$('.reveal');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -534,7 +559,7 @@
       try {
       if (!window.LF || !Array.isArray(window.LINDA_CATALOG) || window.LINDA_CATALOG_OK !== true) throw new Error('catalog data failed to load');
       var items = window.LF.published();
-      if (config.featuredOnly) items = items.filter(function (p) { return p.featured; }).slice(0, 4);
+      if (config.featuredOnly) items = items.filter(function (p) { return p.featured; }).slice(0, config.limit || 4);
       /* a season with no published designs gets no filter button (unless a link asked for it) */
       seasonButtons.forEach(function (btn) {
         var s = btn.getAttribute('data-season');
@@ -633,54 +658,258 @@
   }
 
   /* ==========================================================================
-     COLLECTIONS PAGE — groups the published catalog by collection.
-     With an empty catalog it renders the honest empty state.
+     COLLECTIONS PAGE — one chapter per season that has published designs (CS-10).
+     Campaign photo and line come from site settings when the owner sets them
+     (season.<s>.image / season.<s>.line_en / line_ar); otherwise the first design's
+     own photo and the season's default line. An empty season is never rendered.
      ========================================================================== */
+  var SEASONS = ['winter', 'summer'];
+  /* only the site's own images or this project's public bucket — never an arbitrary URL */
+  function safeCampaignImage(v) {
+    v = String(v || '').trim();
+    if (/^assets\/img\/[\w\-\/]+\.(jpe?g|png|webp)$/i.test(v) && v.indexOf('..') === -1) return v;
+    if (/^https:\/\/kwadbcyzpcmpkisophkg\.supabase\.co\/storage\/v1\/object\/public\/catalog-public\/[\w\-\/.]+\.(jpe?g|png|webp)$/i.test(v) && v.indexOf('..') === -1) return v;
+    return '';
+  }
+  function seasonSetting(season, field) {
+    var kv = window.LF_SETTINGS || {};
+    var v = kv['season.' + season + '.' + field];
+    return typeof v === 'string' ? v.trim() : '';
+  }
+
+  /* Until the owner sets a chapter photo: a colour the cards do not open on (cards show the first colour) */
+  function chapterFallbackImage(list) {
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i], colors = p.colors || [];
+      for (var k = 1; k < colors.length; k++) {
+        var imgs = (p.imagesByColor || {})[colors[k].id] || {};
+        if (typeof imgs.modelFront === 'string' && imgs.modelFront) return imgs.modelFront;
+      }
+    }
+    return window.LF.coverImages(list, 1)[0] || '';
+  }
+
   function initCollectionsPage() {
-    var grid = $('#collections-grid');
-    if (!grid) return;
+    var host = $('#chapters');
+    if (!host) return;
+    var loadingEl = $('#chapters-loading');
     var emptyEl = $('#collections-empty');
+    var errorEl = $('#collections-error');
+    var retry = $('#collections-retry');
+    if (retry) retry.addEventListener('click', function () { window.location.reload(); });
+    var scrolledToHash = false;
 
     function render() {
+      if (loadingEl) loadingEl.hidden = true;
+      var ok = window.LINDA_CATALOG_OK === true && Array.isArray(window.LINDA_CATALOG);
+      if (errorEl) errorEl.hidden = ok;
+      if (!ok) { host.hidden = true; if (emptyEl) emptyEl.hidden = true; return; }
       var items = window.LF.published();
-      /* Until the factory names collections, a design's season is its collection
-         (never a "—" card). Named collections, when they exist, come first. */
-      var named = items.some(function (p) { return window.LF.collectionName(p); });
-      var groups = {}, order = [];
-      items.forEach(function (p) {
-        var name = window.LF.collectionName(p);
-        var season = window.LF.seasonOf(p);
-        var key = name ? 'c:' + name : 's:' + (season || 'other');
-        if (!groups[key]) {
-          groups[key] = { name: name || window.LF.seasonName(p) || window.lfT('catalog.all'),
-            href: name ? 'designs.html' : 'designs.html' + (season ? '?season=' + season : ''), list: [] };
-          order.push(key);
-        }
-        groups[key].list.push(p);
-      });
-      order.sort(function (a, b) { return a.charAt(0) === b.charAt(0) ? (a < b ? -1 : 1) : (a.charAt(0) === 'c' ? -1 : 1); });
-      grid.innerHTML = order.map(function (key) {
-        var g = groups[key];
-        var cover = window.LF.coverImages(g.list, 1)[0];
-        var visual = cover
-          ? '<img src="' + escapeAttr(cover) + '" alt="" loading="lazy" decoding="async">'
-          : slotHTML('view.isolated', null, null);
-        return '<a class="collection-card reveal in" href="' + escapeAttr(g.href) + '">' +
-          '<figure class="collection-visual">' + visual + '</figure>' +
-          '<span class="collection-body"><h3>' + escapeAttr(g.name) + '</h3>' +
-          '<span class="collection-count">' + escapeAttr(window.LF.designCount(g.list.length)) + '</span></span></a>';
+      var lang = window.LF_I18N ? window.LF_I18N.getLang() : 'en';
+      var html = SEASONS.map(function (season) {
+        var list = items.filter(function (p) { return window.LF.seasonOf(p) === season; });
+        if (!list.length) return '';
+        var img = safeCampaignImage(seasonSetting(season, 'image')) || chapterFallbackImage(list);
+        var line = seasonSetting(season, lang === 'ar' ? 'line_ar' : 'line_en') || window.lfT('season.' + season + 'Text');
+        var name = window.lfT('season.' + season);
+        return '<section class="chapter" id="' + season + '" aria-labelledby="chapter-' + season + '-title">' +
+          '<div class="chapter-head">' +
+            '<figure class="chapter-media">' + (img ? '<img src="' + escapeAttr(img) + '" alt="" loading="lazy" decoding="async">' : '') + '</figure>' +
+            '<div class="chapter-copy">' +
+              '<span class="kicker">' + escapeAttr(window.LF.designCount(list.length)) + '</span>' +
+              '<h2 class="t-h1" id="chapter-' + season + '-title">' + escapeAttr(name) + '</h2>' +
+              '<p class="chapter-line">' + escapeAttr(line) + '</p>' +
+              '<a class="btn btn-secondary" href="designs.html?season=' + season + '">' +
+                escapeAttr(window.lfT(season === 'winter' ? 'chapter.allWinter' : 'chapter.allSummer')) + '</a>' +
+            '</div>' +
+          '</div>' +
+          '<div class="product-grid chapter-grid">' + list.map(productCardHTML).join('') + '</div>' +
+        '</section>';
       }).join('');
-      var hasAny = items.length > 0;
-      /* "No collections" only when the catalogue really loaded and is empty — never when it failed */
-      if (emptyEl) emptyEl.hidden = hasAny || window.LINDA_CATALOG_OK !== true;
-      grid.hidden = !hasAny;
-      /* On Home the season cards already show the seasons: keep this teaser for named collections only */
-      var teaser = grid.closest('[data-home-collections]');
-      if (teaser) teaser.hidden = hasAny && !named;
+      host.innerHTML = html;
+      host.hidden = !html;
+      if (emptyEl) emptyEl.hidden = !!html;
+      initCardGalleries(host);
+      /* arriving from Home with #winter / #summer: the chapter exists only now */
+      if (!scrolledToHash && html && /^#(winter|summer)$/.test(window.location.hash)) {
+        scrolledToHash = true;
+        var target = document.getElementById(window.location.hash.slice(1));
+        if (target) target.scrollIntoView({ block: 'start' });
+      }
     }
     document.addEventListener('lf:langchange', render);
     onRefresh(function (changed) { if (changed) render(); });
     render();
+  }
+
+  /* ==========================================================================
+     WHOLESALE — guided inquiry (CS-11). Pick designs and colours from photos,
+     optional quantities, buyer details, review, open WhatsApp. The selection
+     lives in the page and in the URL (?sel=model-2002:navy+black,model-2001),
+     never anywhere else.
+     ========================================================================== */
+  function initInquiry() {
+    var form = $('#inq');
+    if (!form) return;
+    var host = $('#inq-designs');
+    var fallback = $('#inq-code-fallback');
+    var preview = $('#inq-preview');
+    var send = $('#inq-send');
+    var nameInput = $('#inq-name');
+    var nameErr = $('#inq-name-err');
+    var order = [], sel = {};           /* slug order, slug -> [colour ids] */
+    var catalogueOk = false;
+
+    function readUrl() {
+      var q = new URLSearchParams(window.location.search);
+      var raw = q.get('sel');
+      if (raw) {
+        raw.split(',').forEach(function (part) {
+          var bits = part.split(':'), slug = bits[0];
+          if (!slug || sel[slug]) return;
+          order.push(slug); sel[slug] = bits[1] ? bits[1].split(/[+ ]/).filter(Boolean) : [];
+        });
+      } else if (q.get('design')) {     /* link from a design page: ?design=2002&colour=navy */
+        var d = q.get('design');
+        order.push(d); sel[d] = q.get('colour') ? [q.get('colour')] : [];
+      }
+    }
+    function writeUrl() {
+      var q = new URLSearchParams(window.location.search);
+      q.delete('design'); q.delete('colour'); q.delete('sel');
+      var v = order.map(function (slug) { return slug + (sel[slug].length ? ':' + sel[slug].join('+') : ''); }).join(',');
+      var qs = q.toString();
+      if (v) qs = (qs ? qs + '&' : '') + 'sel=' + encodeURIComponent(v).replace(/%3A/gi, ':').replace(/%2C/gi, ',').replace(/%2B/gi, '+');
+      try { history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash); } catch (e) { /* file:// */ }
+    }
+    function findProduct(key) {
+      return window.LF.published().filter(function (p) { return p.id === key || p.designCode === key; })[0] || null;
+    }
+    /* a design code from the URL (?design=2002) becomes the design's slug once the catalogue is known */
+    function normalise() {
+      var next = [], nextSel = {};
+      order.forEach(function (key) {
+        var p = findProduct(key);
+        if (!p || nextSel[p.id]) return;
+        var ids = (p.colors || []).map(function (c) { return c.id; });
+        next.push(p.id);
+        nextSel[p.id] = sel[key].filter(function (c) { return ids.indexOf(c) !== -1; });
+      });
+      order = next; sel = nextSel;
+    }
+    function thumbFor(p) {
+      var picked = sel[p.id] && sel[p.id][0];
+      var imgs = (p.imagesByColor || {})[picked] || {};
+      return imgs.modelFront || imgs.mannequinFront || imgs.isolated || window.LF.coverImages([p], 1)[0] || '';
+    }
+
+    function renderDesigns() {
+      host.removeAttribute('aria-busy');
+      catalogueOk = window.LINDA_CATALOG_OK === true;
+      var items = catalogueOk ? window.LF.published() : [];
+      fallback.hidden = items.length > 0;
+      if (!items.length) { host.hidden = true; update(); return; }
+      host.hidden = false;
+      normalise();
+      host.innerHTML = items.map(function (p) {
+        var on = !!sel[p.id];
+        var name = window.LF.name(p);
+        var img = thumbFor(p);
+        var sw = (p.colors || []).map(function (c) {
+          var picked = on && sel[p.id].indexOf(c.id) !== -1;
+          return '<button type="button" class="swatch' + (picked ? ' is-selected' : '') + '" aria-pressed="' + picked + '" data-colour="' + escapeAttr(c.id) + '">' +
+            '<span class="swatch-dot" style="background:' + escapeAttr(swatchCss(c)) + '"></span>' + escapeAttr(colorName(c)) + '</button>';
+        }).join('');
+        return '<fieldset class="inq-design' + (on ? ' is-on' : '') + '" data-slug="' + escapeAttr(p.id) + '">' +
+          '<legend class="sr-only">' + escapeAttr(name) + '</legend>' +
+          '<label class="inq-pick">' +
+            '<input type="checkbox"' + (on ? ' checked' : '') + '>' +
+            (img ? '<img src="' + escapeAttr(img) + '" alt="" width="64" height="80" loading="lazy" decoding="async">' : '<span class="inq-noimg"></span>') +
+            '<span class="inq-pick-text"><strong>' + escapeAttr(name) + '</strong>' +
+              (p.designCode ? '<small>' + escapeAttr(window.lfT('product.code')) + ' ' + escapeAttr(p.designCode) + '</small>' : '') + '</span>' +
+          '</label>' +
+          (sw ? '<div class="swatch-row" role="group" aria-label="' + escapeAttr(window.lfT('inq.coloursOf') + ' ' + name) + '">' + sw + '</div>' : '') +
+        '</fieldset>';
+      }).join('');
+      writeUrl();
+      update();
+    }
+
+    function setDesign(slug, on) {
+      if (on && !sel[slug]) { order.push(slug); sel[slug] = []; }
+      if (!on && sel[slug]) { order = order.filter(function (s) { return s !== slug; }); sel[slug] = undefined; }
+    }
+    host.addEventListener('change', function (e) {
+      var box = e.target.closest('input[type="checkbox"]');
+      if (!box) return;
+      var fs = box.closest('.inq-design');
+      setDesign(fs.getAttribute('data-slug'), box.checked);
+      fs.classList.toggle('is-on', box.checked);
+      if (!box.checked) $$('.swatch', fs).forEach(function (b) { b.classList.remove('is-selected'); b.setAttribute('aria-pressed', 'false'); });
+      writeUrl(); update();
+    });
+    host.addEventListener('click', function (e) {
+      var b = e.target.closest('.swatch');
+      if (!b) return;
+      var fs = b.closest('.inq-design'), slug = fs.getAttribute('data-slug'), c = b.getAttribute('data-colour');
+      setDesign(slug, true);                     /* picking a colour picks the design */
+      var list = sel[slug], at = list.indexOf(c);
+      if (at === -1) list.push(c); else list.splice(at, 1);
+      b.classList.toggle('is-selected', at === -1);
+      b.setAttribute('aria-pressed', String(at === -1));
+      fs.classList.add('is-on');
+      fs.querySelector('input[type="checkbox"]').checked = true;
+      var p = findProduct(slug), img = fs.querySelector('.inq-pick img');
+      if (p && img) { var src = thumbFor(p); if (src && img.getAttribute('src') !== src) img.setAttribute('src', src); }
+      writeUrl(); update();
+    });
+
+    function message() {
+      var lang = (window.LF_I18N && window.LF_I18N.getLang()) || 'en';
+      var get = function (n) { var f = form.elements[n]; return f ? String(f.value || '') : ''; };
+      var items = [];
+      if (catalogueOk && window.LF.published().length) {
+        items = order.map(function (slug) {
+          var p = findProduct(slug);
+          if (!p) return null;
+          return { name: window.LF.name(p), code: p.designCode || '',
+            colours: sel[slug].map(function (id) { var c = (p.colors || []).filter(function (cc) { return cc.id === id; })[0]; return c ? colorName(c) : ''; }) };
+        }).filter(Boolean);
+      } else if (get('designCode').trim()) {
+        items = [{ name: '', code: get('designCode'), colours: [] }];
+      }
+      var buyerSel = form.elements.buyer;
+      var buyer = buyerSel && buyerSel.selectedIndex >= 0 ? buyerSel.options[buyerSel.selectedIndex].textContent : '';
+      return window.LF.buildInquiry({ lang: lang, items: items, quantities: get('quantities'), name: get('name'), city: get('city'), buyer: buyer });
+    }
+    function update() {
+      var text = message();
+      preview.textContent = text;
+      var href = window.LF.waLink ? window.LF.waLink(text) : null;
+      if (href) send.setAttribute('href', href);
+    }
+    form.addEventListener('input', function (e) {
+      if (e.target === nameInput && nameInput.value.trim()) { nameErr.hidden = true; nameInput.closest('.field-v2').classList.remove('is-invalid'); nameInput.removeAttribute('aria-invalid'); }
+      update();
+    });
+    form.addEventListener('change', update);
+    form.addEventListener('submit', function (e) { e.preventDefault(); send.click(); });
+    send.addEventListener('click', function (e) {
+      if (!nameInput.value.trim()) {
+        e.preventDefault();
+        nameErr.hidden = false;
+        nameInput.closest('.field-v2').classList.add('is-invalid');
+        nameInput.setAttribute('aria-invalid', 'true');
+        nameInput.focus();
+        return;
+      }
+      update();
+    });
+
+    readUrl();
+    document.addEventListener('lf:langchange', renderDesigns);
+    onRefresh(function () { renderDesigns(); });
+    renderDesigns();
   }
 
   /* ---------- Home: season cards (photos + count; a season with no designs is hidden) ---------- */
@@ -710,6 +939,15 @@
         card.classList.toggle('has-media', srcs.length > 0);
       });
       grid.classList.toggle('is-single', shown === 1);
+      /* the hero's main action opens a season that has designs (Winter today; Summer if only Summer has any) */
+      var heroCta = $('#hero-cta');
+      if (heroCta && items.length) {
+        var hasWinter = items.some(function (p) { return window.LF.seasonOf(p) === 'winter'; });
+        var season = hasWinter ? 'winter' : 'summer';
+        heroCta.setAttribute('href', heroCta.getAttribute('href').replace(/#\w+$/, '#' + season));
+        var label = heroCta.querySelector('[data-i18n]');
+        if (label) { label.setAttribute('data-i18n', season === 'winter' ? 'hero.ctaWinter' : 'hero.ctaSummer'); label.textContent = window.lfT(label.getAttribute('data-i18n')); }
+      }
     }
     document.addEventListener('lf:langchange', render);
     onRefresh(function (changed) { if (changed) render(); });
@@ -827,6 +1065,9 @@
       return m2;
     }
     function refreshInquiry() {
+      /* the guided wholesale inquiry opens with this design and colour already chosen */
+      var multi = $('#pd-multi');
+      if (multi && product) multi.setAttribute('href', 'wholesale.html?design=' + encodeURIComponent(product.id) + (state.color ? '&colour=' + encodeURIComponent(state.color) : ''));
       var btn = $('#pd-inquiry');
       if (!btn) return;
       var sticky = $('#pd-sticky');
@@ -1055,23 +1296,34 @@
      WHATSAPP INQUIRY FORMS (open wa.me with composed message; store nothing)
      ========================================================================== */
   $$('[data-wa-form]').forEach(function (form) {
+    var nameInput = form.elements.name;
+    var nameErr = nameInput ? document.getElementById(nameInput.getAttribute('aria-describedby') || '') : null;
+    var clearErr = function () {
+      if (!nameInput || !nameInput.value.trim()) return;
+      if (nameErr) nameErr.hidden = true;
+      var f = nameInput.closest('.field-v2'); if (f) f.classList.remove('is-invalid');
+      nameInput.removeAttribute('aria-invalid');
+    };
+    if (nameInput) nameInput.addEventListener('input', clearErr);
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       if (window.LF_WA_ENABLED === false) { window.lfToast(window.lfT('wa.absentNote')); return; }
-      var lang = (window.LF_I18N && window.LF_I18N.getLang()) || 'en';
       var get = function (name) { var f = form.elements[name]; return f ? String(f.value || '').trim() : ''; };
-      var name = get('name'), business = get('business'), city = get('city'), code = get('designCode'), message = get('message');
-      var businessLabel = {
-        wholesale: window.lfT('form.businessWholesale'),
-        shop: window.lfT('form.businessShop')
-      }[business] || business;
-      var lines = lang === 'ar'
-        ? ['مرحبًا LINDA FASHION،', 'الاسم: ' + (name || '—'), 'نوع التعامل: ' + (businessLabel || '—'), 'المدينة: ' + (city || '—')]
-        : ['Hello LINDA FASHION,', 'Name: ' + (name || '—'), 'Buyer type: ' + (businessLabel || '—'), 'City: ' + (city || '—')];
-      if (code) lines.push((lang === 'ar' ? 'كود التصميم: ' : 'Design code: ') + code);
-      if (message) lines.push((lang === 'ar' ? 'الرسالة: ' : 'Message: ') + message);
-      window.open(window.LF.waLink(lines.join('\n')), '_blank', 'noopener');
-      window.lfToast(window.lfT('form.submit'));
+      if (nameInput && !get('name')) {
+        if (nameErr) nameErr.hidden = false;
+        var f = nameInput.closest('.field-v2'); if (f) f.classList.add('is-invalid');
+        nameInput.setAttribute('aria-invalid', 'true');
+        nameInput.focus();
+        return;
+      }
+      var lang = (window.LF_I18N && window.LF_I18N.getLang()) || 'en';
+      var sel = form.elements.business;
+      var buyer = sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].textContent : '';
+      var code = get('designCode');
+      var text = window.LF.buildInquiry({ lang: lang, items: code ? [{ name: '', code: code, colours: [] }] : [],
+        note: get('message'), name: get('name'), city: get('city'), buyer: buyer });
+      var href = window.LF.waLink(text);
+      if (href) window.open(href, '_blank', 'noopener');
     });
   });
 
@@ -1086,9 +1338,10 @@
     applyWaVisibility();
     initCollectionsPage();
     initSeasonCards();
-    initCatalogPage({ grid: '#featured-grid', empty: '#featured-empty', none: null, count: null, search: null, availability: null, collection: null, sort: null, featuredOnly: true });
+    initCatalogPage({ grid: '#featured-grid', empty: '#featured-empty', none: null, count: null, search: null, availability: null, collection: null, sort: null, featuredOnly: true, limit: 2 });
     initCatalogPage({ grid: '#designs-grid', empty: '#designs-empty', none: '#designs-none', count: '#designs-count', search: '#designs-search', availability: '#designs-availability', collection: '#designs-collection', sort: '#designs-sort', seasonBar: true });
     initProductPage();
+    initInquiry();
   }
   document.addEventListener('lf:catalog', bootDataPages);
   if (window.LF_CATALOG_READY) bootDataPages();

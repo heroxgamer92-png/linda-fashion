@@ -19,27 +19,25 @@
       'nav.contact': 'Contact',
 
       'hero.kicker': 'Gulf Abayas — Egypt',
-      'hero.imageNote': 'Brand imagery — not a photograph of a factory design.',
       'hero.title': 'Timeless Elegance',
-      'hero.sub': 'More than fashion, it’s a lifestyle. Modest Gulf-style abayas, manufactured in Egypt — wholesale only.',
-      'hero.cta': 'Explore Collection',
+      'hero.line': 'Modest Gulf-style abayas, manufactured in Egypt — wholesale only.',
+      'hero.ctaWinter': 'View the Winter edit',
+      'hero.ctaSummer': 'View the Summer edit',
+      'hero.caption': 'Model 2001',
+      'hero.photoAlt': 'Model 2001 — model front view',
+      'house.kicker': 'The House',
+      'house.text': 'LINDA FASHION is an Egyptian manufacturer of modest Gulf-style abayas, selling to wholesale traders and shop owners. Browse the designs here, then confirm quantities, availability and terms with us on WhatsApp.',
+      'house.link': 'About the house',
+      'why.title': 'Trading with LINDA FASHION',
+      'why.1': 'Egyptian manufacturer of modest Gulf-style abayas',
+      'why.2': 'Wholesale only — for traders and shop owners',
+      'why.3': 'Prices in EGP, per piece and per trade bundle',
+      'why.4': 'Inquiries and confirmation on WhatsApp — nothing is paid online',
       'hero.cta2': 'Wholesale Inquiry',
 
-      'features.quality': 'Made in Egypt',
-      'features.qualitySub': 'Egyptian manufacturer of Gulf abayas',
-      'features.designs': 'Modern Designs',
-      'features.designsSub': 'Contemporary Gulf styles',
-      'features.wholesale': 'Wholesale Only',
-      'features.wholesaleSub': 'For wholesale traders',
-      'features.langs': 'Arabic & English',
-      'features.langsSub': 'A fully bilingual experience',
 
-      'home.collectionsKicker': 'The House',
-      'home.collectionsTitle': 'Our Collections',
-      'home.collectionsText': 'The factory\'s designs, grouped by collection.',
       'home.featuredKicker': 'Curated Selection',
       'home.featuredTitle': 'Featured Designs',
-      'home.featuredText': 'A selection of the factory\'s published designs. Open a design to see every colour and view.',
       'home.viewAll': 'View All Designs',
 
       'empty.designsTitle': 'Designs Coming Soon',
@@ -53,9 +51,6 @@
       'cta.bandTitle': 'Direct from the <em>factory</em> to the trade',
       'cta.bandText': 'LINDA FASHION is an Egyptian manufacturer of modest Gulf-style abayas. Tell us what you need — we confirm quantities, availability and terms on WhatsApp.',
       'cta.bandBtn': 'Start a Wholesale Inquiry',
-      'cta.point1': 'Factory-direct',
-      'cta.point2': 'Wholesale only',
-      'cta.point3': 'Arabic & English',
 
       'catalog.searchLabel': 'Search designs',
       'catalog.searchPlaceholder': 'Search by design code or name…',
@@ -102,6 +97,8 @@
       'collections.title': 'The Collections',
       'collections.lead': 'Browse the factory\'s designs by season.',
       'collections.browse': 'Browse all designs',
+      'chapter.allWinter': 'Explore all Winter designs',
+      'chapter.allSummer': 'Explore all Summer designs',
 
       'designs.kicker': 'Gallery',
       'designs.title': 'All Designs',
@@ -133,7 +130,6 @@
       'product.prevView': 'Previous view',
       'product.nextView': 'Next view',
       'card.prevImage': 'Previous image',
-      'hero.scroll': 'Scroll',
       'product.askModel': 'Ask about this model',
       'card.pause': 'Pause slideshow',
       'card.play': 'Play slideshow',
@@ -156,8 +152,6 @@
       'wholesale.kicker': 'Wholesale',
       'wholesale.title': 'Made for the Trade',
       'wholesale.lead': 'LINDA FASHION is an Egyptian manufacturer specializing in modest Gulf-style abayas. We serve wholesale traders — every inquiry is handled personally on WhatsApp.',
-      'wholesale.moqTitle': 'Quantities & Terms',
-      'wholesale.moqText': 'Ask us about the design you want — we confirm quantity, availability and terms for that specific design on WhatsApp.',
       'wholesale.audienceTitle': 'Who We Serve',
       'audience.traders': 'Wholesale Traders',
       'audience.tradersSub': 'Bulk quantities for your business — ask about the current catalog.',
@@ -170,9 +164,20 @@
       'step2Sub': 'Tap the WhatsApp button — your message opens pre-filled with the design code when available.',
       'step3': 'Confirm together',
       'step3Sub': 'We confirm availability, minimum quantity and terms together on WhatsApp. Nothing is ordered or paid online.',
-      'wholesale.notTitle': 'What This Website Is Not',
-      'wholesale.notText': 'This is not an online store. There is no cart, no checkout and no online payment — every inquiry is handled personally on WhatsApp.',
       'wholesale.formTitle': 'Wholesale Inquiry',
+      'inq.step1': 'Choose designs and colours',
+      'inq.step1Hint': 'Tick the designs you want. Pick colours, or leave them all open.',
+      'inq.coloursOf': 'Colours of',
+      'inq.step2': 'Quantities (optional)',
+      'inq.step2Hint': 'Write what you have in mind — we confirm quantities with you on WhatsApp.',
+      'inq.qtyPh': 'e.g. 2002 navy — 20 pieces',
+      'inq.step3': 'Your details',
+      'inq.nameRequired': 'Please write your name so we know who is asking.',
+      'inq.step4': 'Review and open WhatsApp',
+      'inq.previewLabel': 'Message preview',
+      'inq.send': 'Open WhatsApp',
+      'inq.calm': 'No cart and no online payment: quantities, availability and terms are confirmed with you on WhatsApp.',
+      'product.multi': 'Ask about several designs',
 
       'form.name': 'Your name',
       'form.namePh': 'Full name',
@@ -189,30 +194,24 @@
       'form.note': 'This form does not place an order and stores nothing. It opens WhatsApp with your message ready to send.',
 
       'about.kicker': 'About Us',
-      'about.title': 'LINDA FASHION',
+      'about.factCategory': 'Category',
+      'about.factCategoryV': 'Modest Gulf-style abayas',
+      'about.factAudience': 'Who we sell to',
+      'about.factAudienceV': 'Wholesale traders and shop owners — wholesale only',
+      'about.factPrices': 'Prices',
+      'about.factPricesV': 'In Egyptian pounds, per piece and per trade bundle',
+      'about.factLangs': 'Languages',
+      'about.factLangsV': 'Arabic and English',
+      'about.workTitle': 'How we work with traders',
+      'contact.several': 'Asking about several designs and colours? <a href="wholesale.html">Use the guided wholesale inquiry</a>.',
       'about.lead': 'An Egyptian manufacturer specializing in modest Gulf-style abayas.',
       'about.story1': 'LINDA FASHION — GULF ABAYAS is an Egyptian manufacturer specializing in modest Gulf-style abayas. The house works with wholesale traders and shop owners.',
-      'about.story2': 'Every design is shown in each of its colours with clear photographs, so you can choose before you ask. Prices are listed as set by the factory.',
-      'about.valuesTitle': 'What the House Stands For',
-      'about.value1': 'Timeless Elegance',
-      'about.value1Sub': 'Fabric, cut and finish are confirmed for each design before publication.',
-      'about.value2': 'Modern Designs',
-      'about.value2Sub': 'Contemporary Gulf silhouettes with timeless character.',
-      'about.value3': 'Wholesale Only',
-      'about.value3Sub': 'One house serving wholesale traders.',
-      'about.value4': 'Arabic & English',
-      'about.value4Sub': 'The full experience in both languages.',
-      'about.categoryLine': 'Category: Modest Gulf abayas · Audience: Wholesale traders · Languages: Arabic & English · Currency: EGP',
 
       'contact.kicker': 'Contact Us',
       'contact.title': 'We Answer on WhatsApp',
       'contact.lead': 'The fastest way to reach the factory — for wholesale traders and shop owners.',
       'contact.whatsapp': 'WhatsApp / Phone',
       'contact.whatsappSub': 'Wholesale inquiries',
-      'contact.expectTitle': 'What to Include',
-      'contact.expect1': 'The design code, if you have one',
-      'contact.expect2': 'The quantity you need',
-      'contact.expect3': 'Your city — and whether you are a trader or a shop owner',
       'contact.formTitle': 'Send an Inquiry',
 
       'notfound.title': 'Page Not Found',
@@ -229,7 +228,6 @@
       'footer.rights': 'All rights reserved.',
       'footer.currency': 'Prices in EGP',
       'footer.langs': 'Arabic & English',
-      'footer.admin': 'Factory Admin',
 
       'common.chatWhatsApp': 'Chat on WhatsApp',
 
@@ -389,6 +387,15 @@
       'admin.langAr': 'العربية (Arabic)',
       'admin.domainField': 'Website domain (optional)',
       'admin.contactEmailField': 'Public contact email (optional)',
+      'admin.seasonsTitle': 'Season chapters (Collections page)',
+      'admin.seasonsHint': 'Optional. Leave a field empty to use the first design\'s photo and the standard line. A photo must be a path on this site (assets/img/…) or a photo from the public catalogue bucket.',
+      'admin.seasonWinterImage': 'Winter chapter photo (optional)',
+      'admin.seasonWinterLineEn': 'Winter line (English)',
+      'admin.seasonWinterLineAr': 'Winter line (Arabic)',
+      'admin.seasonSummerImage': 'Summer chapter photo (optional)',
+      'admin.seasonSummerLineEn': 'Summer line (English)',
+      'admin.seasonSummerLineAr': 'Summer line (Arabic)',
+      'admin.seasonImageInvalid': 'The chapter photo must be a path on this site (assets/img/…jpg, png or webp) or a public catalogue photo.',
       'admin.savedSettings': 'Settings saved.',
       'admin.newPassword': 'New password',
       'admin.confirmPassword': 'Confirm new password',
@@ -469,27 +476,25 @@
       'nav.contact': 'تواصل معنا',
 
       'hero.kicker': 'عبايات خليجية — مصر',
-      'hero.imageNote': 'صورة للهوية البصرية — وليست تصميمًا من المصنع.',
       'hero.title': 'أناقة خالدة',
-      'hero.sub': 'أكثر من مجرد أزياء، إنه أسلوب حياة. عبايات خليجية محتشمة تُصنع في مصر — بيع بالجملة فقط.',
-      'hero.cta': 'اكتشف المجموعة',
+      'hero.line': 'عبايات خليجية محتشمة تُصنع في مصر — بيع بالجملة فقط.',
+      'hero.ctaWinter': 'شاهد تشكيلة الشتاء',
+      'hero.ctaSummer': 'شاهد تشكيلة الصيف',
+      'hero.caption': 'موديل 2001',
+      'hero.photoAlt': 'موديل 2001 — عارضة — أمامي',
+      'house.kicker': 'عن الدار',
+      'house.text': 'LINDA FASHION مصنع مصري للعبايات الخليجية المحتشمة، يبيع لتجار الجملة وأصحاب المحلات. تصفّح التصاميم هنا، ثم أكّد معنا الكميات والتوفر والشروط عبر واتساب.',
+      'house.link': 'تعرّف على الدار',
+      'why.title': 'التعامل مع LINDA FASHION',
+      'why.1': 'مصنع مصري للعبايات الخليجية المحتشمة',
+      'why.2': 'جملة فقط — لتجار الجملة وأصحاب المحلات',
+      'why.3': 'الأسعار بالجنيه المصري، للقطعة ولعرض الجملة',
+      'why.4': 'الاستفسار والتأكيد عبر واتساب — لا يوجد دفع إلكتروني',
       'hero.cta2': 'استفسار جملة',
 
-      'features.quality': 'صنع في مصر',
-      'features.qualitySub': 'مصنع مصري للعبايات الخليجية',
-      'features.designs': 'تصاميم عصرية',
-      'features.designsSub': 'أنماط خليجية معاصرة',
-      'features.wholesale': 'جملة فقط',
-      'features.wholesaleSub': 'لتجار الجملة',
-      'features.langs': 'العربية والإنجليزية',
-      'features.langsSub': 'تجربة ثنائية اللغة بالكامل',
 
-      'home.collectionsKicker': 'دار LINDA',
-      'home.collectionsTitle': 'مجموعاتنا',
-      'home.collectionsText': 'تصاميم المصنع مجمّعة حسب المجموعة.',
       'home.featuredKicker': 'اختيار منسق',
       'home.featuredTitle': 'تصاميم مميزة',
-      'home.featuredText': 'مختارات من تصاميم المصنع المنشورة. افتح أي تصميم لترى كل ألوانه وزواياه.',
       'home.viewAll': 'عرض جميع التصاميم',
 
       'empty.designsTitle': 'التصاميم قريبًا',
@@ -503,9 +508,6 @@
       'cta.bandTitle': 'من <em>المصنع</em> مباشرة إلى أهل التجارة',
       'cta.bandText': 'LINDA FASHION مصنع مصري متخصص في العبايات الخليجية المحتشمة. أخبرنا بما تحتاجه — نؤكد الكميات والتوفر والشروط عبر واتساب.',
       'cta.bandBtn': 'ابدأ استفسار جملة',
-      'cta.point1': 'مباشرة من المصنع',
-      'cta.point2': 'جملة فقط',
-      'cta.point3': 'العربية والإنجليزية',
 
       'catalog.searchLabel': 'ابحث في التصاميم',
       'catalog.searchPlaceholder': 'ابحث بكود التصميم أو الاسم…',
@@ -552,6 +554,8 @@
       'collections.title': 'المجموعات',
       'collections.lead': 'تصفّح تصاميم المصنع حسب الموسم.',
       'collections.browse': 'تصفح جميع التصاميم',
+      'chapter.allWinter': 'كل تصاميم الشتاء',
+      'chapter.allSummer': 'كل تصاميم الصيف',
 
       'designs.kicker': 'المعرض',
       'designs.title': 'جميع التصاميم',
@@ -583,7 +587,6 @@
       'product.prevView': 'الوصف السابق',
       'product.nextView': 'الوصف التالي',
       'card.prevImage': 'الصورة السابقة',
-      'hero.scroll': 'اكتشف المزيد',
       'product.askModel': 'اسأل عن هذا الموديل',
       'card.pause': 'إيقاف تبديل الصور',
       'card.play': 'تشغيل تبديل الصور',
@@ -606,8 +609,6 @@
       'wholesale.kicker': 'الجملة',
       'wholesale.title': 'صُنع لأهل التجارة',
       'wholesale.lead': 'LINDA FASHION مصنع مصري متخصص في العبايات الخليجية المحتشمة. نخدم تجار الجملة — وكل استفسار يُدار شخصيًا عبر واتساب.',
-      'wholesale.moqTitle': 'الكميات والشروط',
-      'wholesale.moqText': 'اسألنا عن التصميم المطلوب — نؤكد الكمية والتوفر والشروط لهذا التصميم تحديدًا عبر واتساب.',
       'wholesale.audienceTitle': 'من نخدم',
       'audience.traders': 'تجار الجملة',
       'audience.tradersSub': 'كميات كبيرة لنشاطك — اسأل عن المجموعة الحالية.',
@@ -620,9 +621,20 @@
       'step2Sub': 'اضغط زر واتساب — تفتح رسالتك جاهزة وبها كود التصميم إن وُجد.',
       'step3': 'نتفق معًا',
       'step3Sub': 'نؤكد التوفر والحد الأدنى والشروط معًا عبر واتساب. لا يتم طلب أو دفع أي شيء عبر الموقع.',
-      'wholesale.notTitle': 'ما الذي ليس هذا الموقع؟',
-      'wholesale.notText': 'هذا ليس متجرًا إلكترونيًا. لا توجد سلة تسوق ولا إتمام شراء ولا دفع إلكتروني — كل استفسار يُدار شخصيًا عبر واتساب.',
       'wholesale.formTitle': 'استفسار جملة',
+      'inq.step1': 'اختر التصاميم والألوان',
+      'inq.step1Hint': 'علّم على التصاميم التي تريدها. اختر الألوان، أو اتركها مفتوحة.',
+      'inq.coloursOf': 'ألوان',
+      'inq.step2': 'الكميات (اختياري)',
+      'inq.step2Hint': 'اكتب ما في ذهنك — نؤكد الكميات معك عبر واتساب.',
+      'inq.qtyPh': 'مثال: 2002 كحلي — 20 قطعة',
+      'inq.step3': 'بياناتك',
+      'inq.nameRequired': 'من فضلك اكتب اسمك لنعرف من يستفسر.',
+      'inq.step4': 'راجع الرسالة وافتح واتساب',
+      'inq.previewLabel': 'معاينة الرسالة',
+      'inq.send': 'افتح واتساب',
+      'inq.calm': 'لا توجد سلة ولا دفع إلكتروني: نؤكد الكميات والتوفر والشروط معك عبر واتساب.',
+      'product.multi': 'استفسر عن أكثر من تصميم',
 
       'form.name': 'الاسم',
       'form.namePh': 'الاسم كاملًا',
@@ -639,30 +651,24 @@
       'form.note': 'هذه الاستمارة لا تنفذ طلبًا ولا تخزّن أي بيانات. تفتح واتساب برسالتك جاهزة للإرسال.',
 
       'about.kicker': 'من نحن',
-      'about.title': 'LINDA FASHION',
+      'about.factCategory': 'الفئة',
+      'about.factCategoryV': 'عبايات خليجية محتشمة',
+      'about.factAudience': 'لمن نبيع',
+      'about.factAudienceV': 'تجار الجملة وأصحاب المحلات — جملة فقط',
+      'about.factPrices': 'الأسعار',
+      'about.factPricesV': 'بالجنيه المصري، للقطعة ولعرض الجملة',
+      'about.factLangs': 'اللغات',
+      'about.factLangsV': 'العربية والإنجليزية',
+      'about.workTitle': 'كيف نعمل مع التجار',
+      'contact.several': 'تسأل عن أكثر من تصميم ولون؟ <a href="wholesale.html">استخدم استفسار الجملة الموجّه</a>.',
       'about.lead': 'مصنع مصري متخصص في العبايات الخليجية المحتشمة.',
       'about.story1': 'LINDA FASHION — GULF ABAYAS مصنع مصري متخصص في العبايات الخليجية المحتشمة. يعمل البيت مع تجار الجملة وأصحاب المحلات.',
-      'about.story2': 'يُعرض كل تصميم بكل ألوانه وبصور واضحة، لتختار قبل أن تسأل. والأسعار كما يحددها المصنع.',
-      'about.valuesTitle': 'قيم البيت',
-      'about.value1': 'أناقة خالدة',
-      'about.value1Sub': 'يتم تأكيد القماش والقص والتشطيب لكل تصميم قبل نشره.',
-      'about.value2': 'تصاميم عصرية',
-      'about.value2Sub': 'قصات خليجية معاصرة بروح خالدة.',
-      'about.value3': 'جملة فقط',
-      'about.value3Sub': 'بيت واحد يخدم تجار الجملة.',
-      'about.value4': 'العربية والإنجليزية',
-      'about.value4Sub': 'التجربة الكاملة باللغتين.',
-      'about.categoryLine': 'الفئة: عبايات خليجية محتشمة · الجمهور: تجار الجملة · اللغات: العربية والإنجليزية · العملة: جنيه مصري',
 
       'contact.kicker': 'تواصل معنا',
       'contact.title': 'نرد عبر واتساب',
       'contact.lead': 'أسرع طريقة للوصول إلى المصنع — لتجار الجملة وأصحاب المحلات.',
       'contact.whatsapp': 'واتساب / هاتف',
       'contact.whatsappSub': 'استفسارات الجملة',
-      'contact.expectTitle': 'ماذا تكتب في رسالتك؟',
-      'contact.expect1': 'كود التصميم إن وجد',
-      'contact.expect2': 'الكمية المطلوبة',
-      'contact.expect3': 'مدينتك — ونوعك: تاجر أم صاحب محل',
       'contact.formTitle': 'أرسل استفسارك',
 
       'notfound.title': 'الصفحة غير موجودة',
@@ -679,7 +685,6 @@
       'footer.rights': 'جميع الحقوق محفوظة.',
       'footer.currency': 'الأسعار بالجنيه المصري',
       'footer.langs': 'العربية والإنجليزية',
-      'footer.admin': 'إدارة المصنع',
 
       'common.chatWhatsApp': 'تحدث عبر واتساب',
 
@@ -838,6 +843,15 @@
       'admin.langAr': 'العربية',
       'admin.domainField': 'نطاق الموقع (اختياري)',
       'admin.contactEmailField': 'البريد العام للتواصل (اختياري)',
+      'admin.seasonsTitle': 'فصول المواسم (صفحة المجموعات)',
+      'admin.seasonsHint': 'اختياري. اترك الحقل فارغًا لاستخدام صورة أول تصميم والسطر الافتراضي. الصورة يجب أن تكون مسارًا على الموقع (assets/img/…) أو صورة من مخزن الكتالوج العام.',
+      'admin.seasonWinterImage': 'صورة فصل الشتاء (اختياري)',
+      'admin.seasonWinterLineEn': 'سطر الشتاء (إنجليزي)',
+      'admin.seasonWinterLineAr': 'سطر الشتاء (عربي)',
+      'admin.seasonSummerImage': 'صورة فصل الصيف (اختياري)',
+      'admin.seasonSummerLineEn': 'سطر الصيف (إنجليزي)',
+      'admin.seasonSummerLineAr': 'سطر الصيف (عربي)',
+      'admin.seasonImageInvalid': 'صورة الفصل يجب أن تكون مسارًا على الموقع (assets/img/… بصيغة jpg أو png أو webp) أو صورة من الكتالوج العام.',
       'admin.savedSettings': 'حُفظت الإعدادات.',
       'admin.newPassword': 'كلمة مرور جديدة',
       'admin.confirmPassword': 'تأكيد كلمة المرور الجديدة',
@@ -944,6 +958,10 @@
       var key = el.getAttribute('data-i18n-aria');
       if (Object.prototype.hasOwnProperty.call(dict, key)) el.setAttribute('aria-label', dict[key]);
     });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-alt');
+      if (Object.prototype.hasOwnProperty.call(dict, key)) el.setAttribute('alt', dict[key]);
+    });
     document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-lang-btn') === lang ? 'true' : 'false');
     });
@@ -962,7 +980,21 @@
     var btn = event.target.closest('[data-lang-btn]');
     if (!btn) return;
     event.preventDefault();
+    /* Keep the reader where they were: the text under the header stays at the same height on screen
+       (switching direction and replacing every text otherwise lets the browser jump hundreds of px). */
+    var header = document.querySelector('.site-header');
+    var probeY = (header ? header.getBoundingClientRect().bottom : 0) + 12;
+    var hitEl = document.elementFromPoint(Math.round(window.innerWidth / 2), Math.round(probeY));
+    var anchor = hitEl && hitEl !== document.documentElement && hitEl !== document.body && !(header && header.contains(hitEl)) ? hitEl : null;
+    var before = anchor ? anchor.getBoundingClientRect().top : 0;
+    var restore = function () {
+      if (!anchor || !anchor.isConnected) return;
+      var delta = anchor.getBoundingClientRect().top - before;
+      if (Math.abs(delta) > 1) window.scrollBy(0, delta);
+    };
     applyLang(btn.getAttribute('data-lang-btn'), true);
+    restore();
+    window.requestAnimationFrame(restore);
   });
 
   document.addEventListener('DOMContentLoaded', function () { applyLang(getLang()); });

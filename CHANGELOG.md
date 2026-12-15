@@ -217,3 +217,10 @@ Phase 4A:
 - Tests: `tests/unit/contrast.test.js` (18 pairs, AA), `tests/e2e/arabic-type.test.js` (10 pages),
   `tests/visual-diff.js` (40 shots vs the pre-Phase-2 baseline: English 0 changes; Arabic tracking only).
 - Notes: `docs/phase2/visual-system.md`. Waiting on the owner: approve plum primary buttons; style guide review.
+
+## 2026-12-15 — Phase 3 (pages)
+- `ac0a8aa` Primary buttons solid plum, gold for details only (owner approved). `e64bbed` CS-17 header/footer/WhatsApp
+  safe zone. `bdc279b` CS-09 Home "House Edit". `2ba4e6e` CS-10 Collections season chapters (+ optional season
+  settings in Admin). `a06308f` CS-11 guided WhatsApp inquiry on Wholesale. `f7f0e11` About + Contact, facts only.
+- Tests: unit 36/36, browser 72/72 (Supabase mocked). Real phone: not run. Notes: `docs/phase3/page-notes.md`.
+- Waiting on the owner: approve each page on phone + computer; sign off the new copy (checklist in the notes).

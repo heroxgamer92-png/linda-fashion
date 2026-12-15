@@ -122,6 +122,61 @@
       return 'https://wa.me/' + window.LF.WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
     },
 
+    /** Guided wholesale inquiry (CS-11). Pure: everything comes in `o`, nothing is stored.
+        o = { lang, items: [{ name, code, colours: [names] }], quantities, name, city, buyer }
+        Empty fields are left out. The text never exceeds `max` characters (default 1000):
+        the greeting and buyer details always stay; designs beyond the limit are summarised
+        as "+N more"; the free quantities text is shortened last. */
+    buildInquiry: function (o) {
+      o = o || {};
+      var ar = o.lang === 'ar';
+      var max = o.max || 1000;
+      var clean = function (v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); };
+      var L = ar
+        ? { hi: 'مرحبًا LINDA FASHION،', ask: 'أود الاستفسار بالجملة عن:', general: 'أود الاستفسار بالجملة عن تصاميمكم.',
+            all: 'كل الألوان', colours: 'الألوان: ', qty: 'الكميات: ', note: 'الرسالة: ', name: 'الاسم: ', city: 'المدينة: ', buyer: 'نوع التعامل: ',
+            more: function (n) { return '+ ' + n + (n === 1 ? ' تصميم آخر' : ' تصاميم أخرى'); }, sep: '، ' }
+        : { hi: 'Hello LINDA FASHION,', ask: 'I would like a wholesale inquiry about:', general: 'I would like a wholesale inquiry about your designs.',
+            all: 'all colours', colours: 'colours: ', qty: 'Quantities: ', note: 'Message: ', name: 'Name: ', city: 'City: ', buyer: 'Buyer type: ',
+            more: function (n) { return '+ ' + n + (n === 1 ? ' more design' : ' more designs'); }, sep: ', ' };
+      var items = (o.items || []).filter(function (it) { return it && (clean(it.name) || clean(it.code)); });
+      var itemLines = items.map(function (it) {
+        var name = clean(it.name), code = clean(it.code);
+        var label = name && code && name.indexOf(code) === -1 ? name + ' (' + code + ')' : (name || code);
+        var cs = (it.colours || []).map(clean).filter(Boolean);
+        return '• ' + label + ' — ' + (cs.length ? L.colours + cs.join(L.sep) : L.all);
+      });
+      var tail = [];
+      if (clean(o.name)) tail.push(L.name + clean(o.name));
+      if (clean(o.city)) tail.push(L.city + clean(o.city));
+      if (clean(o.buyer)) tail.push(L.buyer + clean(o.buyer));
+      var qty = clean(o.quantities);
+      var note = clean(o.note);
+      if (note.length > 400) note = note.slice(0, 399) + '…';
+      var join = function (head, list, q) {
+        var lines = [L.hi].concat(head, list);
+        if (q) lines.push(L.qty + q);
+        if (note) lines.push(L.note + note);
+        return lines.concat(tail).join('\n');
+      };
+      if (!itemLines.length) {
+        var g = join([L.general], [], qty);
+        if (g.length <= max) return g;
+        var room0 = max - join([L.general], [], ' ').length;
+        return join([L.general], [], room0 > 1 ? qty.slice(0, room0 - 1) + '…' : '').slice(0, max);
+      }
+      var full = join([L.ask], itemLines, qty);
+      if (full.length <= max) return full;
+      /* keep as many designs as fit next to a "+N more" line, then shorten the quantities */
+      var kept = itemLines.slice();
+      var list = function () { return kept.length < itemLines.length ? kept.concat(L.more(itemLines.length - kept.length)) : kept; };
+      while (kept.length > 1 && join([L.ask], list(), '').length > max) kept.pop();
+      var base = join([L.ask], list(), '');
+      if (!qty) return base.slice(0, max);
+      var room = max - join([L.ask], list(), ' ').length;
+      return room > 1 ? join([L.ask], list(), qty.length > room ? qty.slice(0, room - 1) + '…' : qty) : base.slice(0, max);
+    },
+
     inquiryMessage: function (p) {
       var lang = (window.LF_I18N && window.LF_I18N.getLang()) || 'en';
       if (p && p.designCode) {

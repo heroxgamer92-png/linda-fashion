@@ -37,6 +37,34 @@
           <input id="s-email" name="contact_email" type="email" autocomplete="off" placeholder="info@…">
         </div>
       </div>
+      <h2 class="settings-section" data-i18n="admin.seasonsTitle">Season chapters (Collections page)</h2>
+      <p class="field-hint" data-i18n="admin.seasonsHint">Optional. Leave a field empty to use the first design's photo and the standard line. A photo must be a path on this site (assets/img/…) or a photo from the public catalogue bucket.</p>
+      <div class="form-grid">
+        <div class="field field-wide">
+          <label for="s-winter-image" data-i18n="admin.seasonWinterImage">Winter chapter photo (optional)</label>
+          <input id="s-winter-image" type="text" autocomplete="off" dir="ltr" placeholder="assets/img/products/model-2001/original/model-front.jpg" data-season-key="season.winter.image">
+        </div>
+        <div class="field">
+          <label for="s-winter-line-en" data-i18n="admin.seasonWinterLineEn">Winter line (English)</label>
+          <input id="s-winter-line-en" type="text" maxlength="140" autocomplete="off" data-season-key="season.winter.line_en">
+        </div>
+        <div class="field">
+          <label for="s-winter-line-ar" data-i18n="admin.seasonWinterLineAr">Winter line (Arabic)</label>
+          <input id="s-winter-line-ar" type="text" maxlength="140" autocomplete="off" dir="rtl" data-season-key="season.winter.line_ar">
+        </div>
+        <div class="field field-wide">
+          <label for="s-summer-image" data-i18n="admin.seasonSummerImage">Summer chapter photo (optional)</label>
+          <input id="s-summer-image" type="text" autocomplete="off" dir="ltr" placeholder="assets/img/products/model-2001/original/model-front.jpg" data-season-key="season.summer.image">
+        </div>
+        <div class="field">
+          <label for="s-summer-line-en" data-i18n="admin.seasonSummerLineEn">Summer line (English)</label>
+          <input id="s-summer-line-en" type="text" maxlength="140" autocomplete="off" data-season-key="season.summer.line_en">
+        </div>
+        <div class="field">
+          <label for="s-summer-line-ar" data-i18n="admin.seasonSummerLineAr">Summer line (Arabic)</label>
+          <input id="s-summer-line-ar" type="text" maxlength="140" autocomplete="off" dir="rtl" data-season-key="season.summer.line_ar">
+        </div>
+      </div>
       <div class="settings-actions">
         <button type="submit" class="btn btn-plum" id="settings-save"><span data-i18n="admin.save">Save</span></button>
       </div>

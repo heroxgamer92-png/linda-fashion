@@ -54,6 +54,7 @@
     document.getElementById('s-msg-ar').value = kv.default_inquiry_message_ar || '';
     document.getElementById('s-domain').value = kv.domain || '';
     document.getElementById('s-email').value = kv.contact_email || '';
+    seasonInputs.forEach(function (el) { el.value = kv[el.getAttribute('data-season-key')] || ''; });
     updateWaHint();
   }
 
@@ -63,10 +64,22 @@
 
   waInput.addEventListener('input', updateWaHint);
 
+  /* season chapter fields (CS-10): the public page accepts only these image sources */
+  var seasonInputs = Array.prototype.slice.call(document.querySelectorAll('[data-season-key]'));
+  function isValidSeasonImage(v) {
+    v = String(v || '').trim();
+    if (!v) return true;
+    if (v.indexOf('..') !== -1) return false;
+    return /^assets\/img\/[\w\-\/]+\.(jpe?g|png|webp)$/i.test(v) ||
+      /^https:\/\/kwadbcyzpcmpkisophkg\.supabase\.co\/storage\/v1\/object\/public\/catalog-public\/[\w\-\/.]+\.(jpe?g|png|webp)$/i.test(v);
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     showMsg('');
     if (!isValidWa(waInput.value)) { showMsg(t('admin.waValid'), 'error'); return; }
+    var badImage = seasonInputs.filter(function (el) { return /\.image$/.test(el.getAttribute('data-season-key')) && !isValidSeasonImage(el.value); })[0];
+    if (badImage) { showMsg(t('admin.seasonImageInvalid'), 'error'); badImage.focus(); return; }
     var wa = normalizeWa(waInput.value);
     var btn = document.getElementById('settings-save');
     if (btn) btn.disabled = true;
@@ -77,7 +90,7 @@
       ['default_inquiry_message_ar', document.getElementById('s-msg-ar').value.trim()],
       ['domain', document.getElementById('s-domain').value.trim()],
       ['contact_email', document.getElementById('s-email').value.trim()]
-    ];
+    ].concat(seasonInputs.map(function (el) { return [el.getAttribute('data-season-key'), el.value.trim()]; }));
     (async function () {
       for (var i = 0; i < pairs.length; i++) {
         await upsert(pairs[i][0], pairs[i][1]);
