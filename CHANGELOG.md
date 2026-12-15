@@ -224,3 +224,13 @@ Phase 4A:
   settings in Admin). `a06308f` CS-11 guided WhatsApp inquiry on Wholesale. `f7f0e11` About + Contact, facts only.
 - Tests: unit 36/36, browser 72/72 (Supabase mocked). Real phone: not run. Notes: `docs/phase3/page-notes.md`.
 - Waiting on the owner: approve each page on phone + computer; sign off the new copy (checklist in the notes).
+
+## 2026-12-15 — Owner feedback on Phase 3 (PR #4, merged)
+- `a6b3a25` Phone header shows the LINDA FASHION wordmark beside the mark. Home hero on phones/tablets: full-screen photo,
+  copy on a dark plum gradient, soft entrance (off with reduced motion). Desktop unchanged (owner).
+
+## 2026-12-15 — Phase 4 (catalogue and design page)
+- `552428a` CS-07 calm card. `26a6f38` CS-08 design page + CS-05 back-view tile + D-07 plain bundle line.
+  `4a1f6ff` CS-12 filters above 8 designs + phone sheet. `eef4c54` CS-13 responsive WebP (masters untouched, 41/41).
+- Tests: unit 38/38, browser 91/91. Lab numbers and deviations: `docs/phase4/notes.md`. Real phone: not run.
+- Owner: Arabic name for "Original" = جملي (to be entered in the admin; DB not touched by Claude).
