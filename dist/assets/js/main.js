@@ -286,7 +286,7 @@
       /* point every non-prefilled WhatsApp link at the editable settings value */
       var generic = window.LF.waLink ? window.LF.waLink(window.LF.inquiryMessage(null)) : base;
       $$('a[href*="wa.me/"]').forEach(function (a) {
-        if (a.id === 'pd-inquiry' || a.id === 'pd-sticky') return; /* keep their product + colour message */
+        if (a.id === 'pd-inquiry' || a.id === 'pd-sticky' || a.classList.contains('pd-back-ask')) return; /* keep their product + colour message */
         a.setAttribute('href', generic || base);
       });
     }
@@ -952,7 +952,8 @@
     var notFound = $('#product-notfound');
     var tpl = $('#product-template');
 
-    var tabs = $$('.slot-tab', root);
+    var tabs = [];
+    var thumbsBox = $('#pd-thumbs');
     var mainSlot = $('#gallery-main-slot');
     var prevBtn = $('#gal-prev'), nextBtn = $('#gal-next');
     var galleryEl = $('#gallery-main'), countEl = $('#gal-count');
@@ -988,13 +989,13 @@
     }
     function updateCount() {
       if (!countEl) return;
-      var vis = visibleSlots(state.color).filter(function (k) { var s = slotOf(k); return s && typeof s !== 'object'; });
+      var vis = shownSlots();
       var i = vis.indexOf(state.slot);
       countEl.hidden = !product || vis.length < 2 || i === -1;
       if (!countEl.hidden) countEl.textContent = LF.formatNum(i + 1) + ' / ' + LF.formatNum(vis.length);
     }
     function preloadNext() {
-      var vis = visibleSlots(state.color);
+      var vis = shownSlots();
       var i = vis.indexOf(state.slot);
       var next = slotOf(vis[(i + 1) % vis.length]);
       if (next && typeof next === 'string') { var pre = new Image(); pre.decoding = 'async'; pre.src = next; }
@@ -1012,14 +1013,37 @@
       var p = pendingFor(colorId);
       return IMAGE_ORDER.filter(function (s) { return p.indexOf(s) === -1; });
     }
-    function applyTabVisibility() {
-      var pending = pendingFor(state.color);
-      tabs.forEach(function (tab) {
-        var slot = tab.getAttribute('data-slot');
-        tab.hidden = pending.indexOf(slot) !== -1;
-      });
-      var vis = visibleSlots(state.color);
-      if (vis.indexOf(state.slot) === -1) state.slot = vis[0] || 'modelFront';
+    function hasImg(k) { var v = slotOf(k); return !!v && typeof v === 'string'; }
+    /* The views actually shown: approved photos only (no empty technical slots). When a colour has no
+       back view at all, a calm "back view on request" tile takes its place (CS-05). */
+    function shownSlots() {
+      if (!product) return IMAGE_ORDER.slice();
+      var v = visibleSlots(state.color).filter(hasImg);
+      if (v.length && v.indexOf('modelBack') === -1 && v.indexOf('mannequinBack') === -1) v.push('backRequest');
+      return v;
+    }
+    var BACK_ICON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3h5l2 4-1.2 1.3L17 20H7l1.7-11.7L7.5 7z"/><path d="M12 8v12"/></svg>';
+    function thumbLabel(k) { return k === 'backRequest' ? t('product.backRequest') : t(VIEW_KEY[k]); }
+    function renderThumbs() {
+      var list = shownSlots();
+      if (list.indexOf(state.slot) === -1) state.slot = list[0] || 'modelFront';
+      if (!thumbsBox) return;
+      thumbsBox.innerHTML = list.map(function (k) {
+        var inner = k === 'backRequest' ? '<span class="pd-thumb-req">' + BACK_ICON + '</span>'
+          : (product ? '<img src="' + escapeAttr(slotOf(k)) + '" alt="" loading="lazy" decoding="async">' : '<span class="pd-thumb-label">' + thumbLabel(k) + '</span>');
+        return '<button type="button" class="slot-tab pd-thumb" role="tab" data-slot="' + k + '" aria-selected="' + (k === state.slot ? 'true' : 'false') + '" aria-label="' + escapeAttr(thumbLabel(k)) + '">' + inner + '</button>';
+      }).join('');
+      tabs = $$('.slot-tab', thumbsBox);
+      tabs.forEach(function (tab) { tab.addEventListener('click', function () { showSlot(tab.getAttribute('data-slot')); }); });
+      thumbsBox.hidden = list.length < 2;
+    }
+    function backRequestHTML() {
+      var link = (window.LF_WA_ENABLED !== false && LF.waLink) ? LF.waLink(inquiryMessage() + ' ' + t('product.backAsk')) : '';
+      return '<div class="back-request">' + BACK_ICON +
+        '<p class="back-request-title">' + t('product.backRequest') + '</p>' +
+        '<p class="back-request-text">' + t('product.backRequestText') + '</p>' +
+        (link ? '<a class="btn btn-primary pd-back-ask" href="' + escapeAttr(link) + '" target="_blank" rel="noopener">' + t('product.backAskCta') + '</a>' : '') +
+      '</div>';
     }
     if (product) {
       var wanted = (params.get('color') || '').toLowerCase();
@@ -1066,10 +1090,16 @@
         sticky.hidden = btn.hidden || !product;
         sticky.href = btn.href;
         if (!sticky._watch && 'IntersectionObserver' in window) {
+          var priceEl = $('#pd-price') || btn, seen = { price: true, btn: true }, priceAbove = false;
           sticky._watch = new IntersectionObserver(function (es) {
-            es.forEach(function (en) { sticky.classList.toggle('is-on', !en.isIntersecting); });
+            es.forEach(function (en) {
+              if (en.target === btn) seen.btn = en.isIntersecting;
+              if (en.target === priceEl) { seen.price = en.isIntersecting; priceAbove = !en.isIntersecting && en.boundingClientRect.top < 0; }
+            });
+            sticky.classList.toggle('is-on', !seen.price && priceAbove && !seen.btn);
           });
           sticky._watch.observe(btn);
+          if (priceEl !== btn) sticky._watch.observe(priceEl);
         } else if (!('IntersectionObserver' in window)) { sticky.classList.add('is-on'); }
       }
     }
@@ -1078,6 +1108,10 @@
       var label = VIEW_KEY[key];
       if (!product) {
         mainSlot.innerHTML = slotHTML(label, null, IMAGE_ORDER.indexOf(key) + 1);
+      } else if (key === 'backRequest') {
+        swapToken++;
+        mainSlot.innerHTML = backRequestHTML();
+        updateCount();
       } else {
         var src = slotOf(key);
         if (src && typeof src === 'object') src = null; /* unresolved signed URL */
@@ -1111,7 +1145,7 @@
       var exists = colors.some(function (c) { return c.id === colorId; });
       if (!exists) return;
       state.color = colorId;
-      applyTabVisibility();
+      renderThumbs();
       var c = colors.filter(function (cc) { return cc.id === colorId; })[0];
       var nameEl = $('#pd-color-name'); if (nameEl) nameEl.textContent = colorName(c);
       $$('.color-swatch', $('#pd-colors')).forEach(function (btn) {
@@ -1132,9 +1166,8 @@
       }
     }
 
-    tabs.forEach(function (tab) { tab.addEventListener('click', function () { showSlot(tab.getAttribute('data-slot')); }); });
     function step(delta) {
-      var vis = visibleSlots(state.color);
+      var vis = shownSlots();
       var i = vis.indexOf(state.slot);
       if (i === -1) i = 0;
       showSlot(vis[(i + delta + vis.length) % vis.length]);
@@ -1188,7 +1221,7 @@
           if (!colors.some(function (c) { return c.id === state.color; })) state.color = colors[0] ? colors[0].id : 'original';
           showNotFound(false);
           fill();
-          applyTabVisibility();
+          renderThumbs();
           showSlot(state.slot);
         } else if (!next && product && id) {
           product = null;
@@ -1200,43 +1233,29 @@
 
     if (id && !product && notFound) { showNotFound(true); return; }
 
-    function fill() {
+    function fillText() {
       $('#pd-name').textContent = LF.name(product);
-      $('#pd-code').textContent = product.designCode || t('product.dash');
-      var codeDd = $('#pd-code-dd'); if (codeDd) codeDd.textContent = product.designCode || t('product.dash');
-      var seasonRow = $('#row-season');
-      var seasonName = window.LF.seasonName(product);
-      if (seasonRow) { if (seasonName) { $('#pd-season').textContent = seasonName; seasonRow.hidden = false; } else { seasonRow.hidden = true; } }
-      var colRow = $('#row-collection');
-      var colName = LF.collectionName(product);
-      if (colRow) { if (colName) { $('#pd-collection').textContent = colName; } else { colRow.hidden = true; } }
-      var retail = LF.formatPrice(product.retailPriceEGP);
-      var wholesale = LF.formatPrice(product.wholesalePriceEGP);
-      var retailRow = $('#row-retail'), wholesaleRow = $('#row-wholesale');
-      if (retail) { $('#pd-retail').textContent = retail; } else if (retailRow) { retailRow.hidden = true; }
-      if (wholesale && wholesaleRow) { $('#pd-wholesale').innerHTML = escapeAttr(wholesale) + ' <span style="font-size:.72em;color:var(--gray)">/ ' + t('product.perPiece') + '</span>'; }
-      // no price at all: the price rows stay hidden (no explanatory note on the public page)
+      var crumb = $('#pd-crumb'); if (crumb) crumb.textContent = LF.name(product);
+      var seasonEl = $('#pd-season'), seasonName = window.LF.seasonName(product);
+      if (seasonEl) { seasonEl.textContent = seasonName || ''; seasonEl.hidden = !seasonName; }
+      var wholesale = LF.formatPrice(product.wholesalePriceEGP), retail = LF.formatPrice(product.retailPriceEGP);
+      var priceEl = $('#pd-price'); if (priceEl) { priceEl.hidden = !wholesale; if (wholesale) $('#pd-wholesale').textContent = wholesale; }
+      var retailRow = $('#row-retail'); if (retailRow) { retailRow.hidden = !retail; if (retail) $('#pd-retail').textContent = retail; }
+      var bundle = LF.bundleLine ? LF.bundleLine(product.offer) : null;
+      var bundleEl = $('#pd-bundle'); if (bundleEl) { bundleEl.hidden = !bundle; bundleEl.textContent = bundle || ''; }
       var availEl = $('#pd-availability'); if (availEl) availEl.textContent = product.available ? t('catalog.available') : t('catalog.unavailable');
-      var desc = $('#pd-desc'); if (desc) desc.textContent = LF.desc(product);
+      var desc = $('#pd-desc'); if (desc) { desc.textContent = LF.desc(product); desc.hidden = !desc.textContent; }
+      var colRow = $('#row-collection'), colName = LF.collectionName(product);
+      if (colRow) { colRow.hidden = !colName; if (colName) $('#pd-collection').textContent = colName; }
+      var nm = $('#pd-color-name');
+      if (nm) { var cInit = colors.filter(function (cc) { return cc.id === state.color; })[0]; nm.textContent = cInit ? colorName(cInit) : ''; }
+    }
+    function fill() {
+      $('#pd-code').textContent = product.designCode || t('product.dash');
       var wFlag = $('#pd-wholesale-only'); if (wFlag) wFlag.hidden = !product.wholesaleOnly;
+      fillText();
       var block = $('#pd-colors-block');
-      if (block && colors.length) {
-        block.hidden = false;
-        renderSwatches();
-        var nm = $('#pd-color-name');
-        if (nm) { var cInit = colors.filter(function (cc) { return cc.id === state.color; })[0]; nm.textContent = colorName(cInit); }
-      }
-      var offer = product.offer;
-      var offerBox = $('#pd-offer');
-      if (offerBox) offerBox.hidden = !offer;
-      if (offerBox && offer) {
-        offerBox.hidden = false;
-        var setText = function (sel, val) { var el = $(sel); if (el) el.textContent = val; };
-        setText('#pd-offer-title', t('product.offerTitle').replace('{qty}', LF.formatNum(offer.qty)));
-        setText('#pd-offer-price', LF.formatPrice(offer.priceEGP) || offer.priceEGP);
-        setText('#pd-offer-value', LF.formatPrice(offer.valueEGP) || offer.valueEGP);
-        setText('#pd-offer-save', t('product.offerSave').replace('{save}', LF.formatPrice(offer.saveEGP) || offer.saveEGP));
-      }
+      if (block && colors.length) { block.hidden = false; renderSwatches(); }
       var banner = $('#template-banner'); if (banner) banner.hidden = true;
       refreshInquiry();
     }
@@ -1251,26 +1270,18 @@
         if (href) inquiryBtnTpl.href = href; else inquiryBtnTpl.hidden = true;
       }
     }
-    applyTabVisibility();
+    renderThumbs();
     showSlot(state.slot);
     document.addEventListener('lf:langchange', function () {
       if (product) {
-        $('#pd-name').textContent = LF.name(product);
-        var d = $('#pd-desc'); if (d) d.textContent = LF.desc(product);
-        var sRow = $('#row-season'); if (sRow && !sRow.hidden) { var sName = window.LF.seasonName(product); if (sName) $('#pd-season').textContent = sName; }
-        var nm2 = $('#pd-color-name');
-        if (nm2) { var cL = colors.filter(function (cc) { return cc.id === state.color; })[0]; nm2.textContent = colorName(cL); }
+        fillText();
         renderSwatches();
-        var wholesaleRow2 = $('#row-wholesale');
-        if (wholesaleRow2 && !wholesaleRow2.hidden) { var w = LF.formatPrice(product.wholesalePriceEGP); if (w) $('#pd-wholesale').innerHTML = escapeAttr(w) + ' <span style="font-size:.72em;color:var(--gray)">/ ' + t('product.perPiece') + '</span>'; }
-        var offerBox2 = $('#pd-offer');
-        if (offerBox2 && !offerBox2.hidden && product.offer) { var ot = $('#pd-offer-title'); if (ot) ot.textContent = t('product.offerTitle').replace('{qty}', LF.formatNum(product.offer.qty)); var sv = $('#pd-offer-save'); if (sv) sv.textContent = t('product.offerSave').replace('{save}', LF.formatPrice(product.offer.saveEGP) || product.offer.saveEGP); }
         refreshInquiry();
       }
       var currentTab = root.querySelector('.slot-tab[aria-selected="true"]');
-      applyTabVisibility();
+      renderThumbs();
       var wanted = currentTab ? currentTab.getAttribute('data-slot') : state.slot;
-      var vis = visibleSlots(state.color);
+      var vis = shownSlots();
       showSlot(vis.indexOf(wanted) !== -1 ? wanted : (vis[0] || 'modelFront'));
     });
   }

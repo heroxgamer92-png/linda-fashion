@@ -36,7 +36,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
-<link rel="stylesheet" href="assets/css/style.css?v=895bba3a5a">
+<link rel="stylesheet" href="assets/css/style.css?v=fbe23057b1">
 <body class="page-product">
 <header class="site-header" id="top">
   <div class="skip-links"><a class="skip-link" href="#main" data-i18n="a11y.skip">انتقل إلى المحتوى</a></div>
@@ -81,13 +81,13 @@
     <a class="preview-exit" id="preview-exit" href="admin/dashboard.html" data-i18n="preview.exit">الخروج من المعاينة</a>
   </div>
 
-  <section class="section" style="padding-top:2rem">
+  <section class="section pd-page" style="padding-top:2rem">
     <div class="container">
 
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="index.html" data-i18n="nav.home">الرئيسية</a><span aria-hidden="true">›</span>
         <a href="designs.html" data-i18n="product.breadcrumbDesigns">جميع التصاميم</a><span aria-hidden="true">›</span>
-        <span aria-current="page" data-i18n="product.breadcrumbCurrent">تفاصيل التصميم</span>
+        <span aria-current="page" id="pd-crumb" data-i18n="product.breadcrumbCurrent">تفاصيل التصميم</span>
       </nav>
 
       <!-- Shown only when ?id= matches no published design -->
@@ -118,48 +118,31 @@
 
         <div class="product-layout" id="product-root">
 
-          <!-- ── Gallery: five slots ─────────────────────────── -->
-          <div>
+          <!-- ── Gallery: one steady 4:5 frame + photo thumbnails (CS-08) ── -->
+          <div class="pd-gallery">
             <div class="gallery-main" id="gallery-main"><div id="gallery-main-slot"></div>
               <span class="gal-count" id="gal-count" aria-hidden="true" hidden></span>
-              <button class="gal-arrow prev" type="button" id="gal-prev" aria-label="Previous view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-              <button class="gal-arrow next" type="button" id="gal-next" aria-label="Next view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+              <button class="gal-arrow prev" type="button" id="gal-prev" aria-label="المنظر السابق" data-i18n-aria="gallery.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button class="gal-arrow next" type="button" id="gal-next" aria-label="المنظر التالي" data-i18n-aria="gallery.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
             </div>
-            <div class="slot-tabs" role="tablist" aria-label="Views">
-              <button class="slot-tab" role="tab" data-slot="modelFront" aria-selected="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="5.2" r="2.4"/><path d="M12 8.5c-3.6 1-6 4-6 8.2V21M12 8.5c3.6 1 6 4 6 8.2V21M9 21v-4m6 4v-4"/></svg><span data-i18n="view.modelFront">عارضة — أمامي</span></button>
-              <button class="slot-tab" role="tab" data-slot="modelBack" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="5.2" r="2.4"/><path d="M12 8.5c-3.6 1-6 4-6 8.2V21M12 8.5c3.6 1 6 4 6 8.2V21M9 21v-4m6 4v-4"/></svg><span data-i18n="view.modelBack">عارضة — خلفي</span></button>
-              <button class="slot-tab" role="tab" data-slot="mannequinFront" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a1.6 1.6 0 0 1 1.6 1.6c0 .6-.3 1-.7 1.3M12 3a1.6 1.6 0 0 0-1.6 1.6c0 .6.3 1 .7 1.3M10.6 5.9 8.1 7.2C6.8 7.9 6.2 9.4 6.6 10.8l.3 1.4c.2.8.7 1.4 1.6 1.4h7c.9 0 1.4-.6 1.6-1.4l.3-1.4c.4-1.4-.2-2.9-1.5-3.6l-2.5-1.3"/><path d="M12 13.6V16M8.5 21h7M9.5 21c0-2 1-3.2 2.5-3.2s2.5 1.2 2.5 3.2"/></svg><span data-i18n="view.mannequinFront">مانيكان — أمامي</span></button>
-              <button class="slot-tab" role="tab" data-slot="mannequinBack" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a1.6 1.6 0 0 1 1.6 1.6c0 .6-.3 1-.7 1.3M12 3a1.6 1.6 0 0 0-1.6 1.6c0 .6.3 1 .7 1.3M10.6 5.9 8.1 7.2C6.8 7.9 6.2 9.4 6.6 10.8l.3 1.4c.2.8.7 1.4 1.6 1.4h7c.9 0 1.4-.6 1.6-1.4l.3-1.4c.4-1.4-.2-2.9-1.5-3.6l-2.5-1.3"/><path d="M12 13.6V16M8.5 21h7M9.5 21c0-2 1-3.2 2.5-3.2s2.5 1.2 2.5 3.2"/></svg><span data-i18n="view.mannequinBack">مانيكان — خلفي</span></button>
-              <button class="slot-tab" role="tab" data-slot="isolated" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l1.5 4L19 10.5 16 20H8L5 10.5 7.5 8 9 4z"/></svg><span data-i18n="view.isolated">المنتج منفردًا</span></button>
-            </div>
+            <div class="pd-thumbs slot-tabs" id="pd-thumbs" role="tablist" aria-label="المناظر" data-i18n-aria="gallery.views"></div>
           </div>
 
-          <!-- ── Info panel ─────────────────────────── -->
+          <!-- ── Information: name and price first ── -->
           <div class="product-info">
-            <span class="design-code" id="pd-code">—</span>
-            <span class="wholesale-flag" id="pd-wholesale-only" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.7-4.5A1 1 0 0 1 5.6 4h12.8a1 1 0 0 1 .9.5L21 9M3 9h18M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9M9 13h6"/></svg><span data-i18n="product.wholesaleOnly">بيع بالجملة فقط</span></span>
-            <h1 id="pd-name"><span class="skel-line" aria-hidden="true"></span></h1>
-            <p class="info-collection" id="row-collection"><span data-i18n="product.collection">المجموعة</span>: <span id="pd-collection">—</span></p>
-            <div class="info-divider" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg></div>
-            <p id="pd-desc" class="info-collection" style="font-size:.92rem;color:var(--ink)"></p>
-            <div class="color-block" id="pd-colors-block" hidden>
-              <span class="color-label"><span data-i18n="product.colors">اللون</span>: <strong id="pd-color-name">Original</strong></span>
-              <div class="color-swatches" id="pd-colors" role="group" aria-label="Color"></div>
+            <div class="pd-meta">
+              <span class="design-code" id="pd-code">—</span>
+              <span class="pd-season" id="pd-season" hidden></span>
+              <span class="pd-wholesale-only" id="pd-wholesale-only" hidden data-i18n="product.wholesaleOnly">بيع بالجملة فقط</span>
             </div>
+            <h1 id="pd-name"><span class="skel-line" aria-hidden="true"></span></h1>
+            <p class="pd-price" id="pd-price" hidden><strong id="pd-wholesale"></strong> <span class="pd-per" data-i18n="product.perPiece">للقطعة</span></p>
+            <p class="pd-retail" id="row-retail" hidden><span data-i18n="product.retail">سعر القطاعي</span>: <span id="pd-retail"></span></p>
+            <p class="pd-bundle" id="pd-bundle" hidden></p>
 
-            <dl class="spec-list">
-              <div class="spec-row" id="row-code"><dt data-i18n="product.code">كود التصميم</dt><dd id="pd-code-dd">—</dd></div>
-              <div class="spec-row" id="row-season" hidden><dt data-i18n="product.season">الموسم</dt><dd id="pd-season">—</dd></div>
-              <div class="spec-row" id="row-retail"><dt data-i18n="product.retail">سعر القطاعي</dt><dd id="pd-retail">—</dd></div>
-              <div class="spec-row" id="row-wholesale"><dt data-i18n="product.wholesale">سعر الجملة</dt><dd id="pd-wholesale">—</dd></div>
-              <div class="spec-row"><dt data-i18n="product.availability">التوفر</dt><dd id="pd-availability">—</dd></div>
-            </dl>
-
-            <div class="offer-box" id="pd-offer" hidden>
-              <div class="offer-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3H4a1 1 0 0 0-1 1v5.59A2 2 0 0 0 3.83 11l9.58 9.59a2 2 0 0 0 2.83 0l4.35-4.35a2 2 0 0 0 0-2.83z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span id="pd-offer-title">Wholesale offer</span></div>
-              <div class="offer-figures"><strong class="offer-price" id="pd-offer-price"></strong><span class="offer-instead"><span data-i18n="product.offerInstead">بدلًا من</span> <s id="pd-offer-value"></s></span></div>
-              <span class="offer-save" id="pd-offer-save"></span>
-              <p class="offer-note" data-i18n="product.offerNote">لا يوجد دفع إلكتروني هنا — الاستفسار وتأكيد التفاصيل عبر واتساب.</p>
+            <div class="color-block" id="pd-colors-block" hidden>
+              <span class="color-label"><span data-i18n="product.colors">اللون</span>: <strong id="pd-color-name"></strong></span>
+              <div class="color-swatches" id="pd-colors" role="group" aria-label="اللون" data-i18n-aria="product.colors"></div>
             </div>
 
             <div class="inquiry-row">
@@ -168,8 +151,17 @@
                 <span data-i18n="product.inquiry">استفسار عبر واتساب</span>
               </a>
               <p class="wa-absent" hidden data-i18n="wa.absentNote">الاستفسار عبر واتساب. يجري تجهيز خط واتساب الخاص بالمصنع — يرجى العودة قريبًا.</p>
-              <a class="btn btn-outline" href="designs.html"><span data-i18n="product.back">عودة إلى جميع التصاميم</span></a>
               <a class="btn-text" id="pd-multi" href="wholesale.html" data-i18n="product.multi">استفسر عن أكثر من تصميم</a>
+            </div>
+            <p class="pd-note" data-i18n="product.offerNote">لا يوجد دفع إلكتروني هنا — الاستفسار وتأكيد التفاصيل عبر واتساب.</p>
+
+            <div class="pd-details">
+              <p id="pd-desc" class="pd-desc"></p>
+              <p class="info-collection" id="row-collection"><span data-i18n="product.collection">المجموعة</span>: <span id="pd-collection">—</span></p>
+              <dl class="spec-list">
+                <div class="spec-row"><dt data-i18n="product.availability">التوفر</dt><dd id="pd-availability">—</dd></div>
+              </dl>
+              <a class="btn-text" href="designs.html" data-i18n="product.back">عودة إلى جميع التصاميم</a>
             </div>
           </div>
         </div>
@@ -231,11 +223,11 @@
   <svg class="wa-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
 </a>
 
-<script src="assets/js/i18n.js?v=a7d1922d30"></script>
+<script src="assets/js/i18n.js?v=f641023214"></script>
 <script src="assets/js/catalog.js?v=1b0867a508"></script>
 <script src="assets/js/supabase-client.js?v=98c3611143"></script>
 <script src="assets/js/catalog-store.js?v=4bd80f4a32"></script>
 <script src="assets/js/preview.js?v=1172ea1d88"></script>
-<script src="assets/js/main.js?v=12925d8188"></script>
+<script src="assets/js/main.js?v=8371c4bcd6"></script>
 </body>
 </html>
