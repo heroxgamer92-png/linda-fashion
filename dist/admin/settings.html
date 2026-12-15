@@ -36,7 +36,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="../assets/img/favicon-180.png">
-<link rel="stylesheet" href="../assets/css/style.css?v=63dba01538">
+<link rel="stylesheet" href="../assets/css/style.css?v=565987b94d">
 <body class="page-admin-settings admin">
 <header class="site-header" id="top">
   <div class="skip-links"><a class="skip-link" href="#main" data-i18n="a11y.skip">انتقل إلى المحتوى</a></div>
@@ -129,6 +129,34 @@
         <div class="field field-wide">
           <label for="s-email" data-i18n="admin.contactEmailField">البريد العام للتواصل (اختياري)</label>
           <input id="s-email" name="contact_email" type="email" autocomplete="off" placeholder="info@…">
+        </div>
+      </div>
+      <h2 class="settings-section" data-i18n="admin.seasonsTitle">فصول المواسم (صفحة المجموعات)</h2>
+      <p class="field-hint" data-i18n="admin.seasonsHint">اختياري. اترك الحقل فارغًا لاستخدام صورة أول تصميم والسطر الافتراضي. الصورة يجب أن تكون مسارًا على الموقع (assets/img/…) أو صورة من مخزن الكتالوج العام.</p>
+      <div class="form-grid">
+        <div class="field field-wide">
+          <label for="s-winter-image" data-i18n="admin.seasonWinterImage">صورة فصل الشتاء (اختياري)</label>
+          <input id="s-winter-image" type="text" autocomplete="off" dir="ltr" placeholder="assets/img/products/model-2001/original/model-front.jpg" data-season-key="season.winter.image">
+        </div>
+        <div class="field">
+          <label for="s-winter-line-en" data-i18n="admin.seasonWinterLineEn">سطر الشتاء (إنجليزي)</label>
+          <input id="s-winter-line-en" type="text" maxlength="140" autocomplete="off" data-season-key="season.winter.line_en">
+        </div>
+        <div class="field">
+          <label for="s-winter-line-ar" data-i18n="admin.seasonWinterLineAr">سطر الشتاء (عربي)</label>
+          <input id="s-winter-line-ar" type="text" maxlength="140" autocomplete="off" dir="rtl" data-season-key="season.winter.line_ar">
+        </div>
+        <div class="field field-wide">
+          <label for="s-summer-image" data-i18n="admin.seasonSummerImage">صورة فصل الصيف (اختياري)</label>
+          <input id="s-summer-image" type="text" autocomplete="off" dir="ltr" placeholder="assets/img/products/model-2001/original/model-front.jpg" data-season-key="season.summer.image">
+        </div>
+        <div class="field">
+          <label for="s-summer-line-en" data-i18n="admin.seasonSummerLineEn">سطر الصيف (إنجليزي)</label>
+          <input id="s-summer-line-en" type="text" maxlength="140" autocomplete="off" data-season-key="season.summer.line_en">
+        </div>
+        <div class="field">
+          <label for="s-summer-line-ar" data-i18n="admin.seasonSummerLineAr">سطر الصيف (عربي)</label>
+          <input id="s-summer-line-ar" type="text" maxlength="140" autocomplete="off" dir="rtl" data-season-key="season.summer.line_ar">
         </div>
       </div>
       <div class="settings-actions">
@@ -226,11 +254,11 @@
 </footer>
 
 
-<script src="../assets/js/i18n.js?v=36d20edfa2"></script>
+<script src="../assets/js/i18n.js?v=42d136ab9e"></script>
 <script src="../assets/js/catalog.js?v=75272e17d8"></script>
 <script src="../assets/js/supabase-client.js?v=98c3611143"></script>
 <script src="../assets/js/admin-common.js?v=9d59d59f2b"></script>
-<script src="../assets/js/admin-settings.js?v=0583e050aa"></script>
-<script src="../assets/js/main.js?v=6aa109f624"></script>
+<script src="../assets/js/admin-settings.js?v=1becfd6515"></script>
+<script src="../assets/js/main.js?v=54139d7801"></script>
 </body>
 </html>

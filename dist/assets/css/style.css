@@ -1420,3 +1420,27 @@ html[lang="ar"] .hx-title { line-height: 1.45; }
 .why-trade ul { list-style: none; margin: .75rem 0 .5rem; padding: 0; display: grid; gap: .65rem; }
 .why-trade li { position: relative; padding-inline-start: 1.4rem; color: var(--lf-ink); font-size: var(--fs-small); line-height: 1.7; }
 .why-trade li::before { content: ""; position: absolute; inset-inline-start: 0; top: .62em; width: .5rem; height: .5rem; border-radius: 50%; border: 1px solid var(--gold-deep); }
+
+/* ==========================================================================
+   PHASE 3 — COLLECTIONS: SEASON CHAPTERS (CS-10)
+   ========================================================================== */
+.page-head-v2 { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 3vw, 2rem); }
+.page-head-v2 .t-body { color: var(--gray); max-width: 36rem; margin-top: .4rem; }
+.chapter { padding-block: clamp(1.5rem, 4vw, 3rem) var(--space-section); scroll-margin-top: calc(var(--header-h) + 8px); }
+.chapter + .chapter { border-top: 1px solid var(--line); }
+.chapter-head { display: grid; gap: 1.25rem; margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+.chapter-media { margin: 0; aspect-ratio: 4 / 5; max-height: 70svh; width: 100%; border-radius: var(--r-md); overflow: hidden; background: var(--lf-ivory-deep); }
+.chapter-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+.chapter-copy h2 { color: var(--plum); margin: .2rem 0 .4rem; }
+.chapter-line { color: var(--lf-ink); max-width: 30rem; margin: 0 0 1.1rem; }
+@media (min-width: 768px) {
+  .chapter-head { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); }
+  .chapter-media { aspect-ratio: 4 / 5; max-height: 640px; }
+}
+.chapter-skel .chapter-media.skel { background: linear-gradient(100deg, var(--ivory-2) 20%, var(--cream) 40%, var(--ivory-2) 60%); background-size: 200% 100%; animation: shimmer 1.4s ease-in-out infinite; }
+.chapter-skel .chapter-copy { display: grid; gap: .8rem; }
+.chapter-skel { display: grid; gap: 1.25rem; padding-block: 1.5rem; }
+@media (min-width: 768px) { .chapter-skel { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; } }
+@media (prefers-reduced-motion: reduce) { .chapter-skel .chapter-media.skel { animation: none; } }
+html:not([data-catalog]) .chapter-skel { display: none; }
+@media (min-width: 1024px) { .chapter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

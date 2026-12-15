@@ -49,6 +49,9 @@ PUBLIC_SETTING_KEYS = (
     "default_language",
     "currency",
     "contact_email",
+    # season chapters on Collections (CS-10): campaign photo + one line per language
+    "season.winter.image", "season.winter.line_en", "season.winter.line_ar",
+    "season.summer.image", "season.summer.line_en", "season.summer.line_ar",
 )
 
 

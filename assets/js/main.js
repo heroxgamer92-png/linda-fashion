@@ -658,50 +658,84 @@
   }
 
   /* ==========================================================================
-     COLLECTIONS PAGE — groups the published catalog by collection.
-     With an empty catalog it renders the honest empty state.
+     COLLECTIONS PAGE — one chapter per season that has published designs (CS-10).
+     Campaign photo and line come from site settings when the owner sets them
+     (season.<s>.image / season.<s>.line_en / line_ar); otherwise the first design's
+     own photo and the season's default line. An empty season is never rendered.
      ========================================================================== */
+  var SEASONS = ['winter', 'summer'];
+  /* only the site's own images or this project's public bucket — never an arbitrary URL */
+  function safeCampaignImage(v) {
+    v = String(v || '').trim();
+    if (/^assets\/img\/[\w\-\/]+\.(jpe?g|png|webp)$/i.test(v) && v.indexOf('..') === -1) return v;
+    if (/^https:\/\/kwadbcyzpcmpkisophkg\.supabase\.co\/storage\/v1\/object\/public\/catalog-public\/[\w\-\/.]+\.(jpe?g|png|webp)$/i.test(v) && v.indexOf('..') === -1) return v;
+    return '';
+  }
+  function seasonSetting(season, field) {
+    var kv = window.LF_SETTINGS || {};
+    var v = kv['season.' + season + '.' + field];
+    return typeof v === 'string' ? v.trim() : '';
+  }
+
+  /* Until the owner sets a chapter photo: a colour the cards do not open on (cards show the first colour) */
+  function chapterFallbackImage(list) {
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i], colors = p.colors || [];
+      for (var k = 1; k < colors.length; k++) {
+        var imgs = (p.imagesByColor || {})[colors[k].id] || {};
+        if (typeof imgs.modelFront === 'string' && imgs.modelFront) return imgs.modelFront;
+      }
+    }
+    return window.LF.coverImages(list, 1)[0] || '';
+  }
+
   function initCollectionsPage() {
-    var grid = $('#collections-grid');
-    if (!grid) return;
+    var host = $('#chapters');
+    if (!host) return;
+    var loadingEl = $('#chapters-loading');
     var emptyEl = $('#collections-empty');
+    var errorEl = $('#collections-error');
+    var retry = $('#collections-retry');
+    if (retry) retry.addEventListener('click', function () { window.location.reload(); });
+    var scrolledToHash = false;
 
     function render() {
+      if (loadingEl) loadingEl.hidden = true;
+      var ok = window.LINDA_CATALOG_OK === true && Array.isArray(window.LINDA_CATALOG);
+      if (errorEl) errorEl.hidden = ok;
+      if (!ok) { host.hidden = true; if (emptyEl) emptyEl.hidden = true; return; }
       var items = window.LF.published();
-      /* Until the factory names collections, a design's season is its collection
-         (never a "—" card). Named collections, when they exist, come first. */
-      var named = items.some(function (p) { return window.LF.collectionName(p); });
-      var groups = {}, order = [];
-      items.forEach(function (p) {
-        var name = window.LF.collectionName(p);
-        var season = window.LF.seasonOf(p);
-        var key = name ? 'c:' + name : 's:' + (season || 'other');
-        if (!groups[key]) {
-          groups[key] = { name: name || window.LF.seasonName(p) || window.lfT('catalog.all'),
-            href: name ? 'designs.html' : 'designs.html' + (season ? '?season=' + season : ''), list: [] };
-          order.push(key);
-        }
-        groups[key].list.push(p);
-      });
-      order.sort(function (a, b) { return a.charAt(0) === b.charAt(0) ? (a < b ? -1 : 1) : (a.charAt(0) === 'c' ? -1 : 1); });
-      grid.innerHTML = order.map(function (key) {
-        var g = groups[key];
-        var cover = window.LF.coverImages(g.list, 1)[0];
-        var visual = cover
-          ? '<img src="' + escapeAttr(cover) + '" alt="" loading="lazy" decoding="async">'
-          : slotHTML('view.isolated', null, null);
-        return '<a class="collection-card reveal in" href="' + escapeAttr(g.href) + '">' +
-          '<figure class="collection-visual">' + visual + '</figure>' +
-          '<span class="collection-body"><h3>' + escapeAttr(g.name) + '</h3>' +
-          '<span class="collection-count">' + escapeAttr(window.LF.designCount(g.list.length)) + '</span></span></a>';
+      var lang = window.LF_I18N ? window.LF_I18N.getLang() : 'en';
+      var html = SEASONS.map(function (season) {
+        var list = items.filter(function (p) { return window.LF.seasonOf(p) === season; });
+        if (!list.length) return '';
+        var img = safeCampaignImage(seasonSetting(season, 'image')) || chapterFallbackImage(list);
+        var line = seasonSetting(season, lang === 'ar' ? 'line_ar' : 'line_en') || window.lfT('season.' + season + 'Text');
+        var name = window.lfT('season.' + season);
+        return '<section class="chapter" id="' + season + '" aria-labelledby="chapter-' + season + '-title">' +
+          '<div class="chapter-head">' +
+            '<figure class="chapter-media">' + (img ? '<img src="' + escapeAttr(img) + '" alt="" loading="lazy" decoding="async">' : '') + '</figure>' +
+            '<div class="chapter-copy">' +
+              '<span class="kicker">' + escapeAttr(window.LF.designCount(list.length)) + '</span>' +
+              '<h2 class="t-h1" id="chapter-' + season + '-title">' + escapeAttr(name) + '</h2>' +
+              '<p class="chapter-line">' + escapeAttr(line) + '</p>' +
+              '<a class="btn btn-secondary" href="designs.html?season=' + season + '">' +
+                escapeAttr(window.lfT(season === 'winter' ? 'chapter.allWinter' : 'chapter.allSummer')) + '</a>' +
+            '</div>' +
+          '</div>' +
+          '<div class="product-grid chapter-grid">' + list.map(productCardHTML).join('') + '</div>' +
+        '</section>';
       }).join('');
-      var hasAny = items.length > 0;
-      /* "No collections" only when the catalogue really loaded and is empty — never when it failed */
-      if (emptyEl) emptyEl.hidden = hasAny || window.LINDA_CATALOG_OK !== true;
-      grid.hidden = !hasAny;
-      /* On Home the season cards already show the seasons: keep this teaser for named collections only */
-      var teaser = grid.closest('[data-home-collections]');
-      if (teaser) teaser.hidden = hasAny && !named;
+      host.innerHTML = html;
+      host.hidden = !html;
+      if (emptyEl) emptyEl.hidden = !!html;
+      initCardGalleries(host);
+      /* arriving from Home with #winter / #summer: the chapter exists only now */
+      if (!scrolledToHash && html && /^#(winter|summer)$/.test(window.location.hash)) {
+        scrolledToHash = true;
+        var target = document.getElementById(window.location.hash.slice(1));
+        if (target) target.scrollIntoView({ block: 'start' });
+      }
     }
     document.addEventListener('lf:langchange', render);
     onRefresh(function (changed) { if (changed) render(); });
