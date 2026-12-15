@@ -1359,7 +1359,7 @@ html[lang="ar"] .hx-title { line-height: 1.45; }
 }
 .chapter-skel .chapter-media.skel { background: linear-gradient(100deg, var(--ivory-2) 20%, var(--cream) 40%, var(--ivory-2) 60%); background-size: 200% 100%; animation: shimmer 1.4s ease-in-out infinite; }
 .chapter-skel .chapter-copy { display: grid; gap: .8rem; }
-.chapter-skel { display: grid; gap: 1.25rem; padding-block: 1.5rem; }
+.chapter-skel { display: grid; gap: 1.25rem; padding-block: 1.5rem; min-height: 100svh; align-content: start; } /* keeps the footer off screen until the chapters arrive (CLS) */
 @media (min-width: 768px) { .chapter-skel { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; } }
 @media (prefers-reduced-motion: reduce) { .chapter-skel .chapter-media.skel { animation: none; } }
 html:not([data-catalog]) .chapter-skel { display: none; }
