@@ -3,6 +3,9 @@
 _Agent-maintained continuity file. Update before ending every turn. Read this first after any context loss or new session._
 
 ## Last updated
+- 2026-12-15 — PR #2 merged into `main` by Claude (merge commit `b9e6d3c`, branch kept) on the owner's request.
+  **Standing owner rule:** any PR whose checks all pass → Claude merges it itself (Create a merge commit, keep the
+  branch) when permitted, and tells the owner in one line. If the merge is refused, tell the owner to merge.
 - 2026-12-14 (Phase 2) — Admin preview fix + official WhatsApp icon in PR #2. Phase 2 visual system done:
   tokens + components + `dist/styleguide.html` (notes `docs/phase2/visual-system.md`). Live pages changed only
   by the global fixes (Arabic tracking 0, focus ring, 44 px buttons). **Stopped for owner review of the style guide.**
