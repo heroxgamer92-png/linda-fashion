@@ -18,7 +18,23 @@
         <button type="button" class="season-btn season-btn-summer" data-season="summer" aria-pressed="false"><span data-i18n="season.summer">Summer</span></button>
       </div>
 
-      <form class="catalog-toolbar" role="search" aria-label="Search designs">
+      <!-- CS-12: filters only once the range is larger than eight designs; phones get Filter / Sort buttons -->
+      <div class="catalog-phonebar" id="catalog-phonebar" hidden>
+        <button type="button" class="btn btn-outline btn-sm" id="open-filters" aria-haspopup="dialog"><span data-i18n="catalog.filter">Filter</span><span id="filter-active" class="filter-active"></span></button>
+        <button type="button" class="btn btn-outline btn-sm" id="open-sort" aria-haspopup="dialog"><span data-i18n="catalog.sort">Sort</span></button>
+        <span class="catalog-count" id="designs-count-phone" aria-live="polite"></span>
+      </div>
+      <dialog class="sheet filter-sheet" id="filter-sheet" aria-labelledby="filter-sheet-title">
+        <div class="sheet-grip" aria-hidden="true"></div>
+        <h2 class="filter-sheet-title" id="filter-sheet-title" data-i18n="catalog.filterTitle">Filter and sort</h2>
+        <div id="filter-sheet-body"></div>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-outline" id="filter-reset"><span data-i18n="catalog.reset">Reset</span></button>
+          <button type="button" class="btn btn-primary" id="filter-apply"></button>
+        </div>
+      </dialog>
+
+      <form class="catalog-toolbar" id="designs-toolbar" role="search" aria-label="Search designs" data-i18n-aria="catalog.searchLabel" hidden>
         <div class="toolbar-field search">
           <label for="designs-search" data-i18n="catalog.searchLabel">Search designs</label>
           <input id="designs-search" type="search" data-i18n-placeholder="catalog.searchPlaceholder" placeholder="Search by design code or name…" autocomplete="off">

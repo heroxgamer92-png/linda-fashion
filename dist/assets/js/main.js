@@ -526,6 +526,75 @@
       applySeason(seasonCtaBtn.getAttribute('data-target') || 'all');
     });
 
+    /* CS-12: the toolbar appears only above FILTER_MIN designs; filters live in the URL;
+       phones open them in a native modal dialog (focus kept inside, Escape closes). */
+    var FILTER_MIN = 8;
+    var toolbar = $('#designs-toolbar'), phonebar = $('#catalog-phonebar'), sheet = $('#filter-sheet');
+    var phoneCount = $('#designs-count-phone'), activeEl = $('#filter-active');
+    var applyBtn = $('#filter-apply'), resetBtn = $('#filter-reset');
+    var filtersOn = false;
+    var FIELDS = [['q', search, ''], ['availability', availability, 'all'], ['collection', collection, 'all'], ['sort', sort, 'featured']];
+    function readFiltersFromURL() {
+      try {
+        var q = new URLSearchParams(window.location.search);
+        FIELDS.forEach(function (f) { if (f[1] && q.get(f[0]) !== null) f[1].value = q.get(f[0]); });
+      } catch (e) { /* ignore */ }
+    }
+    function writeFiltersToURL() {
+      if (!toolbar) return;
+      try {
+        var url = new URL(window.location.href);
+        FIELDS.forEach(function (f) {
+          var v = f[1] ? String(f[1].value || '').trim() : f[2];
+          if (!filtersOn || v === f[2] || v === '') url.searchParams.delete(f[0]); else url.searchParams.set(f[0], v);
+        });
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      } catch (e) { /* file:// — ignore */ }
+    }
+    function activeFilterCount() {
+      return FIELDS.filter(function (f) { return f[0] !== 'sort' && f[1] && String(f[1].value || '').trim() !== '' && f[1].value !== f[2]; }).length;
+    }
+    if (toolbar) readFiltersFromURL();
+    var sheetSaved = null;
+    function sheetCount() {
+      var items = window.LF.published();
+      return applyFilters(items, { q: search ? search.value : '', availability: availability ? availability.value : 'all',
+        collection: collection ? collection.value : 'all', sort: 'featured', season: currentSeason }).length;
+    }
+    function refreshApply() {
+      if (applyBtn) applyBtn.textContent = window.lfT('catalog.showN').replace('{n}', window.LF.designCount(sheetCount()));
+    }
+    function openSheet(focusSort) {
+      if (!sheet || !toolbar || typeof sheet.showModal !== 'function') return;
+      sheetSaved = FIELDS.map(function (f) { return f[1] ? f[1].value : null; });
+      $('#filter-sheet-body').appendChild(toolbar);
+      sheet.showModal();
+      refreshApply();
+      var target = focusSort ? sort : (search || availability);
+      if (target) target.focus();
+    }
+    function closeSheet(apply) {
+      if (!sheet || !sheet.open) return;
+      if (!apply && sheetSaved) FIELDS.forEach(function (f, i) { if (f[1]) f[1].value = sheetSaved[i]; });
+      sheetSaved = null;
+      sheet.close();
+    }
+    if (sheet) {
+      sheet.addEventListener('close', function () {
+        if (sheetSaved) FIELDS.forEach(function (f, i) { if (f[1]) f[1].value = sheetSaved[i]; }); /* Escape = cancel */
+        sheetSaved = null;
+        if (phonebar && toolbar) phonebar.parentNode.insertBefore(toolbar, phonebar.nextSibling);
+        render();
+        var opener = $('#open-filters'); if (opener) opener.focus();
+      });
+      sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(false); }); /* tap on the backdrop */
+      if (applyBtn) applyBtn.addEventListener('click', function () { sheetSaved = null; closeSheet(true); });
+      if (resetBtn) resetBtn.addEventListener('click', function () { FIELDS.forEach(function (f) { if (f[1]) f[1].value = f[2]; }); refreshApply(); });
+      var of = $('#open-filters'), os = $('#open-sort');
+      if (of) of.addEventListener('click', function () { openSheet(false); });
+      if (os) os.addEventListener('click', function () { openSheet(true); });
+    }
+
     var homeSection = config.featuredOnly ? grid.closest('section') : null;
     function showError() {
       /* Home has no error block: hide the featured section rather than show an empty one */
@@ -568,6 +637,15 @@
         var field = collection.closest('.toolbar-field');
         if (field) field.hidden = !items.some(function (p) { return window.LF.collectionName(p); });
       }
+      filtersOn = !!toolbar && items.length > FILTER_MIN;
+      if (toolbar) {
+        toolbar.hidden = !filtersOn;
+        if (phonebar) phonebar.hidden = !filtersOn;
+        if (!filtersOn) FIELDS.forEach(function (f) { if (f[1]) f[1].value = f[2]; }); /* a small range is shown whole */
+        /* with designs in one season only, the season bar has nothing to choose */
+        if (seasonBar) seasonBar.hidden = currentSeason === 'all' && items.length > 0 &&
+          ['winter', 'summer'].filter(function (s) { return items.some(function (p) { return window.LF.seasonOf(p) === s; }); }).length < 2;
+      }
       var state = {
         q: search ? search.value : '',
         availability: availability ? availability.value : 'all',
@@ -586,6 +664,10 @@
       grid.innerHTML = list.map(productCardHTML).join('');
       initCardGalleries(grid);
       if (countEl) countEl.textContent = seasonOnlyEmpty ? '' : (window.lfT('catalog.count') + ': ' + list.length);
+      if (phoneCount) phoneCount.textContent = countEl ? countEl.textContent : '';
+      if (activeEl) { var nAct = activeFilterCount(); activeEl.textContent = nAct ? ' (' + window.LF.formatNum(nAct) + ')' : ''; }
+      if (sheet && sheet.open) refreshApply();
+      writeFiltersToURL();
       if (skeletonEl) skeletonEl.hidden = true;
       if (errorEl) errorEl.hidden = true;
 
@@ -623,8 +705,10 @@
 
     [search, availability, collection, sort].forEach(function (el) {
       if (!el) return;
-      el.addEventListener('input', render);
-      el.addEventListener('change', render);
+      /* inside the phone sheet nothing changes until Apply; only the count follows */
+      var onChange = function () { if (sheet && sheet.open) refreshApply(); else render(); };
+      el.addEventListener('input', onChange);
+      el.addEventListener('change', onChange);
     });
     document.addEventListener('lf:langchange', render);
     onRefresh(function (changed) { if (changed) render(); });

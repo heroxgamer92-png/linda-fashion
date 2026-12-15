@@ -1561,3 +1561,20 @@ html[lang="ar"] .about-facts dt { text-transform: none; font-size: var(--fs-smal
   .pd-page .breadcrumb { margin-bottom: .75rem; }
   .product-layout { gap: .25rem; }
 }
+
+/* ==========================================================================
+   PHASE 4 — CS-12 catalogue filters (only above eight designs)
+   ========================================================================== */
+.catalog-phonebar { display: none; align-items: center; gap: .6rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.catalog-phonebar .btn { min-height: 44px; }
+.catalog-phonebar .catalog-count { margin-inline-start: auto; }
+dialog.sheet { margin: 0; max-width: none; width: auto; border: 0; top: auto; color: inherit; }
+dialog.sheet::backdrop { background: rgba(36, 17, 41, .45); }
+.filter-sheet-title { font-size: var(--fs-h3, 1.25rem); margin: 0 0 .75rem; }
+.filter-sheet .catalog-toolbar { display: grid; gap: .9rem; padding: 0; border: 0; box-shadow: none; background: none; margin: 0; }
+.filter-sheet .catalog-count { display: none; }
+.filter-sheet .toolbar-field input, .filter-sheet .toolbar-field select { min-height: 44px; }
+@media (max-width: 767.98px) {
+  .catalog-phonebar:not([hidden]) { display: flex; }
+  .catalog-layout > .catalog-toolbar { display: none; }
+}
