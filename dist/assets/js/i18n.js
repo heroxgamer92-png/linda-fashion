@@ -229,7 +229,6 @@
       'footer.rights': 'All rights reserved.',
       'footer.currency': 'Prices in EGP',
       'footer.langs': 'Arabic & English',
-      'footer.admin': 'Factory Admin',
 
       'common.chatWhatsApp': 'Chat on WhatsApp',
 
@@ -679,7 +678,6 @@
       'footer.rights': 'جميع الحقوق محفوظة.',
       'footer.currency': 'الأسعار بالجنيه المصري',
       'footer.langs': 'العربية والإنجليزية',
-      'footer.admin': 'إدارة المصنع',
 
       'common.chatWhatsApp': 'تحدث عبر واتساب',
 
@@ -962,7 +960,21 @@
     var btn = event.target.closest('[data-lang-btn]');
     if (!btn) return;
     event.preventDefault();
+    /* Keep the reader where they were: the text under the header stays at the same height on screen
+       (switching direction and replacing every text otherwise lets the browser jump hundreds of px). */
+    var header = document.querySelector('.site-header');
+    var probeY = (header ? header.getBoundingClientRect().bottom : 0) + 12;
+    var hitEl = document.elementFromPoint(Math.round(window.innerWidth / 2), Math.round(probeY));
+    var anchor = hitEl && hitEl !== document.documentElement && hitEl !== document.body && !(header && header.contains(hitEl)) ? hitEl : null;
+    var before = anchor ? anchor.getBoundingClientRect().top : 0;
+    var restore = function () {
+      if (!anchor || !anchor.isConnected) return;
+      var delta = anchor.getBoundingClientRect().top - before;
+      if (Math.abs(delta) > 1) window.scrollBy(0, delta);
+    };
     applyLang(btn.getAttribute('data-lang-btn'), true);
+    restore();
+    window.requestAnimationFrame(restore);
   });
 
   document.addEventListener('DOMContentLoaded', function () { applyLang(getLang()); });

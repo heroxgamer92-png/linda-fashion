@@ -170,6 +170,12 @@ html[lang="en"] body { --font-body: "Alexandria", "Segoe UI", sans-serif; }
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line-gold);
 }
+.site-header { transition: box-shadow 200ms var(--ease), background-color 200ms var(--ease); }
+.site-header.is-condensed { background: rgba(248, 247, 244, .97); box-shadow: 0 6px 18px rgba(46, 26, 63, .07); }
+.brand img { transition: transform 200ms var(--ease); transform-origin: center; }
+html[dir="ltr"] .brand img { transform-origin: left center; }
+html[dir="rtl"] .brand img { transform-origin: right center; }
+.site-header.is-condensed .brand img { transform: scale(.86); }
 .header-inner { min-height: var(--header-h); display: flex; align-items: center; gap: 1.25rem; padding-block: .45rem; }
 
 .brand { display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0; }
@@ -190,17 +196,17 @@ html[lang="en"] body { --font-body: "Alexandria", "Segoe UI", sans-serif; }
 .site-nav a.active { color: var(--gold-ink); }
 
 .header-actions { display: flex; align-items: center; gap: .7rem; flex-shrink: 0; }
-.lang-switch {
-  display: flex; align-items: center; gap: .35rem;
-  border: 1px solid var(--line-gold); border-radius: var(--r-pill);
-  padding: .35rem .7rem; background: var(--cream);
-}
+/* Compact text switch “العربية / English”: the current language is plum and underlined, the other gray */
+.lang-switch { display: flex; align-items: center; gap: .1rem; }
 .lang-btn {
-  border: 0; background: transparent; color: var(--plum); font-weight: 600;
-  font-size: .8rem; padding: .35rem .6rem; border-radius: var(--r-pill); line-height: 1.4; min-height: 44px;
+  border: 0; background: transparent; color: var(--gray); font-weight: 500; font-family: var(--font-body);
+  font-size: .82rem; padding: 0 .4rem; line-height: 1.4; min-height: var(--tap); min-width: var(--tap);
+  text-decoration: none; text-underline-offset: .45em; text-decoration-thickness: 1px;
 }
-.lang-btn[aria-pressed="true"] { background: var(--plum); color: var(--gold-light); }
-.lang-sep { color: var(--gold-ink); font-size: .75rem; }
+.lang-btn:hover { color: var(--plum); }
+.lang-btn[aria-pressed="true"] { color: var(--plum); font-weight: 700; text-decoration: underline; text-decoration-color: var(--gold); }
+.lang-btn[lang="ar"] { font-family: "Alexandria", "Segoe UI", Tahoma, sans-serif; }
+.lang-sep { color: var(--line-gold); font-size: .8rem; }
 
 
 .hamburger { display: none; background: transparent; border: 0; width: 44px; height: 44px; position: relative; z-index: 102; }
@@ -642,7 +648,7 @@ html[lang="ar"] .footer-slogan em { font-family: var(--font-ar); font-style: nor
 
 /* ---------- Floating WhatsApp button ---------- */
 .wa-float {
-  position: fixed; bottom: 1.4rem; inset-inline-end: 1.4rem; z-index: 90;
+  position: fixed; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); inset-inline-end: 1rem; z-index: 90;
   width: 56px; height: 56px; border-radius: 50%;
   background: radial-gradient(120% 120% at 30% 25%, #3B2449 0%, var(--plum-deep) 70%);
   color: var(--gold-light);
@@ -651,6 +657,8 @@ html[lang="ar"] .footer-slogan em { font-family: var(--font-ar); font-style: nor
   display: grid; place-items: center;
   transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
+.wa-float.is-tucked { opacity: 0; visibility: hidden; transform: translateY(12px); pointer-events: none; transition: opacity 200ms var(--ease), transform 200ms var(--ease), visibility 0s 200ms; }
+html { scroll-padding-bottom: 88px; }
 .wa-float:hover { transform: translateY(-3px); box-shadow: 0 0 0 6px rgba(212,175,124,.16), var(--shadow-md); }
 
 /* ---------- RTL icon mirroring ---------- */
@@ -746,7 +754,6 @@ html.lf-motion-ready .reveal.gold-divider:not(.in)::after { transform: scaleX(0)
   .info-grid { grid-template-columns: 1fr; }
   .brand-mark { height: 36px; }
   .header-actions { gap: .35rem; }
-  .lang-switch { padding: .25rem .45rem; }
   .feature-strip .container { grid-template-columns: 1fr 1fr; }
   .feature-item span { display: none; }
   .image-slots { grid-template-columns: 1fr; }

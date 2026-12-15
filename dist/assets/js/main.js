@@ -43,6 +43,31 @@
     $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { setNav(false); }); });
   }
 
+  /* ---------- Header condenses after 80 px; WhatsApp float steps aside over the footer ---------- */
+  var header = $('.site-header');
+  if (header) {
+    var condensed = false, ticking = false;
+    var onScroll = function () {
+      ticking = false;
+      var y = window.scrollY || window.pageYOffset || 0;
+      /* hysteresis: condense past 80 px, expand again above 40 px — no flicker at the edge */
+      var next = condensed ? y > 40 : y > 80;
+      if (next !== condensed) { condensed = next; header.classList.toggle('is-condensed', condensed); }
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+    }, { passive: true });
+    onScroll();
+  }
+  var waFloat = $('.wa-float');
+  var footerEl = $('.site-footer');
+  if (waFloat && footerEl && 'IntersectionObserver' in window) {
+    /* the footer carries the WhatsApp number itself, so the float would only cover its links */
+    new IntersectionObserver(function (entries) {
+      waFloat.classList.toggle('is-tucked', entries[0].isIntersecting);
+    }).observe(footerEl);
+  }
+
   /* ---------- Reveal on scroll ---------- */
   var revealEls = $$('.reveal');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
