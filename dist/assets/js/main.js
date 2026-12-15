@@ -748,6 +748,34 @@
     document.addEventListener('lf:langchange', render);
     onRefresh(function (changed) { if (changed) render(); });
     render();
+    initChapterParallax(host);
+  }
+
+  /* Season-chapter photos drift up to 16 px against the scroll (plan section 10).
+     Only on wide screens with a fine pointer and motion allowed; one passive rAF. */
+  function initChapterParallax(host) {
+    var mq = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
+    if (mq('(prefers-reduced-motion: reduce)') || mq('(pointer: coarse)') || !mq('(min-width: 768px)')) return;
+    if (navigator.connection && navigator.connection.saveData) return;
+    host.classList.add('is-parallax');
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var vh = window.innerHeight || 1;
+      $$('.chapter-media img', host).forEach(function (img) {
+        var r = img.parentNode.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        /* -1 when the figure enters at the bottom, +1 when it leaves at the top */
+        var t = Math.max(-1, Math.min(1, (vh / 2 - (r.top + r.height / 2)) / (vh / 2 + r.height / 2)));
+        img.style.transform = 'translate3d(0,' + (t * 8).toFixed(2) + 'px,0) scale(1.05)';
+      });
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    document.addEventListener('lf:langchange', function () { window.requestAnimationFrame(update); });
+    onRefresh(function () { window.requestAnimationFrame(update); });
+    update();
   }
 
   /* ==========================================================================

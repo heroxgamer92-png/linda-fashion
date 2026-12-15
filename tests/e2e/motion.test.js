@@ -35,3 +35,30 @@ test('reduced motion: no hero animation and content is shown at once', async () 
   await o.close();
   assert.deepEqual(r, { anim: 'none', hidden: 0 });
 });
+
+async function chapterShift(opts) {
+  const o = await openPage('collections.html', Object.assign({ lang: 'ar', db: 'healthy' }, opts));
+  await o.page.waitForSelector('.chapter-media img');
+  const ys = [];
+  for (const y of [0, 300, 700]) {
+    await o.page.evaluate((v) => window.scrollTo(0, v), y);
+    await o.page.waitForTimeout(120);
+    ys.push(await o.page.evaluate(() => {
+      const t = getComputedStyle(document.querySelector('.chapter-media img')).transform;
+      return t === 'none' ? null : Math.round(new DOMMatrix(t).m42 * 100) / 100;
+    }));
+  }
+  await o.close();
+  return ys;
+}
+
+test('season-chapter photo parallax: moves at most 8 px each way on a computer', async () => {
+  const ys = await chapterShift({ viewport: { width: 1440, height: 900 } });
+  assert.ok(ys.every((y) => y !== null && Math.abs(y) <= 8 * 1.05 + 0.01), JSON.stringify(ys));
+  assert.notEqual(ys[0], ys[2], 'the photo moves with the scroll');
+});
+
+test('season-chapter photo parallax: off on phones and with reduced motion', async () => {
+  assert.deepEqual(await chapterShift({ viewport: { width: 390, height: 844 } }), [null, null, null]);
+  assert.deepEqual(await chapterShift({ viewport: { width: 1440, height: 900 }, reducedMotion: true }), [null, null, null]);
+});

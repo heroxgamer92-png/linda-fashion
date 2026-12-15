@@ -1346,6 +1346,7 @@ html[lang="ar"] .hx-title { line-height: 1.45; }
 .chapter-head { display: grid; gap: 1.25rem; margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
 .chapter-media { margin: 0; aspect-ratio: 4 / 5; max-height: 70svh; width: 100%; border-radius: var(--r-md); overflow: hidden; background: var(--lf-ivory-deep); }
 .chapter-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+.is-parallax .chapter-media img { will-change: transform; }
 .chapter-copy h2 { color: var(--plum); margin: .2rem 0 .4rem; }
 .chapter-line { color: var(--lf-ink); max-width: 30rem; margin: 0 0 1.1rem; }
 @media (min-width: 768px) {
